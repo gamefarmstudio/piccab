@@ -25,8 +25,10 @@ STATE="""(()=>{ const g=k=>JSON.parse(localStorage.getItem(k)||'null');
   return { days:Object.keys(g('pv-days')||{}).sort(), stk:g('pv-stk')||{}, chests:(g('pv-chests')||[]).length, chestc:g('pv-chestc'), bonus:g('pv-bonusxp')||0,
     boss:g('pv-boss')||0, lv:(document.querySelector('#lvPill')||{}).textContent||'', streak:(document.querySelector('#streakPill')||{}).textContent||'' }; })()"""
 def seed(days, stk, chests, bonus, boss):
+    # each day's practice stays below every daily quest goal (typing 10, answers 15): otherwise, on days the app
+    # picks the typing quest, it would be done at once and add +50 XP to the totals checked here
     return "(()=>{ const s=(k,v)=>localStorage.setItem(k, JSON.stringify(v));" + \
-      f"s('pv-days', {json.dumps({d:{'n':12,'m':{'quiz':12},'t':5} for d in days})}); s('pv-stk', {json.dumps(stk)});" + \
+      f"s('pv-days', {json.dumps({d:{'n':12,'m':{'quiz':8},'t':5} for d in days})}); s('pv-stk', {json.dumps(stk)});" + \
       f"s('pv-chests', {json.dumps([{'t':'wood','d':1}]*chests)}); s('pv-bonusxp', {bonus}); s('pv-boss', {boss});" + \
       " localStorage.removeItem('pv-chestc'); })()"
 def db_rows():
