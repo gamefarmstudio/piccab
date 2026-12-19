@@ -61,5 +61,20 @@ async def main():
     out['idiom_pics']=all(w.get('pic','').startswith('<svg') for g in src2['groups'] for w in g['words'])
     out['idiom_alts']=[i.get('alts') for m in ij for i in m['items'] if i['word']=="lose one's temper"]
     check(out['idioms']==[('idioms', 10, 10)]*5 and out['idiom_pics'] and out['idiom_alts']==[['lose your temper']], 'Idioms: 5 scenes × 10 words, sentences, pictures', (out['idioms'], out['idiom_pics'], out['idiom_alts']))
+    # 🎯 Entrance exam ม.1: 6 scenes × 10 words, ป.5–6 · A2, every stage and level one the server accepts
+    d3=tempfile.mkdtemp()
+    subprocess.run([sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/exam-m1.json'), d3], check=True, capture_output=True)
+    mj=[json.load(open(f)) for f in sorted(glob.glob(d3+'/*.json'))]
+    out['m1']=sorted({(m['category'], m['stage'], m['cefr'], m['level'], len(m['items']), len(m['sentences'])) for m in mj})
+    # the sentence must hold the word (or one of its alts) for the fill-in game
+    def holds(m):
+        bad=[]
+        for snt in m['sentences']:
+            w=snt['words'][0]; it=[i for i in m['items'] if i['word']==w][0]
+            forms=[w]+(it.get('alts') or [])
+            if not any(f.lower().rsplit(' ',1)[0] in snt['en'].lower() for f in forms): bad.append(snt['en'])
+        return bad
+    out['m1_missing']=[b for m in mj for b in holds(m)]
+    check(len(mj)==6 and out['m1']==[('exam-m1', 'p56', 'A2', 'beginner', 10, 10)] and not out['m1_missing'], 'Exam ม.1: 6 scenes × 10 words, ป.5–6 · A2, each sentence holds its word', (len(mj), out['m1'], out['m1_missing']))
     finish('picture library: word lists', out, errs)
 asyncio.run(main())
