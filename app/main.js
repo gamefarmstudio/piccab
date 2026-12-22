@@ -20,6 +20,7 @@ import './js/admin.js';
 import './js/gallery.js';
 import './js/path.js';
 import './js/journey.js';
+import './js/manuals.js';
 import './js/fx.js';
 import './js/rounds.js';
 import './js/rewards.js';

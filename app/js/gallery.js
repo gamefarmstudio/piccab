@@ -2,7 +2,7 @@
 import { G, $, el, ic, progress, S, scenes, store, tally, toast, UI } from './core.js';
 import { forgetSceneLocal, saveProg, saveScenes } from './progress.js';
 import { ask, closeModal, goHome, openModal, openScene } from './scene.js';
-import { LIB, renderHome } from './home.js';
+import { LIB, renderGallery, renderHome } from './home.js';
 import { ADM, adminApi } from './admin.js';
 import { renderPath, stageLabel } from './path.js';
 import { blobToDataUrl } from './share.js';
@@ -23,6 +23,7 @@ async function loadGallery(force){
   const r=await fetch('/api/gallery').then(x=>x.ok?x.json():null).catch(()=>null);
   GAL.busy=false; GAL.data=r && Array.isArray(r.scenes) ? r : { categories:[], scenes:[], offline:!r };
   if(S.view==='library') renderPicLib(); else if(S.view==='path') renderPath(); else if(S.view==='home') renderHome();
+  else if(S.view==='manuals' || S.view==='journey' || S.view==='class') renderGallery();   // 📜 manuals, and the titles (ฉายา) shown by names
 }
 function renderPicLib(){
   const box=$('#galBox'); if(!box) return;
@@ -127,4 +128,4 @@ function galEditBar(){
     save);
 }
 
-export { catName, GAL, galAdded, galCard, galCopy, galEditBar, galEditOf, galEdits, galImg, galMine, galPushEdit, loadGallery, renderPicLib };
+export { addGalleryScene, catName, GAL, galAdded, galCard, galCopy, galEditBar, galEditOf, galEdits, galImg, galMine, galPushEdit, loadGallery, renderPicLib };

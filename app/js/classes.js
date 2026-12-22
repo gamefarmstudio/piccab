@@ -8,6 +8,7 @@ import { autoLangState, autoTranslate, missingIn } from './editor.js';
 import { examIn, examLabel, isList, openSheetMaker } from './sheets.js';
 import { authErr, capErr, humanCheck, openDeleteAccount, openLogin, sb, user } from './account.js';
 import { badgeEl, FR, renderFriends } from './friends.js';
+import { titleSendSoon, titleTag } from './manuals.js';
 import { openMemberReport, proBadge, proLocked, renderReport, reportLine, setReportOn } from './report.js';
 import { copyLink, importShare, myShares, openImported, picturesUploaded, shareApi, shareErr, shareKey, shareLinkNative, sharePayload } from './share.js';
 import { accessToken, syncText } from './sync.js';
@@ -136,6 +137,7 @@ async function reportClassProgress(){
     if(sent[key]===sig) continue;
     rows.push({ class_id:cid, share_id:sid, ...pr, _k:key, _s:sig });
   }
+  titleSendSoon();   // 📜 the title shown in the class (only when it changed)
   if(!rows.length) return;
   const r=await classApi('POST','/progress',{ rows:rows.map(({_k,_s,...x})=>x) }).catch(()=>({ok:false}));
   if(r.ok){ rows.forEach(x=>sent[x._k]=x._s); store.set('pv-class-sent',sent); }
@@ -158,12 +160,12 @@ function boardEl(rows){
   if(!rows.length) box.append(el('p',{class:'note',text:'ยังไม่มีนักเรียนในห้อง'}));
   rows.forEach(r=>box.append(el('div',{class:'brow'+(r.me?' me':'')+(r.rank<=3&&r.done?' top':'')},
     el('span',{class:'brank',text:r.done?medal(r.rank):'·'}),
-    el('span',{class:'bname',text:r.nickname+(r.me?' (ฉัน)':'')}),
+    el('span',{class:'bname'}, el('span',{text:r.nickname+(r.me?' (ฉัน)':'')}), titleTag(r.title)),
     el('span',{class:'bscore'}, el('b',{text:'✓ '+r.done}), r.star?el('small',{text:' ★'+r.star}):null))));
   return box;
 }
 function boardRows(members, progress, items, me){
-  const ids=new Set(items.map(i=>i.share_id)), sum=new Map(members.map(m=>[m.user_id,{nickname:m.nickname,done:0,star:0,me:m.user_id===me}]));
+  const ids=new Set(items.map(i=>i.share_id)), sum=new Map(members.map(m=>[m.user_id,{nickname:m.nickname,title:m.title||null,done:0,star:0,me:m.user_id===me}]));
   progress.forEach(p=>{ const r=sum.get(p.user_id); if(r && ids.has(p.share_id)){ r.done+=p.done||0; r.star+=p.star||0; } });
   const rows=[...sum.values()].sort((a,b)=>b.done-a.done||b.star-a.star||a.nickname.localeCompare(b.nickname,'th'));
   let rank=0, prev=null; rows.forEach((r,i)=>{ const k=r.done+'/'+r.star; if(k!==prev){ rank=i+1; prev=k; } r.rank=rank; });
@@ -275,7 +277,7 @@ function renderTeacher(v,d){
     const pr=new Map(d.progress.map(p=>[p.user_id+'/'+p.share_id,p]));
     if(!d.members.length) tb.append(el('tr',{}, el('td',{colspan:String(d.items.length+2),class:'muted',text:fam?'ลูกยังไม่ได้เข้ากลุ่ม':'ยังไม่มีนักเรียนเข้าห้อง — ส่งรหัสหรือลิงก์เชิญให้นักเรียน'})));
     d.members.forEach(mb=>{
-      const tr=el('tr',{}, el('td',{class:'nick',text:mb.nickname}));
+      const tr=el('tr',{}, el('td',{class:'nick'}, el('span',{text:mb.nickname}), titleTag(mb.title)));   // 📜 the title they chose to show
       d.items.forEach(it=>{
         if(!gets(it, mb.user_id)){ tr.append(el('td',{class:'na',title:'ไม่ได้รับงานนี้','aria-label':'ไม่ได้รับงานนี้'})); return; }
         const p=pr.get(mb.user_id+'/'+it.share_id);
@@ -351,7 +353,7 @@ function memberReports(v,d){
   d.members.forEach(mb=>{
     const r=reps.get(mb.user_id);
     const meta = !mb.report ? el('span',{class:'lm muted',text:'ยังไม่ได้แชร์รายงาน'}) : !r ? el('span',{class:'lm muted',text:'รอรายงานแรก — จะส่งมาเมื่อเปิดแอปและฝึกขณะออนไลน์'}) : el('span',{class:'lm',text:reportLine(r.s||{})});
-    box.append(el('div',{class:'lrow'}, el('span',{class:'clic'},ic('person')), el('span',{class:'lb'}, el('b',{text:mb.nickname}), meta),
+    box.append(el('div',{class:'lrow'}, el('span',{class:'clic'},ic('person')), el('span',{class:'lb'}, el('b',{text:mb.nickname}), titleTag(mb.title), meta),
       mb.report ? el('button',{class:locked?'':'primary',text:locked?'🔒 ดูรายงาน':'📈 ดูรายงาน',onclick:()=>openMemberReport(d,mb)}) : null));
   });
   v.append(box);
@@ -662,4 +664,4 @@ function openStudentAccount(){
 }
 const classLinkCode=((/^\/c\/([A-Za-z2-9]{6})\/?$/.exec(location.pathname)||[])[1]||'').toUpperCase()||null;
 
-export { CL, classApi, classErr, classLinkCode, downloadBlob, zipStore, isStudent, loadClasses, openJoinClass, openStudentAccount, renderClass, reportClassProgress, reportClassProgressSoon, socialTabs, studentNick };
+export { CL, classApi, classErr, classLinkCode, downloadBlob, isStudent, loadClasses, openJoinClass, openStudentAccount, renderClass, reportClassProgress, reportClassProgressSoon, socialTabs, studentNick, zipStore };

@@ -1319,7 +1319,7 @@ async function cleanOnly(env, cid, v) {
 }
 // Ranks by words passed (then ★), ties share a rank; only nicknames and scores, plus which row is "me".
 export function leaderboard(members, progress, itemIds, me) {
-  const sum = new Map(members.map(m => [m.user_id, { nickname: m.nickname, done: 0, star: 0, me: m.user_id === me }]));
+  const sum = new Map(members.map(m => [m.user_id, { nickname: m.nickname, title: m.title || null, done: 0, star: 0, me: m.user_id === me }]));
   for (const p of progress) { const r = sum.get(p.user_id); if (r && itemIds.has(p.share_id)) { r.done += p.done || 0; r.star += p.star || 0; } }
   const rows = [...sum.values()].sort((a, b) => b.done - a.done || b.star - a.star || a.nickname.localeCompare(b.nickname, 'th'));
   let rank = 0, prev = null;
@@ -1327,6 +1327,9 @@ export function leaderboard(members, progress, itemIds, me) {
   return rows;
 }
 const cleanNick = v => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 30);
+// 📜 a title (ฉายา) from the manuals: "<category>:<step>" — null: none; false: not one
+export const TITLE_RE = /^[a-z][a-z0-9-]{1,30}:[1-3]$/;
+export const cleanTitle = v => v == null || v === '' ? null : TITLE_RE.test(String(v)) ? String(v) : false;
 // ---------- 📈 learning reports ----------
 // Worked out on the learner's device (see app/js/report.js); kept here only in this shape, with limits.
 const REPORT_MODES = ['learn', 'quiz', 'find', 'speak', 'sent', 'review', 'match'];
@@ -1454,6 +1457,15 @@ async function classes(request, env, url, ctx) {
       if (ok.length) await q(env, 'class_progress?on_conflict=class_id,share_id,user_id', { method: 'POST', headers: { prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(ok) });
       return json({ ok: true, saved: ok.length });
     }
+    // 📜 the title chosen to show, in every class the learner is in (supabase/2026-12-titles.sql)
+    if (id === 'title' && m === 'POST') {
+      const body = await request.json().catch(() => ({}));
+      const title = cleanTitle(body.title);
+      if (title === false) return error('bad_title', 400);
+      try { await q(env, `class_members?user_id=eq.${uid}`, { method: 'PATCH', body: JSON.stringify({ title }) }); }
+      catch (e) { if (e.status === 400 || e.status === 404) return error('needs_titles_sql', 503); throw e; }
+      return json({ ok: true, title });
+    }
     if (id === 'tests' && m === 'GET') return myTests(env, uid);
     if (!SHARE_ID.test(id)) return error('not_found', 404);
     const c = (await q(env, `classes?id=eq.${id}&select=*`) || [])[0];          // * : works before the leaderboard column exists
@@ -1466,7 +1478,7 @@ async function classes(request, env, url, ctx) {
       const items = await classItems(env, id, teacher ? null : uid);
       if (teacher) {
         const members = (await q(env, `class_members?class_id=eq.${id}&select=*&order=nickname.asc`) || [])
-          .map(x => ({ user_id: x.user_id, nickname: x.nickname, joined_at: x.joined_at, report: !!x.report }));
+          .map(x => ({ user_id: x.user_id, nickname: x.nickname, joined_at: x.joined_at, report: !!x.report, title: x.title || null }));
         const progress = await q(env, `class_progress?class_id=eq.${id}&select=share_id,user_id,total,done,star,updated_at`) || [];
         const shared = members.filter(x => x.report).map(x => x.user_id);
         let reports = [];
@@ -1481,7 +1493,7 @@ async function classes(request, env, url, ctx) {
       const progress = await q(env, `class_progress?class_id=eq.${id}&user_id=eq.${uid}&select=share_id,total,done,star,updated_at`) || [];
       let board = null;
       if (c.leaderboard) {
-        const members = await q(env, `class_members?class_id=eq.${id}&select=user_id,nickname`) || [];
+        const members = await q(env, `class_members?class_id=eq.${id}&select=*`) || [];   // * : works before the title column exists
         const all = await q(env, `class_progress?class_id=eq.${id}&select=share_id,user_id,done,star`) || [];
         const every = await q(env, `class_items?class_id=eq.${id}&select=share_id`) || [];   // all the class's work, not only this student's
         board = leaderboard(members, all, new Set(every.map(i => i.share_id)), uid);
@@ -2585,7 +2597,7 @@ async function friends(request, env, url, ctx) {
       const profs = all.length ? await q(env, `friend_profiles?user_id=${inList(all)}&select=*`) || [] : [];       // * : works before the level column exists
       const P = new Map(profs.map(p => [p.user_id, p]));
       const card = id => { const p = P.get(id) || {}; return { id, nickname: p.nickname || '(ไม่มีชื่อ)' }; };
-      const stats = id => { const p = P.get(id) || {}; return { ...card(id), streak: p.streak || 0, week_words: p.week_words || 0, total_words: p.total_words || 0, level: p.level || 0, badges: p.badges || 0, updated_at: p.updated_at || null }; };
+      const stats = id => { const p = P.get(id) || {}; return { ...card(id), streak: p.streak || 0, week_words: p.week_words || 0, total_words: p.total_words || 0, level: p.level || 0, badges: p.badges || 0, title: p.title || null, updated_at: p.updated_at || null }; };
       const blockedSet = new Set(blocks.map(b => b.blocked));
       const friendSet = new Set(rows.filter(r => r.status === 'accepted').map(r => (r.a === uid ? r.b : r.a)));
       return json({
@@ -2606,11 +2618,14 @@ async function friends(request, env, url, ctx) {
       const row = { user_id: uid, nickname, student: !!who.anon, updated_at: new Date().toISOString(),
         ...(body.stats ? { streak: n(st.streak, 100000), week_words: n(st.week_words, 1000000), total_words: n(st.total_words, 1000000) } : {}) };
       const lv = body.stats && st.level !== undefined ? { level: n(st.level, 999), badges: n(st.badges, 500) } : {};   // 🗺️ (supabase/2026-11-journey.sql)
+      const tt = body.stats && st.title !== undefined && cleanTitle(st.title) !== false ? { title: cleanTitle(st.title) } : {};   // 📜 (supabase/2026-12-titles.sql)
       for (let tries = 0; tries < 6; tries++) {
         const code = (!cur || body.regenerate === true) ? newFriendCode() : cur.code;
         const put = extra => q(env, 'friend_profiles?on_conflict=user_id', { method: 'POST', headers: { prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ ...row, ...extra, code }) });
         try {
-          try { await put(lv); } catch (e) { if (e.status !== 400 || !Object.keys(lv).length) throw e; await put({}); }   // level column not added yet
+          // the newest columns first; a column not added yet → without it
+          const tries2 = [{ ...lv, ...tt }, lv, {}].filter((x, i, a) => i === a.length - 1 || Object.keys(x).length > Object.keys(a[i + 1]).length);
+          for (let i = 0; ; i++) { try { await put(tries2[i]); break; } catch (e) { if (e.status !== 400 || i === tries2.length - 1) throw e; } }
           return json({ ok: true, code, nickname });
         } catch (e) { if (e.status !== 409 || (cur && body.regenerate !== true)) throw e; }
       }

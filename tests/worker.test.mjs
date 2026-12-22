@@ -564,6 +564,15 @@ import { pickProvider, geminiModels, COMPARE_MODELS } from '../src/worker.js';
   assert.deepEqual(r.j.progress.map(p => p.share_id), ['ShareDeck01']);                                    // only their own
   assert.equal((await go(`/api/classes/${cls.id}`, 'GET', null, 'xx')).status, 404);                       // outsiders see nothing
   r = await go('/api/classes', 'GET', null, 'tt'); assert.equal(r.j.teaching[0].members, 2);
+  // 📜 the title a student shows: only "<category>:<step>", in every class they are in; the teacher sees it
+  const { cleanTitle } = await import('../src/worker.js');
+  assert.equal(cleanTitle('phrasal-verbs:3'), 'phrasal-verbs:3'); assert.equal(cleanTitle(null), null); assert.equal(cleanTitle('<b>x</b>:1'), false); assert.equal(cleanTitle('idioms:4'), false);
+  assert.equal((await go('/api/classes/title', 'POST', { title: 'จอมยุทธ์' }, 's1')).j.error, 'bad_title');
+  assert.deepEqual((await go('/api/classes/title', 'POST', { title: 'phrasal-verbs:2' }, 's1')).j, { ok: true, title: 'phrasal-verbs:2' });
+  r = await go(`/api/classes/${cls.id}`, 'GET', null, 'tt');
+  assert.deepEqual(r.j.members.map(x => [x.nickname, x.title]).sort(), [['Mint', 'phrasal-verbs:2'], ['Ploy', null]]);
+  assert.equal((await go('/api/classes/title', 'POST', { title: null }, 's1')).j.title, null);
+  assert.equal(db.class_members.find(x => x.nickname === 'Mint').title, null);
   r = await go('/api/classes', 'GET', null, 's1'); assert.deepEqual(r.j.learning, [{ id: cls.id, name: 'ป.4/2 ภาษาอังกฤษ', kind: 'class', nickname: 'Mint', report: false }]);
   // 📈 learning reports: kept only while shared; the teacher sees only those who share
   const rep = { s: { streak: 2, week: 9, total: 30, star: 4, min7: 12, last: '2026-11-19' }, days: [['2026-11-19', 5, 6, 1, { quiz: 4, evil: 1 }]], weak: [['cat', 'แมว', 3]], stage: 'p34', extra: 'x'.repeat(50), ach: { lv: 7, xp: 1240, place: 3, n: 12, total: 33, recent: [['w100', 20400], ['bad id!', 1]] } };
@@ -886,7 +895,7 @@ import { pickProvider, geminiModels, COMPARE_MODELS } from '../src/worker.js';
 // ---------- class leaderboard ----------
 {
   const { leaderboard } = await import('../src/worker.js');
-  const members = [{ user_id: 'a', nickname: 'Mint' }, { user_id: 'b', nickname: 'Ploy' }, { user_id: 'c', nickname: 'Beam' }, { user_id: 'd', nickname: 'Air' }];
+  const members = [{ user_id: 'a', nickname: 'Mint', title: 'idioms:1' }, { user_id: 'b', nickname: 'Ploy' }, { user_id: 'c', nickname: 'Beam' }, { user_id: 'd', nickname: 'Air' }];
   const prog = [
     { user_id: 'a', share_id: 's1', done: 5, star: 2 }, { user_id: 'a', share_id: 's2', done: 3, star: 3 },
     { user_id: 'b', share_id: 's1', done: 8, star: 5 },
@@ -897,6 +906,7 @@ import { pickProvider, geminiModels, COMPARE_MODELS } from '../src/worker.js';
     [[1, 'Beam', 8, 5, false], [1, 'Mint', 8, 5, true], [1, 'Ploy', 8, 5, false], [4, 'Air', 0, 0, false]]);
   assert.equal(rows[0].done, 8); assert.equal(rows.filter(r => r.rank === 1).length, 3); assert.equal(rows[3].rank, 4);
   assert.equal(rows.find(r => r.me).nickname, 'Mint');
+  assert.deepEqual(rows.map(r => r.title), [null, 'idioms:1', null, null]);                // 📜 the title they show
   assert.ok(rows.every(r => !('user_id' in r)));                                     // no ids leak to students
   console.log('leaderboard tests passed');
 }
