@@ -51,11 +51,11 @@ $('#qform').addEventListener('submit', e=>{
     if(RD.key!==roundKey('quiz')) roundStart('quiz');
     if(!clean) roundMiss(id);
     srsAnswer(rp, scene().id, key, clean); if(clean) rp.star[key]=true; saveProg(); markActive(1); fxGood(id, xp);
-    setMsg('ok', (clean?'ถูกต้อง! เก่งมาก ★ ':'ถูกต้อง! ✓ ')+it.word+artNote(res));
+    setMsg('ok', (clean?'ถูกต้อง! เก่งมาก ★ ':'ถูกต้อง! ✓ ')+it.word+artNote(res)+(clean || rp.star[key] ? '' : ' · รอบหน้าพิมพ์เองโดยไม่ใช้ตัวช่วยจะได้ ★'));
     speak(sayOf(id));
     updateOverlay(); renderSub();
     setTimeout(()=>{ if(G.quizId===id){ closeQuiz(); } const pp=prog();
-      if(!allBefore && ids().every(i=>pp.done[i])) roundEnd({ game:'quiz', right:ids().filter(i=>pp.star[i]).length, total:ids().length, title:'🎉 ทบทวนครบทุกคำแล้ว!', boss:true }); }, 1100);
+      if(!allBefore && ids().every(i=>pp.done[i])) roundEnd({ game:'quiz', right:ids().filter(i=>pp.star[i]).length, total:ids().length, title:'🎉 ทบทวนครบทุกคำแล้ว!', boss:true }); }, clean || rp.star[key] ? 1100 : 2400);
     return;
   }
   G.qMiss[id]=true; fxBad(null);
@@ -67,16 +67,24 @@ $('#qform').addEventListener('submit', e=>{
   else setMsg('bad','ยังไม่ใช่ ลองอีกครั้ง หรือกด 💡 คำใบ้');
   shakeCard();
 });
+// ★ is for a word typed right with no help: the first times help is used on a word without ★, say so
+function helpNote(id){
+  if(!id || G.used[id]) return;
+  const rp=progRaw(); if(rp.star && rp.star[pk(id)]) return;
+  const n=store.get('pv-starhint',0)|0; if(n>=5) return;
+  store.set('pv-starhint', n+1);
+  toast('ใช้ตัวช่วยแล้ว: คำนี้จะได้ ✓ แต่ยังไม่ได้ ★ (ได้ ★ เมื่อพิมพ์เองโดยไม่ใช้ตัวช่วย ในรอบหน้า)', 4000);
+}
 $('#qhint').addEventListener('click',()=>{
   const id=G.quizId; if(!id) return;
   const max=normFor(items()[id].word, items()[id]).length;
   const lvl=G.help[id]||0;
   if(lvl>=max){ setMsg('info','เปิดคำใบ้หมดแล้ว ลองพิมพ์ดูนะ'); return; }
-  G.help[id]=lvl+1; G.used[id]=true; renderClue(); setMsg('',''); positionQ(); $('#qin').focus();
+  helpNote(id); G.help[id]=lvl+1; G.used[id]=true; renderClue(); setMsg('',''); positionQ(); $('#qin').focus();
 });
-$('#qsay').addEventListener('click',()=>{ if(!G.quizId) return; if(listStyle(scene())!=='listen') G.used[G.quizId]=true; speak(sayOf(G.quizId)); $('#qin').focus(); });
+$('#qsay').addEventListener('click',()=>{ if(!G.quizId) return; if(listStyle(scene())!=='listen'){ helpNote(G.quizId); G.used[G.quizId]=true; } speak(sayOf(G.quizId)); $('#qin').focus(); });
 $('#qshow').addEventListener('click',()=>{
-  if(!G.quizId) return; G.used[G.quizId]=true;
+  if(!G.quizId) return; helpNote(G.quizId); G.used[G.quizId]=true;
   setMsg('info','เฉลย: '+items()[G.quizId].word+' — ลองพิมพ์ตามเพื่อจำนะ'); speak(sayOf(G.quizId)); $('#qin').value=''; $('#qin').focus();
 });
 $('#qclose').addEventListener('click',()=>closeQuiz());
