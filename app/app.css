@@ -1707,3 +1707,15 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .mmeta{gap:14px!important;font-size:13px;color:#4a4458}
 .mabwrap{margin:0 0 12px}
 .mabwrap>summary{cursor:pointer;color:#5b4fc4;font-weight:600;font-size:14px;margin:0 0 8px}
+
+.mgwrap{margin:12px 0 4px;border:1px solid #e6dcf5;border-radius:16px;background:#f8f5fd;padding:10px 14px}
+.mgwrap>summary{cursor:pointer;font-weight:700;color:#5b4fc4}
+.mguide{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.mguide>.note{margin:0}
+.mgstep{background:#fff;border:1px solid #efe6da;border-radius:12px;padding:10px 12px}
+.mgstep.now{border-color:#e9b44c;background:#fffaf0}
+.mgstep.got{opacity:.65}
+.mgstep em{font-style:normal;color:#1f7a3f;font-size:13px}
+.mgstep ul{margin:6px 0 0;padding-left:20px;color:#4a4458;font-size:14px;line-height:1.5}
+.mgbtn{margin-top:8px}
+.mgwhen{display:inline-block;margin-top:8px;font-size:13px;color:var(--muted)}

@@ -52,8 +52,14 @@ async def main():
         out['before'] = await pg.evaluate(COPY, ['give'])
         # the library now has "give" with 3 words and a new picture
         STATE['v'] = V2; STATE['full'] = []
-        await pg.reload(); await pg.wait_for_timeout(3000)
-        toast = await pg.evaluate("(document.querySelector('#toast')||{}).innerText||''")
+        await pg.reload()
+        toast = ''
+        for _ in range(60):                                                    # until the copy is updated (slow machines too)
+            await pg.wait_for_timeout(250)
+            t = await pg.evaluate("(document.querySelector('#toast')||{}).innerText||''")
+            if 'อัปเดตฉากจากคลังภาพ' in t: toast = t
+            if toast and (await pg.evaluate(COPY, ['give']))['ver'] == 2: break
+        await pg.wait_for_timeout(500)
         out['after'] = await pg.evaluate(COPY, ['give'])
         out['put'] = await pg.evaluate(COPY, ['put'])
         out['fetched'] = sorted(STATE['full'])

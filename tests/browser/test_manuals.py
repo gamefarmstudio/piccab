@@ -60,15 +60,23 @@ async def main():
         out['about'] = await pg.inner_text('#manualsView .mabout')                                  # before starting: what it holds
         out['rungs'] = [await pg.get_attribute(f'#manualsView .mrung >> nth={i}', 'class') for i in range(3)]
         out['go'] = await pg.inner_text('#manualsView .mgo')
+        out['guide0'] = [await pg.locator('#manualsView details.mgwrap[open]').count(), await pg.inner_text('#manualsView .mguide'),
+                         await pg.locator('#manualsView .mgstep.now').count()]                    # 🧭 open the first time, step 1 marked
         await pg.screenshot(path=shot('man_detail0.png'))
         await pg.click('#manualsView .mgo'); await pg.wait_for_timeout(1500)                       # adds chapter 1 and opens it
         out['opened'] = [await pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('pv-gal')||'{}'))"), await pg.is_visible('#playView')]
         await pg.evaluate("document.querySelector('#homeBtn').click()"); await pg.wait_for_timeout(500)
         await pg.click('.hubs .tile.mtile'); await pg.wait_for_timeout(500)
         out['remembered'] = await pg.locator('#manualsView .mladder').count()                     # back to the manual that was open
+        out['guide1'] = await pg.locator('#manualsView details.mgwrap[open]').count()              # then folded
         out['about_folded'] = [await pg.locator('#manualsView details.mabwrap').count(), await pg.locator('#manualsView details.mabwrap[open]').count()]
         await open_manual(pg)
         await pg.click('#manualsView .mrow >> nth=1 >> button'); await pg.wait_for_timeout(1500)   # chapter 2: ➕ start
+        out['mode_new'] = await pg.evaluate("document.querySelector('#modes button.on').dataset.mode")   # a new chapter: look at the words first
+        await pg.evaluate("document.querySelector('#homeBtn').click()"); await pg.wait_for_timeout(400); await pg.click('.hubs .tile.mtile'); await pg.wait_for_timeout(400)
+        out['row'] = await pg.inner_text('#manualsView .mrow >> nth=0')
+        await pg.click('#manualsView .mrow >> nth=0 >> button'); await pg.wait_for_timeout(1200)        # a started one: the typing review, which counts
+        out['mode_go'] = [await pg.evaluate("document.querySelector('#modes button.on').dataset.mode"), await pg.evaluate("document.querySelector('#toast').innerText")]
         out['both'] = sorted(await pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('pv-gal')||'{}'))"))
         out['quiet'] = await pg.evaluate("localStorage.getItem('pv-titles')")                     # nothing earned yet
         # 📖 every word passed → ศิษย์, celebrated, shown
@@ -100,6 +108,10 @@ async def main():
     check(out['about_folded'] == [1, 0], 'once started, the about box folds away', out['about_folded'])
     check('ม.1–3' in out['cards'][0] and 'give up, give back, put off' in out['cards'][0], 'the card: level and a few words', out['cards'])
     check('now' in out['rungs'][0] and 'lock' in out['rungs'][1] and 'Phrasal verbs: give' in out['go'], 'three steps; the next chapter to start', (out['rungs'], out['go']))
+    check(out['guide0'][0] == 1 and all(x in out['guide0'][1] for x in ['ขั้น 1 · ✓ ผ่าน', 'ขั้น 2 · ★ ได้ดาว', 'ขั้น 3 · 🏯 จำได้นาน', '⌨️ ทบทวน', '1 → 3 → 7 วัน', '➕ เริ่มบทแรกที่ยังไม่เริ่ม']) and out['guide0'][2] == 1 and out['guide1'] == 0,
+          '🧭 the guide: open the first time, each step and how, a button for the next step; folded after', (out['guide0'], out['guide1']))
+    check(out['mode_new'] == 'learn' and out['mode_go'][0] == 'quiz' and '✓' in out['mode_go'][1] and 'ผ่าน 0/2' in out['row'] and 'ดาว 0/2' in out['row'] and 'จำได้ 0/2' in out['row'],
+          'a new chapter opens on the words; a started one on the typing review, with what counts; labelled counts', (out['mode_new'], out['mode_go'], out['row']))
     check(out['remembered'] == 1, 'the manual that was open opens again', out['remembered'])
     check(out['opened'] == [['gv1'], True] and out['both'] == ['gv1', 'gv2'], 'starting a chapter adds it to the library and opens it', (out['opened'], out['both']))
     check(out['quiet'] in (None, '{}'), 'nothing earned before practising', out['quiet'])
