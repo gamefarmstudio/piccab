@@ -73,7 +73,7 @@ async def main():
     out['all_words']=sum(g['word_count'] for g in gs2)
     check(out['updated']==6 and out['give2']==(18, 18, 9, True, 'give it up for', True, (1200, 988)) and out['all_words']==152,
           'full list: 6 chapters updated in place (same id), 8 new, 152 words', (out['updated'], out['give2'], out['all_words'], out['result2'][:400]))
-    # 💬 Idioms: the same tool, no "GIVE + …" heading, 5 scenes of 10 with a picture on every card
+    # 💬 Idioms: the same tool, no "GIVE + …" heading, 18 scenes with a picture on every card
     d2=tempfile.mkdtemp()
     subprocess.run([sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/idioms.json'), d2], check=True, capture_output=True)
     ij=[json.load(open(f)) for f in sorted(glob.glob(d2+'/*.json'))]
@@ -81,7 +81,11 @@ async def main():
     out['idioms']=[(m['category'], len(m['items']), len(m['sentences'])) for m in ij]
     out['idiom_pics']=all(w.get('pic','').startswith('<svg') for g in src2['groups'] for w in g['words'])
     out['idiom_alts']=[i.get('alts') for m in ij for i in m['items'] if i['word']=="lose one's temper"]
-    check(out['idioms']==[('idioms', 10, 10)]*5 and out['idiom_pics'] and out['idiom_alts']==[['lose your temper']], 'Idioms: 5 scenes × 10 words, sentences, pictures', (out['idioms'], out['idiom_pics'], out['idiom_alts']))
+    allid=[w['word'] for g in src2['groups'] for w in g['words']]
+    out['idiom_n']=(len(ij), sum(n for _, n, _ in out['idioms']), all(n==k for _, n, k in out['idioms']), sorted({w for w in allid if allid.count(w)>1}))
+    out['idiom_missing']=[w['word'] for g in src2['groups'][5:] for w in g['words'] if not any(f.lower() in w['en'].lower() for f in [w['word']]+w.get('alts',[]))]
+    check(out['idiom_n']==(18, 177, True, []) and out['idiom_pics'] and out['idiom_alts']==[['lose your temper']] and not out['idiom_missing'],
+          'Idioms: 18 scenes, 177 words, each with a sentence and a picture, none twice', (out['idiom_n'], out['idiom_pics'], out['idiom_alts'], out['idiom_missing']))
     # 🎯 Entrance exam ม.1: 6 scenes × 10 words, ป.5–6 · A2, every stage and level one the server accepts
     d3=tempfile.mkdtemp()
     subprocess.run([sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/exam-m1.json'), d3], check=True, capture_output=True)
