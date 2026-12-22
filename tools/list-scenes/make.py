@@ -2,8 +2,11 @@
 Thai meaning, and a JSON file with each card's box and the example sentences.
 
     python3 tools/list-scenes/make.py tools/list-scenes/phrasal-verbs.json /tmp/out
+    python3 tools/list-scenes/make.py tools/list-scenes/phrasal-verbs.json /tmp/out give "go 1"   # only these chapters
 
 Then 🛡️ admin → 🖼️ คลังภาพ → นำเข้า: choose all the .jpg and .json files together ("crop": false keeps the edges).
+A group with "replace": true updates the library scene of the same title in place (same id, so learners keep their
+progress: their copies take the new words and picture the next time the library loads).
 Needs Playwright with Chrome (as for the browser tests): CHROME=/path/to/chrome.
 """
 import asyncio, base64, json, os, re, sys
@@ -97,16 +100,17 @@ PAGE = re.sub(r'F:([a-z0-9-]+\.woff2)', lambda m: font(m.group(1)), PAGE)
 
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
-async def main(src, out):
+async def main(src, out, only=()):
     d = json.loads(Path(src).read_text('utf8')); out = Path(out); out.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
         pg = await b.new_page(); await pg.set_content(PAGE); await pg.wait_for_timeout(300)
         for g in d['groups']:
+            if only and not any(slug(g['title']).endswith('-' + slug(o)) for o in only): continue
             r = await pg.evaluate('([g,s,p])=>draw(g,s,p)', [g, d.get('subtitle', ''), g.get('plus', d.get('plus', True))])   # a group can drop the "+ …" too
             name = slug(g['title'])
             (out / f'{name}.jpg').write_bytes(base64.b64decode(r['img'].split(',', 1)[1]))
-            meta = { 'crop': False, 'title': g['title'], 'title_th': g.get('title_th', ''), 'category': d['category'], 'level': d.get('level', 'intermediate'),
+            meta = { 'crop': False, **({'replace': True} if g.get('replace') else {}), 'title': g['title'], 'title_th': g.get('title_th', ''), 'category': d['category'], 'level': d.get('level', 'intermediate'),
                      'stage': g.get('stage', d.get('stage')), 'cefr': g.get('cefr', d.get('cefr')),
                      'items': [{ 'word': w['word'], 'th': w['th'], **({'alts': w['alts']} if w.get('alts') else {}), 'box': bx } for w, bx in zip(g['words'], r['boxes'])],
                      'sentences': [{ 'en': w['en'], 'th': w['en_th'], 'words': [w['word']] } for w in g['words'] if w.get('en')] }
@@ -114,4 +118,4 @@ async def main(src, out):
             print(f'{name}: {len(g["words"])} words, {r["w"]}x{r["h"]}')
         await b.close()
 
-asyncio.run(main(sys.argv[1], sys.argv[2]))
+asyncio.run(main(sys.argv[1], sys.argv[2], sys.argv[3:]))

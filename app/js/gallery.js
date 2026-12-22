@@ -1,12 +1,13 @@
 // Piccab — Picture library (คลังภาพ): ready-made scenes, and their admin tab.
 import { G, $, el, ic, progress, S, scenes, store, tally, toast, UI } from './core.js';
-import { forgetSceneLocal, saveProg, saveScenes } from './progress.js';
+import { forgetSceneLocal, imgSaved, saveProg, saveScenes } from './progress.js';
 import { ask, closeModal, goHome, openModal, openScene } from './scene.js';
 import { LIB, renderGallery, renderHome } from './home.js';
+import { SENT } from './sentence.js';
 import { ADM, adminApi } from './admin.js';
 import { renderPath, stageLabel } from './path.js';
 import { blobToDataUrl } from './share.js';
-import { syncDeleted } from './sync.js';
+import { saveSyncMem, SYNC, syncDeleted } from './sync.js';
 
 // ---------- picture library (คลังภาพ): ready-made scenes made by the Piccab team, free to add (no AI credits) ----------
 var GAL={ data:null, busy:false, cat:'all' };   // var + function declarations: renderLibrary() may run before this part of the script
@@ -22,8 +23,54 @@ async function loadGallery(force){
   GAL.busy=true;
   const r=await fetch('/api/gallery').then(x=>x.ok?x.json():null).catch(()=>null);
   GAL.busy=false; GAL.data=r && Array.isArray(r.scenes) ? r : { categories:[], scenes:[], offline:!r };
+  galViews();
+  if(r) galRefreshCopies();
+}
+function galViews(){
   if(S.view==='library') renderPicLib(); else if(S.view==='path') renderPath(); else if(S.view==='home') renderHome();
   else if(S.view==='manuals' || S.view==='journey' || S.view==='class') renderGallery();   // 📜 manuals, and the titles (ฉายา) shown by names
+}
+// 🔄 A library scene changed after you added it (more words, a new picture, e.g. two chapters made one): your copy takes
+// the new version. Words you had keep their item ids, so their progress (✓ ★ and reviews) stays.
+// pv-galv: my scene id → the picture version this device has, so each device fetches the new picture once.
+var galVer=store.get('pv-galv',{})||{};
+var galRefreshing=false;
+async function galRefreshCopies(){
+  if(galRefreshing || !GAL.data || GAL.data.offline) return;
+  galRefreshing=true;
+  let n=0;
+  try{
+    for(const g of GAL.data.scenes||[]){
+      const sid=galMine(g.id), sc=sid && scenes().find(x=>x.id===sid);
+      if(!sc || !g.img_ver || galVer[sid]===g.img_ver) continue;
+      if(S.view==='play' && S.sceneId===sid) continue;                       // not while it is being played: next time
+      const have=new Set(Object.values(sc.items||{}).map(it=>String(it.word||'').toLowerCase()));
+      const more=Array.isArray(g.wl) && g.wl.some(([w])=>!have.has(String(w).toLowerCase()));
+      if(!(sc.meta && sc.meta.gv) && !more){ galVer[sid]=g.img_ver; continue; }   // added before versions were kept, and nothing new
+      if(await galRefreshCopy(g, sc).catch(()=>false)) n++;
+    }
+  } finally { galRefreshing=false; store.set('pv-galv', galVer); }
+  if(!n) return;
+  saveScenes();
+  toast(`อัปเดตฉากจากคลังภาพแล้ว ${n} ฉาก`, 3000);
+  galViews();
+}
+async function galRefreshCopy(g, sc){
+  const full=await fetch('/api/gallery/'+g.id).then(x=>x.ok?x.json():null).catch(()=>null);
+  if(!full || !full.items || full.img_ver!==g.img_ver) return false;         // the list is older than the scene: next load
+  const res=await fetch(galImg(g)); if(!res.ok) return false;
+  const img=await blobToDataUrl(await res.blob());
+  const old={};
+  for(const [id,it] of Object.entries(sc.items||{})){ const k=String(it && it.word || '').toLowerCase(); if(k && !(k in old)) old[k]=id; }
+  const items={};
+  for(const [id,it] of Object.entries(full.items)){ const keep=old[String(it && it.word || '').toLowerCase()]; items[keep && !(keep in items) ? keep : id]=JSON.parse(JSON.stringify(it)); }
+  Object.assign(sc, { w:full.w, h:full.h, items, img });
+  sc.meta={ ...(sc.meta||{}), gal:g.id, gv:g.img_ver };
+  imgSaved.delete(sc.id);                                                      // keep the new picture on this device
+  if(SYNC.mem && SYNC.mem.img && SYNC.mem.img[sc.id]){ delete SYNC.mem.img[sc.id]; saveSyncMem(); }   // and in the cloud, with the next sync
+  if(SENT && SENT.cache) delete SENT.cache[g.id];                              // its sentences again too
+  galVer[sc.id]=g.img_ver;
+  return true;
 }
 function renderPicLib(){
   const box=$('#galBox'); if(!box) return;
@@ -87,8 +134,9 @@ async function galCopy(g, full, name){
   if(!full) throw new Error('scene');
   const res=await fetch(galImg(g)); if(!res.ok) throw new Error('picture');
   const img=await blobToDataUrl(await res.blob());
-  const sc={ id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:String(name||full.title).slice(0,50), w:full.w, h:full.h, items:JSON.parse(JSON.stringify(full.items||{})), img, meta:{ gal:g.id } };
+  const sc={ id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:String(name||full.title).slice(0,50), w:full.w, h:full.h, items:JSON.parse(JSON.stringify(full.items||{})), img, meta:{ gal:g.id, ...(g.img_ver ? { gv:g.img_ver } : {}) } };
   G.customs.push(sc); saveScenes();
+  if(g.img_ver){ galVer[sc.id]=g.img_ver; store.set('pv-galv', galVer); }
   return sc.id;
 }
 async function addGalleryScene(g, full){

@@ -1,6 +1,7 @@
 """Picture library from a word list (tools/list-scenes/make.py): word cards with the Thai meaning, no photo.
-The admin imports the 10 Phrasal Verbs scenes (picture + JSON) in one go: right category, words on their cards,
-the example sentences linked to the phrasal verb (gave up → give up), and the edges kept ("crop": false)."""
+The admin imports the first 10 Phrasal Verbs scenes (picture + JSON) in one go: right category, words on their cards,
+the example sentences linked to the phrasal verb (gave up → give up), and the edges kept ("crop": false).
+Then the full 130 list: 6 chapters grow ("replace": true updates the scene in place, same id) and 8 are new."""
 import asyncio, glob, json, os, subprocess, sys, tempfile, urllib.request
 from playwright.async_api import async_playwright
 from common import *
@@ -17,9 +18,18 @@ def fake(path, body=None):
     with urllib.request.urlopen(rq) as x: return json.loads(x.read() or b'null')
 async def main():
     out={}; errs=[]
-    d=tempfile.mkdtemp()
-    subprocess.run([sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/phrasal-verbs.json'), d], check=True, capture_output=True)
-    files=sorted(glob.glob(d+'/*.jpg')+glob.glob(d+'/*.json')); out['files']=len(files)
+    # the first version: 10 chapters, the 6 that grew later with only their first words
+    full=json.load(open(os.path.join(ROOT,'tools/list-scenes/phrasal-verbs.json')))
+    FIRST={'GIVE':6, 'LOOK':6, 'GET':6, 'TURN':5, 'TAKE':5, 'BREAK':5}
+    v1={**full, 'groups':[{k:v for k,v in g.items() if k!='replace'} | {'words':g['words'][:FIRST.get(g['verb'], 99)]} for g in full['groups'][:10]]}
+    d=tempfile.mkdtemp(); v1p=os.path.join(d,'v1.json'); json.dump(v1, open(v1p,'w'), ensure_ascii=False)
+    subprocess.run([sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), v1p, d], check=True, capture_output=True)
+    files=sorted(glob.glob(d+'/*.jpg')+[f for f in glob.glob(d+'/*.json') if not f.endswith('v1.json')]); out['files']=len(files)
+    # the full list: only the chapters that changed or are new
+    CHANGED=['give','look','get','turn','take','break','make','come','let','move','go 1','go 2','fall','more']
+    d5=tempfile.mkdtemp()
+    subprocess.run([sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/phrasal-verbs.json'), d5, *CHANGED], check=True, capture_output=True)
+    files2=sorted(glob.glob(d5+'/*.jpg')+glob.glob(d5+'/*.json'))
     fake('/rest/v1/gallery_categories', {'id':'phrasal-verbs','name_th':'กริยาวลี (Phrasal Verbs)','name_en':'Phrasal verbs','emoji':'🔗','sort':130})   # supabase/2026-11-gallery-phrasal.sql
     async with async_playwright() as p:
         b=await launch(p)
@@ -30,10 +40,13 @@ async def main():
         await A.click('.admtabs button:has-text("คลังภาพ")'); await A.wait_for_timeout(1200)
         out['crop_on']=await A.is_checked('.galcrop')                                   # the default for Gemini pictures stays on
         await A.set_input_files('.galfiles', files); await A.wait_for_selector('#mbox h3:has-text("นำเข้าคลังภาพ")', timeout=90000)
-        out['result']=await A.inner_text('#mbox'); await A.click('#mbox button.primary'); await A.wait_for_timeout(1000)
+        out['result']=await A.inner_text('#mbox'); await A.click('#mbox button.primary'); await A.wait_for_timeout(1500)
+        gs=fake('/rest/v1/gallery_scenes')
+        await A.set_input_files('.galfiles', files2); await A.wait_for_selector('#mbox h3:has-text("นำเข้าคลังภาพ")', timeout=180000)
+        out['result2']=await A.inner_text('#mbox'); await A.click('#mbox button.primary'); await A.wait_for_timeout(500)
         await b.close()
-    src=json.load(open(os.path.join(ROOT,'tools/list-scenes/phrasal-verbs.json')))
-    gs=fake('/rest/v1/gallery_scenes')
+    src=v1
+    gs2=fake('/rest/v1/gallery_scenes')
     out['scenes']=sorted((g['category'], g['title'], g['word_count'], g.get('stage'), g.get('cefr'), g['level']) for g in gs)
     give=[g for g in gs if g['title']=='Phrasal verbs: give'][0]
     its=sorted(give['items'].values(), key=lambda x:(x['y'], x['x']))
@@ -52,6 +65,14 @@ async def main():
     check(out['crop_on'] and out['size']==(1200, 648) and all(abs(a-b)<=1 for a,b in zip(out['boxes'][0], (28, 128, 563, 152))) and abs(out['boxes'][-1][0]+out['boxes'][-1][2]-1172)<=1, 'boxes are the cards (edges kept)', (out['crop_on'], out['size'], out['boxes']))
     check(out['sent'] and out['sent'][0]==('My dad gave up smoking last year.', ['give up']), 'example sentences linked to the phrasal verb', out['sent'])
     check(out['cut_alts']==[['cut down']], '"cut down (on)": cut down on, or cut down', out['cut_alts'])
+    # the full 130 list: 6 chapters updated in place (same id, new words after the old ones, a new picture), 8 new, 18 in all
+    out['updated']=out['result2'].count('อัปเดตฉากเดิม')
+    give2=[g for g in gs2 if g['id']==give['id']][0]
+    its2=sorted(give2['items'].values(), key=lambda x:(x['y'], x['x']))
+    out['give2']=(len(gs2), len({g['title'] for g in gs2}), give2['word_count'], [i['word'] for i in its2][:6] == out['give_words'], its2[-1]['word'], give2['img_ver'] > give['img_ver'], (give2['w'], give2['h']))
+    out['all_words']=sum(g['word_count'] for g in gs2)
+    check(out['updated']==6 and out['give2']==(18, 18, 9, True, 'give it up for', True, (1200, 988)) and out['all_words']==152,
+          'full list: 6 chapters updated in place (same id), 8 new, 152 words', (out['updated'], out['give2'], out['all_words'], out['result2'][:400]))
     # 💬 Idioms: the same tool, no "GIVE + …" heading, 5 scenes of 10 with a picture on every card
     d2=tempfile.mkdtemp()
     subprocess.run([sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/idioms.json'), d2], check=True, capture_output=True)
@@ -76,17 +97,15 @@ async def main():
         return bad
     out['m1_missing']=[b for m in mj for b in holds(m)]
     check(len(mj)==6 and out['m1']==[('exam-m1', 'p56', 'A2', 'beginner', 10, 10)] and not out['m1_missing'], 'Exam ม.1: 6 scenes × 10 words, ป.5–6 · A2, each sentence holds its word', (len(mj), out['m1'], out['m1_missing']))
-    # 🔗 Phrasal verbs, set 2: the rest of the 130 list, 14 more chapters, none repeating set 1, the "more" chapter without "+ …"
-    d4=tempfile.mkdtemp()
-    subprocess.run([sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/phrasal-verbs-2.json'), d4], check=True, capture_output=True)
-    pj=[json.load(open(f)) for f in sorted(glob.glob(d4+'/*.json'))]
-    src4=json.load(open(os.path.join(ROOT,'tools/list-scenes/phrasal-verbs-2.json')))
-    one={w['word'] for g in json.load(open(os.path.join(ROOT,'tools/list-scenes/phrasal-verbs.json')))['groups'] for w in g['words']}
-    two=[i['word'] for m in pj for i in m['items']]
-    out['pv2']=(len(pj), len(two), len(set(two)), sorted(one & set(two)), sorted({(m['category'], m['stage'], m['cefr']) for m in pj}))
-    out['pv2_pics']=all(w.get('pic','').startswith('<svg') for g in src4['groups'] for w in g['words'])
-    out['pv2_missing']=[b for m in pj for b in holds(m)] + [m['title'] for m in pj if len(m['sentences'])!=len(m['items'])]
-    check(out['pv2']==(14, 100, 100, [], [('phrasal-verbs', 'm13', 'B1')]) and out['pv2_pics'] and not out['pv2_missing'],
-          'Phrasal verbs set 2: 14 scenes, 100 new words with pictures and sentences', (out['pv2'], out['pv2_pics'], out['pv2_missing']))
+    # 🔗 Phrasal verbs, the full 130 list: every word with a picture, each sentence holds its word, no word twice
+    pj=[json.load(open(f)) for f in sorted(glob.glob(d5+'/*.json'))]
+    allw=[w['word'] for g in full['groups'] for w in g['words']]
+    out['pv_pics']=all(w.get('pic','').startswith('<svg') for g in full['groups'] for w in g['words'])
+    old={w['word'] for g in v1['groups'] for w in g['words']}                     # set 1's sentences are in the past tense (gave up)
+    out['pv_missing']=[b for m in pj for b in holds({**m, 'sentences':[x for x in m['sentences'] if x['words'][0] not in old]})] + [m['title'] for m in pj if len(m['sentences'])!=len(m['items'])]
+    out['pv_twice']=sorted({w for w in allw if allw.count(w)>1})
+    out['pv_replace']=sorted(m['title'].split(': ')[1] for m in pj if m.get('replace'))
+    check(out['pv_pics'] and not out['pv_missing'] and not out['pv_twice'] and out['pv_replace']==['break','get','give','look','take','turn'],
+          'Phrasal verbs: pictures, sentences that hold their word, no word twice, 6 chapters replace', (out['pv_pics'], out['pv_missing'], out['pv_twice'], out['pv_replace']))
     finish('picture library: word lists', out, errs)
 asyncio.run(main())
