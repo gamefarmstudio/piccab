@@ -7,6 +7,7 @@ import { $, el, ic, progress, S, scenes, store, tally, toast, UI } from './core.
 import { dayNo, srsOf } from './progress.js';
 import { goHome, openScene } from './scene.js';
 import { renderGallery } from './home.js';
+import { startDueReview } from './decks.js';
 import { user } from './account.js';
 import { classApi } from './classes.js';
 import { reportFriendStatsSoon } from './friends.js';
@@ -16,7 +17,7 @@ import { ACH, showAchPop } from './journey.js';
 
 var MAN={ open:null, sent:null, t:null };
 var TIERS=[
-  { t:1, e:'📖', th:'ศิษย์', en:'Disciple', how:'ผ่านทุกคำในตำรา', k:'passed', mode:'learn' },
+  { t:1, e:'📖', th:'ศิษย์', en:'Disciple', how:'ผ่านทุกคำในตำรา', k:'passed', mode:'quiz' },
   { t:2, e:'⚔️', th:'จอมยุทธ์', en:'Warrior', how:'ได้ ★ ทุกคำ (พิมพ์ถูกเองโดยไม่ใช้ตัวช่วย)', k:'stars', mode:'quiz' },
   { t:3, e:'🏯', th:'ปรมาจารย์', en:'Grandmaster', how:'ทบทวนจนจำได้นาน: ตอบถูกในรอบทบทวน 7 วันครบทุกคำ', k:'kept', mode:'quiz' }];
 const TITLE_RE=/^[a-z][a-z0-9-]{1,30}:[1-3]$/;
@@ -103,6 +104,36 @@ async function practise(g, mode){
     catch(e){ toast('เก็บไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่'); return; }
   }
   openScene(sid, mode||'learn');
+  toast(mode==='quiz' ? 'พิมพ์ให้ถูก ได้ ✓ · ไม่ใช้ตัวช่วย ได้ ★' : 'ดูคำศัพท์ก่อน แล้วไปแท็บ ⌨️ ทบทวน เพื่อเก็บ ✓', 4000);
+}
+// 🧭 How to earn each step, with a button straight to the practice that counts for it
+function dueIn(P){   // words of this manual due for review today, and the day of the next one after that
+  const t=dayNo(); let due=0, next=null;
+  for(const c of P.ch){ if(!c.sid) continue; const sc=scenes().find(x=>x.id===c.sid); if(!sc) continue;
+    for(const i of Object.keys(sc.items||{})){ const r=srsOf(c.sid,i); if(!r) continue; if(r.d<=t) due++; else if(next==null || r.d<next) next=r.d; } }
+  return { due, next:next==null ? null : next-t };
+}
+function guideBox(m, P, goal){
+  const first=!store.get('pv-man-guide',false); if(first) store.set('pv-man-guide',true);
+  const chap=k=>P.ch.find(c=>!c.sid || c[k]<c.n);
+  const go=(label, c, mode)=>{ const b=el('button',{class:'mgbtn'}, label); b.addEventListener('click',async()=>{ b.disabled=true; await practise(c.g, mode); b.disabled=false; }); return b; };
+  const D=dueIn(P);
+  const steps=[
+    { T:TIERS[0], lines:['เปิดบท กดแท็บ ⌨️ ทบทวน แล้วแตะกรอบคำบนภาพ พิมพ์คำศัพท์ให้ถูก (หรือแท็บ 🎤 ฝึกพูด)', 'ยังไม่รู้จักคำ? ดูก่อนได้ที่แท็บ 👁 ดูคำศัพท์ (แท็บนี้ยังไม่นับ ✓)'],
+      btn:()=>{ const c=chap('passed'); return c ? go(c.sid ? '⌨️ ไปทบทวนบทที่ค้าง' : '➕ เริ่มบทแรกที่ยังไม่เริ่ม', c, c.sid ? 'quiz' : 'learn') : null; } },
+    { T:TIERS[1], lines:['แท็บ ⌨️ ทบทวน: พิมพ์ถูกเองโดยไม่กดตัวช่วย และไม่ตอบผิดก่อน', 'คำที่ได้ ✓ แล้วแต่ยังไม่มีดาว: แตะคำนั้นแล้วพิมพ์ใหม่ให้ถูกโดยไม่ใช้ตัวช่วย'],
+      btn:()=>{ const c=chap('stars'); return c && c.sid ? go('⌨️ ไปเก็บดาว', c, 'quiz') : null; } },
+    { T:TIERS[2], lines:['คำที่ผ่านแล้วจะนัดทบทวนหลัง 1 → 3 → 7 วัน ตอบถูกในรอบ 7 วัน = 🏯', 'ทบทวนตามวันนัดที่ปุ่ม 🔁 คำที่ต้องทบทวนวันนี้ (หน้าแรก) · ตอบก่อนวันนัดไม่นับ · ตอบผิดถอย 1 ขั้น'],
+      btn:()=>D.due ? (()=>{ const b=el('button',{class:'mgbtn'}, `🔁 ทบทวนคำที่ถึงรอบ (${D.due} คำ)`); b.addEventListener('click',()=>startDueReview()); return b; })()
+        : D.next!=null ? el('span',{class:'mgwhen',text: D.next===1 ? 'รอบทบทวนถัดไป: พรุ่งนี้' : `รอบทบทวนถัดไป: อีก ${D.next} วัน`}) : null }];
+  const body=el('div',{class:'mguide'},
+    el('p',{class:'note small',text:'เก็บทีละขั้น ครบทุกคำทุกบทในตำรา ถึงจะได้ฉายาขั้นนั้น'}),
+    ...steps.map(x=>{ const now=goal && goal.t===x.T.t, got=P.tier>=x.T.t;
+      return el('div',{class:'mgstep'+(now?' now':'')+(got?' got':'')},
+        el('b',{}, el('span',{'aria-hidden':'true',text:x.T.e+' '}), el('span',{text:x.T.t===1?'ขั้น 1 · ✓ ผ่าน':x.T.t===2?'ขั้น 2 · ★ ได้ดาว':'ขั้น 3 · 🏯 จำได้นาน'}), got ? el('em',{text:' ได้แล้ว'}) : null),
+        el('ul',{}, ...x.lines.map(t=>el('li',{text:t}))),
+        !got ? x.btn() : null); }));
+  return el('details',{class:'mgwrap', ...(first ? { open:'' } : {})}, el('summary',{text:'🧭 วิธีเก็บแต่ละขั้น'}), body);
 }
 const bar=(have,n)=>el('span',{class:'pbar'}, el('i',{style:`width:${n ? Math.round(have/n*100) : 0}%`}));
 // What a manual holds, to decide before training (from the library list: levels, words, sentences)
@@ -187,22 +218,21 @@ function manualDetail(v, m){
       el('div',{class:'grow'}, el('b',{'data-noi18n':'',text:titleName(m.cat.id+':'+T.t)}), el('small',{text:T.how}),
         !got ? el('span',{class:'mprog'}, bar(have,P.n), el('small',{text:`${have}/${P.n}`})) : null),
       got ? el('em',{text:'✓ ได้แล้ว'}) : now ? el('em',{class:'now',text:'กำลังฝึก'}) : null);
-  })));
+  })), guideBox(m, P, goal));
   if(next){
     const go=el('button',{class:'primary mgo'}, '▶ ', el('span',{text: next.sid ? 'ฝึกต่อ' : 'เริ่มบท'}), ' ', el('span',{'data-noi18n':'',text:next.g.title}));
-    go.addEventListener('click',async()=>{ go.disabled=true; await practise(next.g, goal.mode); go.disabled=false; });
+    go.addEventListener('click',async()=>{ go.disabled=true; await practise(next.g, next.sid ? goal.mode : 'learn'); go.disabled=false; });
     v.append(el('div',{class:'row mnext'}, go));
-    if(goal.t===3) v.append(el('p',{class:'note small',text:'คำที่ผ่านแล้วจะถึงรอบทบทวนหลัง 1, 3 และ 7 วัน · มาฝึกตามรอบ ตอบถูกในรอบ 7 วันครบทุกคำ = ปรมาจารย์'}));
   } else v.append(el('p',{class:'mdone',text:'🏯 สำเร็จวิชาครบทั้ง 3 ขั้นแล้ว!'}));
   // chapters
   v.append(el('h3',{class:'psub',text:'บทในตำรา'}),
     el('div',{class:'mchapters'}, ...P.ch.map((c,i)=>{
       const b=el('button',{class:'mch'+(c.sid?'':' new')}, c.sid ? '▶ ฝึก' : '➕ เริ่ม');
-      b.addEventListener('click',async()=>{ b.disabled=true; await practise(c.g, goal && c.sid && c.passed>=c.n ? goal.mode : 'learn'); b.disabled=false; });
+      b.addEventListener('click',async()=>{ b.disabled=true; await practise(c.g, c.sid ? 'quiz' : 'learn'); b.disabled=false; });
       return el('div',{class:'mrow'+(c.sid && c.n && c.kept>=c.n ? ' full' : '')},
         el('span',{class:'mno',text:String(i+1)}),
         el('div',{class:'grow'}, el('b',{'data-noi18n':'',text:c.g.title}),
-          el('small',{text: c.sid ? `✓ ${c.passed}/${c.n} · ★ ${c.stars}/${c.n} · 🏯 ${c.kept}/${c.n}` : `${c.n} คำ · ยังไม่เริ่ม`})),
+          el('small',{text: c.sid ? `✓ ผ่าน ${c.passed}/${c.n} · ★ ดาว ${c.stars}/${c.n} · 🏯 จำได้ ${c.kept}/${c.n}` : `${c.n} คำ · ยังไม่เริ่ม`})),
         b);
     })));
 }
