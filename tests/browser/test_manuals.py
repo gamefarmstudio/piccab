@@ -35,9 +35,8 @@ async def pops_of(pg, n=24):
     got = []
     for _ in range(n):
         await pg.wait_for_timeout(250)
-        if await pg.locator('.achpop.show').count():
-            t = await pg.inner_text('.achpop.show')
-            if t not in got: got.append(t)
+        t = await pg.evaluate("(()=>{ const e=document.querySelector('.achpop.show'); return e ? e.innerText : null; })()")   # read at once: it may go away
+        if t and t not in got: got.append(t)
     return got
 
 async def to_list(pg):
