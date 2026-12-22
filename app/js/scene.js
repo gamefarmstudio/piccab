@@ -446,7 +446,7 @@ function renderSub(){
     const p=prog(), d=ids().filter(i=>p.done[i]).length, st=ids().filter(i=>p.star[i]).length;
     const bar=el('span',{class:'bar'+(d===n?' full':'')},el('i')); bar.firstChild.style.width=(d/n*100)+'%';
     put(
-      el('span',{class:'hint'+(d===n?'':' tip'),text: d===n ? '🎉 ทบทวนครบทุกคำแล้ว เก่งมาก!' : `แตะสิ่งของ แล้วพิมพ์ว่ามันคืออะไรเป็นภาษา${LANGS[S.lang].name}`+(S.lang==='de'?' (ใส่ der/die/das ด้วยจะได้ ★)':'')}),
+      el('span',{class:'hint'+(d===n && st===n?'':' tip'),text: d===n && st===n ? '🎉 ได้ ★ ครบทุกคำแล้ว เก่งมาก!' : d===n ? `✓ ครบแล้ว · ยังไม่มี ★ ${n-st} คำ: แตะคำนั้นแล้วพิมพ์เองโดยไม่กด 💡 🔊 หรือดูเฉลย` : `แตะสิ่งของ แล้วพิมพ์ว่ามันคืออะไรเป็นภาษา${LANGS[S.lang].name}`+(S.lang==='de'?' (ใส่ der/die/das ด้วยจะได้ ★)':'')}),
       el('span',{class:'grow'}),
       el('span',{class:'pill'}, bar, `${d}/${n}`, el('span',{title:'ตอบถูกโดยไม่ใช้ตัวช่วย',text:`★ ${st}`})),
       listBtn(),
@@ -555,8 +555,9 @@ function select(id){
     if(AP.on){ apPause(); const i=AP.queue.indexOf(id); if(i>=0) AP.idx=i; apCounter(); }
     G.pinnedId=id; speak(sayOf(id)); setHL(); updateTag(); renderChips();
   } else if(S.mode==='quiz'){
-    if(prog().done[id]){ closeQuiz(); doFlash(id,'good',1800); speak(sayOf(id)); }
-    else openQuiz(id);
+    const p=prog();
+    if(p.done[id] && p.star[id]){ closeQuiz(); doFlash(id,'good',1800); speak(sayOf(id)); }
+    else openQuiz(id);                     // a new word, or one with ✓ but no ★ yet: type it (again) — with no help it earns ★
   } else if(S.mode==='find'){ findTap(id); }
   else if(S.mode==='speak'){ spkPick(id); }
   else if(S.mode==='sent'){ if(!sentTap(id)){ speak(sayOf(id)); doFlash(id,'good',900); } }
