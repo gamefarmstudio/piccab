@@ -581,7 +581,8 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .voiceset .vsbody{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;padding:8px 0 4px}
 .voiceset[open]{flex-basis:100%}
 /* home: path · journey · quests side by side */
-.hubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 6px}
+.hubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 6px}
+@media (max-width:760px){ .hubs{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .hubs .tile{margin:0;min-width:0}
 .hubs .tile .grow{min-width:0;flex:1}
 .hubs .tile small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1641,3 +1642,57 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .duelbl{display:block;color:var(--muted)}
 .duelbl.soon{color:#b4532a;font-weight:600}
 .duelbl.closed{color:var(--bad)}
+
+/* 📜 ตำราวิชา: manuals and titles (ฉายา) */
+.mtile .mic{background:#fff3df;font-size:20px;display:grid;place-items:center}
+.ttag{display:inline-block;margin:2px 0 0 6px;padding:1px 8px;border-radius:999px;background:#fff3df;border:1px solid #f3dca6;color:#8a5300;font-size:12px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.lb .ttag,.nick .ttag{margin-left:0;display:block;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.nick .ttag{font-size:11px}
+.bname .ttag{margin-left:6px}
+.jtitle{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:0 0 12px;padding:10px 14px;border:1px solid #f3dca6;border-radius:14px;background:linear-gradient(180deg,#fffaf0,#fff);text-align:left;cursor:pointer}
+.jtitle span{font-weight:700;font-size:16px;color:#8a5300}
+.jtitle small{color:var(--muted)}
+.mtitles{display:flex;flex-wrap:wrap;gap:8px}
+.mtitle{display:inline-flex;flex-direction:column;align-items:flex-start;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer;text-align:left}
+.mtitle small{font-size:11px;color:#1f7a3f;font-weight:600}
+.mtitle.on{border-color:#e9b44c;background:#fff8e6;box-shadow:0 0 0 2px #f3dca6 inset}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.mcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border:1px solid #efe6da;border-radius:18px;background:#fff;text-align:left;cursor:pointer;min-width:0}
+.mcard:hover{border-color:#d9cdbb}
+.mcard.done{border-color:#e9b44c;background:linear-gradient(180deg,#fffaf0,#fff)}
+.mcard b{font-size:16px;line-height:1.3}
+.mcard small{color:var(--muted)}
+.mce{font-size:30px;line-height:1}
+.mstep{font-size:13px;color:var(--muted);margin-top:4px}
+.mstep.got{color:#8a5300;font-weight:700}
+.msteps{display:flex;gap:4px;margin-top:6px}
+.msteps i{width:22px;height:6px;border-radius:3px;background:#ece5da}
+.msteps i.on{background:#e9b44c}
+.mback{margin:0 0 6px}
+.mhead{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.mhead h3{margin:0;font-size:20px}
+.mhead small{color:var(--muted)}
+.mladder{display:flex;flex-direction:column;gap:8px}
+.mrung>.grow,.mrow>.grow,.mhead>.grow{flex:1;min-width:0}
+.mrung{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #efe6da;border-radius:16px;background:#fff}
+.mrung b{display:block}
+.mrung small{color:var(--muted)}
+.mrung.got{border-color:#bfe3cb;background:#f3fbf6}
+.mrung.now{border-color:#e9b44c;background:#fffaf0}
+.mrung.lock{opacity:.7}
+.mrung em{font-style:normal;font-weight:700;color:#1f7a3f;white-space:nowrap}
+.mrung em.now{color:#8a5300}
+.mre{font-size:26px;width:36px;text-align:center}
+.mprog{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mprog .pbar{flex:1;max-width:260px}
+.mnext{margin:14px 0 4px}
+.mgo{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mdone{font-weight:700;color:#8a5300;margin:14px 2px}
+.mchapters{display:flex;flex-direction:column;gap:6px}
+.mrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #efe6da;border-radius:14px;background:#fff}
+.mrow.full{border-color:#bfe3cb;background:#f3fbf6}
+.mrow b{display:block}
+.mrow small{color:var(--muted)}
+.mno{width:28px;height:28px;border-radius:50%;background:#efeaf7;color:#5b4fc4;display:grid;place-items:center;font-weight:700;flex:none}
+.mch{flex:none;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600}
+.mch.new{background:#2d2a5a;color:#fff;border-color:#2d2a5a}

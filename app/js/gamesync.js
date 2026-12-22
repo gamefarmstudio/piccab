@@ -18,7 +18,8 @@ import { sendReportSoon } from './report.js';
 
 // local key → field in the account's row
 const GS_KEYS={ days:'pv-days', wstat:'pv-wstat', ach:'pv-ach', best:'pv-best', stk:'pv-stk', chestc:'pv-chestc', dq:'pv-dq',
-  bonusxp:'pv-bonusxp', boss:'pv-boss', timebest:'pv-timebest', sentbest:'pv-sentbest', stage:'pv-stage', matchbest:'pv-matchbest' };
+  bonusxp:'pv-bonusxp', boss:'pv-boss', timebest:'pv-timebest', sentbest:'pv-sentbest', stage:'pv-stage', matchbest:'pv-matchbest',
+  titles:'pv-titles', title:'pv-title' };
 const GS_LOCAL=new Set(Object.values(GS_KEYS));
 var GS={ off:false, busy:false, again:false, timer:null, applying:false, at:0 };
 
@@ -53,8 +54,12 @@ const MERGE={
   matchbest:(a,b)=>byKey(a,b,(x,y)=>{ const t=[num(x),num(y)].filter(Boolean); return t.length ? Math.min(...t) : 0; }),
   // the school year chosen: this device's choice, or the account's if none here
   stage:(a,b)=>a||b||'',
+  // 📜 titles: per manual the higher step (and the day it was first reached); the one shown: this device's choice
+  titles:(a,b)=>byKey(a,b,(x,y)=>{ x=obj(x); y=obj(y); const t=Math.max(num(x.t),num(y.t)), d=[x,y].filter(z=>num(z.t)===t).map(z=>num(z.d)).filter(Boolean);
+    return { t, d:d.length ? Math.min(...d) : 0 }; }),
+  title:(a,b)=>a||b||'',
 };
-const EMPTY={ days:{}, wstat:{}, ach:null, best:{}, stk:{}, chestc:{got:{},open:{}}, dq:null, bonusxp:0, boss:0, timebest:0, sentbest:{}, stage:'', matchbest:{} };
+const EMPTY={ days:{}, wstat:{}, ach:null, best:{}, stk:{}, chestc:{got:{},open:{}}, dq:null, bonusxp:0, boss:0, timebest:0, sentbest:{}, stage:'', matchbest:{}, titles:{}, title:'' };
 function gsLocal(){ const o={}; for(const [f,k] of Object.entries(GS_KEYS)) o[f]=store.get(k, EMPTY[f]); return o; }
 function gsMerge(a, b){ a=obj(a); b=obj(b); const o={}; for(const f of Object.keys(GS_KEYS)) o[f]=MERGE[f](a[f] ?? EMPTY[f], b[f] ?? EMPTY[f]); return o; }
 // the same content, whatever order the keys came in

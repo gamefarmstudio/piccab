@@ -64,6 +64,12 @@ async def main():
         # teacher sees both and the progress
         await T.click('#classView .ghead button.ghost'); await T.wait_for_timeout(1500)
         out['table']=[await r.inner_text() for r in await T.locator('.cltable tr').all()]
+        # 📜 a title the student chose to show (supabase/2026-12-titles.sql) appears by their name
+        mid=[m['user_id'] for m in state()['db']['class_members'] if m['nickname']=='พลอย'][0]
+        rq=urllib.request.Request(FAKE+f'/rest/v1/class_members?user_id=eq.{mid}', data=json.dumps({'title':'animals:2'}).encode(), method='PATCH',
+            headers={'content-type':'application/json','apikey':'sb_secret_test','authorization':'Bearer sb_secret_test'}); urllib.request.urlopen(rq).read()
+        await T.click('#classView .ghead button.ghost'); await T.wait_for_timeout(2000)
+        out['title_tag']=await T.locator('.cltable .nick .ttag').all_inner_texts()
         await T.screenshot(path=shot('cl4_teacher_progress.png'), full_page=True)
         # export: Excel + CSV
         async with T.expect_download() as dl: await T.click('.clexport button.primary')
@@ -91,6 +97,7 @@ async def main():
         # student can't create a class
         await S1.click('#classView button:has-text("สร้างห้องเรียน")'); await S1.wait_for_timeout(300); out['s1_create']=await S1.inner_text('#mbox p')
         await b.close()
+    check(out['title_tag']==['⚔️ จอมยุทธ์แห่งสัตว์'], '📜 the student\'s title by their name', out['title_tag'])
     check(len(out['code'])==6 and out['s1_prefill']==out['code'], 'class code and invite link', (out['code'], out['s1_prefill']))
     check(out['teacher_items'][1].startswith('🖼️ Afternoon tea') and 'kitchen' in out['teacher_items'][2], 'teacher assigns two scenes', out['teacher_items'])
     check(out['s1_items']==['Afternoon tea ☕','kitchen'] and out['s1_opened']=='kitchen', 'student sees and opens the assignments', (out['s1_items'], out['s1_opened']))

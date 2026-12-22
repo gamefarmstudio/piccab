@@ -7,9 +7,9 @@ import { closeModal, openModal } from './scene.js';
 import { allWords } from './home.js';
 import { makeCards, printNow } from './cards.js';
 import { classTestPages, NAMES, namesFrom, rosterEditor } from './classtests.js';
+import { examIn } from './sheets.js';
 import { user } from './account.js';
 import { CL, classApi, loadClasses, renderClass } from './classes.js';
-import { examIn } from './sheets.js';
 
 var TS={ q:store.get('pv-ts-q','pic'), hint:store.get('pv-ts-hint','none'), mix:store.get('pv-ts-mix',true)!==false, key:store.get('pv-ts-key',true)!==false };
 const TS_PIC_PER=12, TS_ROW_FIRST=17, TS_ROW_PER=19;   // questions a page: 3 × 4 pictures, or rows of meanings

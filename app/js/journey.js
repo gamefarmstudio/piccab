@@ -8,6 +8,7 @@ import { goHome, progOf } from './scene.js';
 import { days } from './home.js';
 import { galAdded } from './gallery.js';
 import { cefrRows } from './path.js';
+import { titleCheckSoon, titleName, titleShown } from './manuals.js';
 import { bonusXp, ownedCount, questCheck, stickerBook } from './rewards.js';
 
 // (var + function declarations: other parts may ask for these before this part of the script has run)
@@ -75,6 +76,7 @@ function journey(){
 function achCheckSoon(){ clearTimeout(ACH.t); ACH.t=setTimeout(achCheck, 1200); }
 function achCheck(){
   try{ questCheck(); }catch(e){}
+  try{ titleCheckSoon(); }catch(e){}
   let J; try{ J=journey(); }catch(e){ return; }
   const old=achState();
   store.set('pv-ach',{ earned:J.earned, lv:J.lv });
@@ -121,6 +123,7 @@ function renderJourney(){
   achCheck();
   const J=journey(), P=ACH_PLACES[J.place], need=J.next-J.xp, pct=Math.round((J.xp-J.cur)/(J.next-J.cur)*100);
   v.append(el('div',{class:'ghead'}, el('h2',{text:'🗺️ การเดินทางของฉัน'}), el('p',{text:'ฝึกคำ เก็บ XP เดินทาง สะสมตรา'})));
+  { const t=titleShown(); v.append(el('button',{type:'button',class:'jtitle',onclick:()=>goHome('manuals')}, el('span',{'data-noi18n':'',text: t && titleName(t) ? titleName(t) : '📜'}), el('small',{text: t ? 'ฉายาของฉัน · ดูตำราวิชา' : 'ยังไม่มีฉายา · เลือกตำราวิชาแล้วฝึกให้จบเล่ม'}))); }
   v.append(el('div',{class:'jhead'},
     el('div',{class:'jlv'}, el('small',{text:'เลเวล'}), el('b',{text:String(J.lv)})),
     el('div',{class:'grow'},
