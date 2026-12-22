@@ -370,4 +370,4 @@ function sentTakeCefr(sc, its){
   if(n) saveScenes();
 }
 
-export { loadSentences, reloadSentBest, renderSentSub, sceneWordsIn, sentIds, sentModeShown, sentReset, sentTap };
+export { loadSentences, reloadSentBest, renderSentSub, sceneWordsIn, SENT, sentIds, sentModeShown, sentReset, sentTap };

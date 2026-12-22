@@ -391,7 +391,7 @@ async function galPutImg(id, blob, thumb){
   const r=await fetch(`/api/admin/gallery/${id}/img${thumb?'?thumb=1':''}`,{ method:'PUT', headers:{ 'content-type':blob.type, ...(tok?{authorization:'Bearer '+tok}:{}) }, body:blob });
   if(!r.ok) throw new Error('อัปโหลดรูปไม่สำเร็จ ('+r.status+')');
 }
-async function galImportOne(p, cats){
+async function galImportOne(p, cats, scs){
   const meta=galParse(await p.json.text());
   const bmp=await createImageBitmap(p.img);
   const W0=bmp.width, H0=bmp.height, cut=GA.crop && meta.crop!==false ? 0.04 : 0;   // "crop": false — a picture we drew (no watermark)
@@ -400,13 +400,19 @@ async function galImportOne(p, cats){
   const items=galItems(meta.items, W0, H0, W1, H1, k);
   if(!Object.keys(items).length) throw new Error('ไม่มีคำที่ใช้ได้');
   const cat=GA.cat || String(meta.category||'').trim().toLowerCase();
-  const r=await adminApi('POST','/gallery',{ category: cats.includes(cat) ? cat : cats[0], title:String(meta.title||p.name).slice(0,60),
-    title_th:String(meta.title_th||'').slice(0,60), level:meta.level, w:W, h:H, items,
-    ...(stageById(meta.stage)?{ stage:meta.stage }:{}), ...(CEFR_NAME[meta.cefr]?{ cefr:meta.cefr }:{}), ...(Array.isArray(meta.sentences)?{ sentences:galSentences(meta.sentences, items) }:{}) }).catch(()=>({ok:false,j:{}}));
+  const body={ title_th:String(meta.title_th||'').slice(0,60), level:meta.level, w:W, h:H, items,
+    ...(stageById(meta.stage)?{ stage:meta.stage }:{}), ...(CEFR_NAME[meta.cefr]?{ cefr:meta.cefr }:{}), ...(Array.isArray(meta.sentences)?{ sentences:galSentences(meta.sentences, items) }:{}) };
+  // "replace": true — a new version of a scene already in the library (same title and category): it keeps its id, so the
+  // learners' copies take the new words and picture and keep their progress. The words first, then the picture, whose new
+  // version is what tells the copies to update.
+  const old=meta.replace===true ? galFind({ title:meta.title, category:cats.includes(cat) ? cat : '' }, scs||[]) : null;
+  const r=old ? await adminApi('PATCH','/gallery/'+old.id, body).catch(()=>({ok:false,j:{}}))
+    : await adminApi('POST','/gallery',{ category: cats.includes(cat) ? cat : cats[0], title:String(meta.title||p.name).slice(0,60), ...body }).catch(()=>({ok:false,j:{}}));
   if(!r.ok) throw new Error((r.j && r.j.error) || 'บันทึกไม่สำเร็จ');
-  await galPutImg(r.j.id, await galEncode(bmp, W1, H1, 480, Math.round(H*480/W), 0.8), true);
-  await galPutImg(r.j.id, await galEncode(bmp, W1, H1, W, H, 0.86), false);
-  return { n:Object.keys(items).length, catOk:cats.includes(cat), sent:r.j.sentences||0, sentLost:!!r.j.sentences_not_saved };
+  const id=old ? old.id : r.j.id;
+  await galPutImg(id, await galEncode(bmp, W1, H1, 480, Math.round(H*480/W), 0.8), true);
+  await galPutImg(id, await galEncode(bmp, W1, H1, W, H, 0.86), false);
+  return { n:Object.keys(items).length, catOk:cats.includes(cat), sent:r.j.sentences||0, sentLost:!!r.j.sentences_not_saved, upd:!!old };
 }
 async function galImport(files){
   const by={};
@@ -434,7 +440,7 @@ async function galImport(files){
   let i=0;
   for(const p of pairs.filter(p=>p.img && p.json)){
     toast(`กำลังนำเข้า ${++i}: ${p.name}…`, 60000);
-    try{ const r=await galImportOne(p, cats); done.push(`${p.name}: ${r.n} คำ · ประโยค ${r.sent}`+(r.sentLost?' (ประโยคยังไม่ถูกบันทึก: รัน SQL ก่อน)':'')+(r.catOk?'':' (ไม่รู้จักหมวด ใส่ไว้หมวดแรก)')); }
+    try{ const r=await galImportOne(p, cats, scs); done.push(`${p.name}: ${r.upd?'อัปเดตฉากเดิม · ':''}${r.n} คำ · ประโยค ${r.sent}`+(r.sentLost?' (ประโยคยังไม่ถูกบันทึก: รัน SQL ก่อน)':'')+(r.catOk?'':' (ไม่รู้จักหมวด ใส่ไว้หมวดแรก)')); }
     catch(e){ fail.push(`${p.name}: ${e && e.message || e}`); }
   }
   toast('นำเข้าเสร็จแล้ว', 1500);

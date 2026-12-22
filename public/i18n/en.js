@@ -583,6 +583,8 @@ const D={
   "👁 แสดงกรอบทั้งหมด: ปิด": "👁 Show all boxes: off",
   "ฉากนี้ยังไม่มีประโยค": "This scene has no sentences yet",
   "ด่าน": "Level",
+  "อัปเดตฉากเดิม · ": "Updated the scene · ",
+  "อัปเดตฉากจากคลังภาพแล้ว {0} ฉาก": "Updated {0} scenes from the picture library",
   "เกี่ยวกับตำรานี้": "About this manual",
   "{0} บท": "{0} chapters",
   "⏱ ฝึกวันละ {0} คำ ประมาณ {1} วันได้ขั้นแรก": "⏱ {0} words a day: about {1} days to the first step",
