@@ -11,6 +11,7 @@ import { user } from './account.js';
 import { classApi } from './classes.js';
 import { reportFriendStatsSoon } from './friends.js';
 import { addGalleryScene, catName, GAL, galMine, loadGallery } from './gallery.js';
+import { stageLabel } from './path.js';
 import { ACH, showAchPop } from './journey.js';
 
 var MAN={ open:null, sent:null, t:null };
@@ -104,6 +105,29 @@ async function practise(g, mode){
   openScene(sid, mode||'learn');
 }
 const bar=(have,n)=>el('span',{class:'pbar'}, el('i',{style:`width:${n ? Math.round(have/n*100) : 0}%`}));
+// What a manual holds, to decide before training (from the library list: levels, words, sentences)
+const PER_DAY=10;   // words a day, for "about how long"
+function manualInfo(m){
+  const levels=[...new Set(m.chapters.map(g=>stageLabel(g)).filter(Boolean))];
+  // chapter names: without the part they all share ("Phrasal verbs: give" → "give")
+  const pre=(()=>{ const t=m.chapters.map(g=>String(g.title||'')); const i=t[0] ? t[0].indexOf(': ') : -1;
+    return i>0 && t.every(x=>x.startsWith(t[0].slice(0,i+2))) ? i+2 : 0; })();
+  const names=m.chapters.map(g=>String(g.title||'').slice(pre));
+  // two words from each chapter, up to eight
+  const sample=[]; for(const g of m.chapters){ for(const [w] of (g.wl||[]).slice(0,2)) if(sample.length<8) sample.push(w); }
+  const n=m.chapters.reduce((a,g)=>a+(g.word_count||0),0), sent=m.chapters.reduce((a,g)=>a+(g.sentence_count||0),0);
+  return { levels, names, sample, n, sent, days:Math.max(1, Math.ceil(n/PER_DAY)) };
+}
+function aboutBox(m){
+  const I=manualInfo(m);
+  return el('div',{class:'mabout'},
+    el('b',{text:'เกี่ยวกับตำรานี้'}),
+    I.levels.length ? el('p',{}, el('span',{class:'mk',text:'ระดับ'}), el('span',{'data-noi18n':'',text:I.levels.join(' / ')})) : null,
+    el('p',{}, el('span',{class:'mk',text:`${m.chapters.length} บท`}), el('span',{class:'mchips'}, ...I.names.map(x=>el('span',{class:'pill','data-noi18n':'',text:x})))),
+    I.sample.length ? el('p',{}, el('span',{class:'mk',text:'ตัวอย่างคำ'}), el('span',{'data-noi18n':'',text:I.sample.join(', ')+(I.n>I.sample.length?' …':'')})) : null,
+    el('p',{class:'mmeta'}, el('span',{text:`📝 ${I.n} คำ`}), I.sent ? el('span',{text:`💬 ${I.sent} ประโยคตัวอย่าง`}) : null,
+      el('span',{text:`⏱ ฝึกวันละ ${PER_DAY} คำ ประมาณ ${I.days} วันได้ขั้นแรก`})));
+}
 function manualTile(){
   const t=titleShown();
   return el('button',{type:'button',class:'tile mtile',onclick:()=>goHome('manuals')},
@@ -142,6 +166,7 @@ function renderManuals(){
         el('span',{class:'mce','aria-hidden':'true',text:x.cat.emoji||'📘'}),
         el('b',{'data-noi18n':'',text:catName(x.cat)}),
         el('small',{text:`${x.chapters.length} บท · ${P.n} คำ`}),
+        (()=>{ const I=manualInfo(x); return el('span',{class:'msample','data-noi18n':'',text:[I.levels[0], I.sample.slice(0,3).join(', ')].filter(Boolean).join(' · ')}); })(),
         el('span',{class:'mstep'+(T?' got':'')}, T ? el('span',{'data-noi18n':'',text:titleName(x.cat.id+':'+P.tier)}) : el('span',{text:P.passed ? `ฝึกแล้ว ${P.passed}/${P.n} คำ` : 'ยังไม่เริ่ม'})),
         el('span',{class:'msteps','aria-hidden':'true'}, ...TIERS.map(t=>el('i',{class:P.tier>=t.t?'on':''}))));
     })));
@@ -152,6 +177,8 @@ function manualDetail(v, m){
   v.append(el('button',{type:'button',class:'linkbtn mback',onclick:()=>{ MAN.open=null; renderManuals(); }}, '← ', el('span',{text:'ตำราทั้งหมด'})),
     el('div',{class:'mhead'}, el('span',{class:'mce','aria-hidden':'true',text:m.cat.emoji||'📘'}),
       el('div',{class:'grow'}, el('h3',{'data-noi18n':'',text:catName(m.cat)}), el('small',{text:`${m.chapters.length} บท · ${P.n} คำ`}))));
+  const started=P.ch.some(c=>c.sid);
+  v.append(started ? el('details',{class:'mabwrap'}, el('summary',{text:'ℹ️ เกี่ยวกับตำรานี้'}), aboutBox(m)) : aboutBox(m));
   // the three steps
   v.append(el('div',{class:'mladder'}, ...TIERS.map(T=>{
     const have=Math.min(P[T.k], P.n), got=P.tier>=T.t, now=goal && goal.t===T.t;

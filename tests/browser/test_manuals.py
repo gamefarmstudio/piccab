@@ -10,10 +10,11 @@ CATS = [{'id': 'phrasal-verbs', 'name_th': 'กริยาวลี (Phrasal Ve
 def scene(gid, title, words):
     items = {f'{gid}i{k}': {'word': w, 'th': th, 'x': 20 + 200 * k, 'y': 40, 'w': 180, 'h': 120} for k, (w, th) in enumerate(words)}
     return {'id': gid, 'title': title, 'title_th': '', 'category': 'phrasal-verbs', 'level': 'intermediate', 'stage': 'm13', 'cefr': 'B1',
-            'img_ver': 1, 'word_count': len(words), 'w': 1000, 'h': 300, 'items': items}
+            'img_ver': 1, 'word_count': len(words), 'w': 1000, 'h': 300, 'items': items, 'sentence_count': len(words), 'wl': [[w, 'B1'] for w, _ in words]}
 FULL = {'gv1': scene('gv1', 'Phrasal verbs: give', [('give up', 'ยอมแพ้'), ('give back', 'คืนให้')]),
         'gv2': scene('gv2', 'Phrasal verbs: put', [('put off', 'เลื่อนออกไป'), ('put on', 'สวมใส่')])}
 LIST = {'categories': CATS, 'scenes': [{k: v for k, v in s.items() if k != 'items'} for s in FULL.values()]}
+FULL = {k: {x: y for x, y in v.items() if x not in ('wl', 'sentence_count')} for k, v in FULL.items()}
 PIC = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAGQAAAAeCAIAAABVOSykAAAARUlEQVR42u3QoQ0AAAgDsP3/KhqD4gU0adILmuniKApkyZIlS5YsBbJkyZIlS5YCWbJkyZIlS4EsWbJkyZKlQJYsWbJ+WvuPbKA+kn0JAAAAAElFTkSuQmCC')   # a plain 100×30 picture (PNG)
 
 async def extra(r):
@@ -56,6 +57,7 @@ async def main():
         out['cards'] = await pg.locator('#manualsView .mcard').all_inner_texts()
         await pg.screenshot(path=shot('man_list.png'))
         await pg.click('#manualsView .mcard'); await pg.wait_for_timeout(300)
+        out['about'] = await pg.inner_text('#manualsView .mabout')                                  # before starting: what it holds
         out['rungs'] = [await pg.get_attribute(f'#manualsView .mrung >> nth={i}', 'class') for i in range(3)]
         out['go'] = await pg.inner_text('#manualsView .mgo')
         await pg.screenshot(path=shot('man_detail0.png'))
@@ -64,6 +66,7 @@ async def main():
         await pg.evaluate("document.querySelector('#homeBtn').click()"); await pg.wait_for_timeout(500)
         await pg.click('.hubs .tile.mtile'); await pg.wait_for_timeout(500)
         out['remembered'] = await pg.locator('#manualsView .mladder').count()                     # back to the manual that was open
+        out['about_folded'] = [await pg.locator('#manualsView details.mabwrap').count(), await pg.locator('#manualsView details.mabwrap[open]').count()]
         await open_manual(pg)
         await pg.click('#manualsView .mrow >> nth=1 >> button'); await pg.wait_for_timeout(1500)   # chapter 2: ➕ start
         out['both'] = sorted(await pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('pv-gal')||'{}'))"))
@@ -93,6 +96,9 @@ async def main():
         await b.close()
     check('ตำราวิชา' in out['tile'], 'home: a 📜 manuals tile', out['tile'])
     check(len(out['cards']) == 1 and 'กริยาวลี' in out['cards'][0] and '2 บท · 4 คำ' in out['cards'][0] and 'ยังไม่เริ่ม' in out['cards'][0], 'one manual per category with scenes (empty categories left out)', out['cards'])
+    check(all(x in out['about'] for x in ['ม.1–3', 'give · put'.split(' · ')[0], 'put', 'give up, give back, put off, put on', '4 คำ', '4 ประโยคตัวอย่าง', 'ประมาณ 1 วัน']), 'about the manual: level, chapters, sample words, sentences, how long', out['about'])
+    check(out['about_folded'] == [1, 0], 'once started, the about box folds away', out['about_folded'])
+    check('ม.1–3' in out['cards'][0] and 'give up, give back, put off' in out['cards'][0], 'the card: level and a few words', out['cards'])
     check('now' in out['rungs'][0] and 'lock' in out['rungs'][1] and 'Phrasal verbs: give' in out['go'], 'three steps; the next chapter to start', (out['rungs'], out['go']))
     check(out['remembered'] == 1, 'the manual that was open opens again', out['remembered'])
     check(out['opened'] == [['gv1'], True] and out['both'] == ['gv1', 'gv2'], 'starting a chapter adds it to the library and opens it', (out['opened'], out['both']))
