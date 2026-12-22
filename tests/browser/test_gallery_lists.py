@@ -76,5 +76,17 @@ async def main():
         return bad
     out['m1_missing']=[b for m in mj for b in holds(m)]
     check(len(mj)==6 and out['m1']==[('exam-m1', 'p56', 'A2', 'beginner', 10, 10)] and not out['m1_missing'], 'Exam ม.1: 6 scenes × 10 words, ป.5–6 · A2, each sentence holds its word', (len(mj), out['m1'], out['m1_missing']))
+    # 🔗 Phrasal verbs, set 2: the rest of the 130 list, 14 more chapters, none repeating set 1, the "more" chapter without "+ …"
+    d4=tempfile.mkdtemp()
+    subprocess.run([sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/phrasal-verbs-2.json'), d4], check=True, capture_output=True)
+    pj=[json.load(open(f)) for f in sorted(glob.glob(d4+'/*.json'))]
+    src4=json.load(open(os.path.join(ROOT,'tools/list-scenes/phrasal-verbs-2.json')))
+    one={w['word'] for g in json.load(open(os.path.join(ROOT,'tools/list-scenes/phrasal-verbs.json')))['groups'] for w in g['words']}
+    two=[i['word'] for m in pj for i in m['items']]
+    out['pv2']=(len(pj), len(two), len(set(two)), sorted(one & set(two)), sorted({(m['category'], m['stage'], m['cefr']) for m in pj}))
+    out['pv2_pics']=all(w.get('pic','').startswith('<svg') for g in src4['groups'] for w in g['words'])
+    out['pv2_missing']=[b for m in pj for b in holds(m)] + [m['title'] for m in pj if len(m['sentences'])!=len(m['items'])]
+    check(out['pv2']==(14, 100, 100, [], [('phrasal-verbs', 'm13', 'B1')]) and out['pv2_pics'] and not out['pv2_missing'],
+          'Phrasal verbs set 2: 14 scenes, 100 new words with pictures and sentences', (out['pv2'], out['pv2_pics'], out['pv2_missing']))
     finish('picture library: word lists', out, errs)
 asyncio.run(main())
