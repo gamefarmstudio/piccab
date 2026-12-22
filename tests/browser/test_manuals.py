@@ -1,9 +1,8 @@
 # 📜 ตำราวิชา: a picture-library category is a manual (its scenes are the chapters). Start a chapter from the manual,
 # then pass every word → 📖 ศิษย์, ★ every word → ⚔️ จอมยุทธ์, every word kept through its 7-day review → 🏯 ปรมาจารย์.
 # A new title is celebrated; the learner picks which one to show (journey page, home tile).
-import asyncio, io, json
+import asyncio, base64, json
 from playwright.async_api import async_playwright
-from PIL import Image
 from common import *
 
 CATS = [{'id': 'phrasal-verbs', 'name_th': 'กริยาวลี (Phrasal Verbs)', 'name_en': 'Phrasal verbs', 'emoji': '🔗', 'sort': 130},
@@ -15,14 +14,14 @@ def scene(gid, title, words):
 FULL = {'gv1': scene('gv1', 'Phrasal verbs: give', [('give up', 'ยอมแพ้'), ('give back', 'คืนให้')]),
         'gv2': scene('gv2', 'Phrasal verbs: put', [('put off', 'เลื่อนออกไป'), ('put on', 'สวมใส่')])}
 LIST = {'categories': CATS, 'scenes': [{k: v for k, v in s.items() if k != 'items'} for s in FULL.values()]}
-buf = io.BytesIO(); Image.new('RGB', (1000, 300), (250, 245, 235)).save(buf, 'WEBP'); PIC = buf.getvalue()
+PIC = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAGQAAAAeCAIAAABVOSykAAAARUlEQVR42u3QoQ0AAAgDsP3/KhqD4gU0adILmuniKApkyZIlS5YsBbJkyZIlS5YCWbJkyZIlS4EsWbJkyZKlQJYsWbJ+WvuPbKA+kn0JAAAAAElFTkSuQmCC')   # a plain 100×30 picture (PNG)
 
 async def extra(r):
     u = r.request.url.split('?')[0]
     if u.endswith('/api/gallery'): return await r.fulfill(status=200, content_type='application/json', body=json.dumps(LIST))
     for gid, s in FULL.items():
         if u.endswith('/api/gallery/' + gid): return await r.fulfill(status=200, content_type='application/json', body=json.dumps(s))
-        if u.endswith(f'/g/{gid}.webp') or u.endswith(f'/g/{gid}-t.webp'): return await r.fulfill(status=200, content_type='image/webp', body=PIC)
+        if u.endswith(f'/g/{gid}.webp') or u.endswith(f'/g/{gid}-t.webp'): return await r.fulfill(status=200, content_type='image/png', body=PIC)
     return False
 
 # every word of both chapters: passed (b 1) / ★ / kept through the 7-day review (b 4)
