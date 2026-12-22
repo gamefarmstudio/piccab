@@ -103,7 +103,7 @@ async def main(src, out):
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
         pg = await b.new_page(); await pg.set_content(PAGE); await pg.wait_for_timeout(300)
         for g in d['groups']:
-            r = await pg.evaluate('([g,s,p])=>draw(g,s,p)', [g, d.get('subtitle', ''), d.get('plus', True)])
+            r = await pg.evaluate('([g,s,p])=>draw(g,s,p)', [g, d.get('subtitle', ''), g.get('plus', d.get('plus', True))])   # a group can drop the "+ …" too
             name = slug(g['title'])
             (out / f'{name}.jpg').write_bytes(base64.b64decode(r['img'].split(',', 1)[1]))
             meta = { 'crop': False, 'title': g['title'], 'title_th': g.get('title_th', ''), 'category': d['category'], 'level': d.get('level', 'intermediate'),
