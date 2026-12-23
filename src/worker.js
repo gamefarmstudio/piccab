@@ -141,7 +141,14 @@ export default {
     if (/^\/f\/[A-Za-z2-9]{8}\/?$/.test(url.pathname)) return pageLang(url) === 'en'
       ? appPageWith(request, env, url, 'Add a friend on Piccab', 'Someone invited you to be vocabulary practice friends on Piccab — tap to open')
       : appPageWith(request, env, url, 'เพิ่มเพื่อนบน Piccab', 'มีคนชวนคุณเป็นเพื่อนฝึกคำศัพท์อังกฤษบน Piccab — กดเพื่อเปิดแล้วยืนยัน');
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    // A built file that isn't there (yet: a new version is still spreading). _headers marks /assets/* as "keep for a year",
+    // and that would count for this 404 too: the browser would go on failing after the file is there.
+    if (res.status === 404 && url.pathname.startsWith('/assets/')) {
+      const h = new Headers(res.headers); h.set('cache-control', 'no-store');
+      return new Response(res.body, { status: 404, headers: h });
+    }
+    return res;
   },
 };
 

@@ -17,6 +17,11 @@ assert.deepEqual(await (await call('/api/health',{},{...KEY, SCAN_CODE:'tea'})).
 assert.equal((await (await call('/api/health',{},{TURNSTILE_SITE_KEY:' 0x4AAAA-site '})).json()).captcha, '0x4AAAA-site');
 // assets passthrough
 assert.equal(await (await call('/')).text(), 'ASSET');
+// a built file that isn't there: the 404 must not be kept (public/_headers says a year for /assets/*)
+{ const YEAR='public, max-age=31536000, immutable';
+  const A=status=>({ ASSETS:{ fetch: async()=>new Response(status===200?'js':null, { status, headers:{ 'cache-control':YEAR } }) } });
+  const miss=await call('/assets/admin-page-OLD.js',{},A(404)); assert.equal(miss.status, 404); assert.equal(miss.headers.get('cache-control'), 'no-store');
+  assert.equal((await call('/assets/admin-page-NEW.js',{},A(200))).headers.get('cache-control'), YEAR); }
 // not configured
 assert.equal((await call('/api/scan', post({image:img}))).status, 503);
 // code required
