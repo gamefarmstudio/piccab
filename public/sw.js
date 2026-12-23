@@ -53,8 +53,15 @@ const BUILT = /\/assets\/[\w.-]+\.(?:js|css)/g;
 async function keepBuilt(c, html) {
   const want = new Set(html.match(BUILT) || []);
   if (!want.size) return;
-  await Promise.all([...want].map(async u => { if (!(await c.match(u))) await c.add(u).catch(() => {}); }));
+  await Promise.all([...want].map(async u => { if (!(await c.match(u))) await fetchBuilt(u).then(r => { if (r.ok) return c.put(u, r); }).catch(() => {}); }));
   for (const r of await c.keys()) { const p = new URL(r.url).pathname; if (p.startsWith('/assets/') && !want.has(p)) await c.delete(r); }
+}
+
+// Built files used to be kept for a year even when the answer was "not found" (opened while a new version was still
+// spreading): on a 404, ask the server itself again instead of the browser's saved answer.
+async function fetchBuilt(req) {
+  const res = await fetch(req);
+  return res.status === 404 ? fetch(new Request(req, { cache: 'reload' })) : res;
 }
 
 async function pageFirstNetwork(req, key, e) {
@@ -91,7 +98,7 @@ async function builtFile(req) {
   const c = await caches.open(VERSION);
   const saved = await c.match(req, { ignoreSearch: true });
   if (saved) return saved;
-  const res = await fetch(req);
+  const res = await fetchBuilt(req);
   if (res.ok) c.put(req, res.clone());
   return res;
 }

@@ -32,12 +32,21 @@ async function checkAdmin(){
 }
 // The admin page itself is in admin-page.js and loads only when an admin opens it (people who aren't admins never download it).
 let adminPage=null;
+// The browser may have saved a "not found" for this file (opened while a new version was going live): fetch it again past the saved answer.
+async function loadAdminPage(){
+  try{ return await import('./admin-page.js'); }
+  catch(e){
+    const u=(/https?:\/\/\S+?\.js/.exec(e && e.message)||[])[0];
+    if(!u || new URL(u).origin!==location.origin || !(await fetch(u,{cache:'reload'})).ok) throw e;
+    return import('./admin-page.js');
+  }
+}
 function renderAdmin(){
   if(adminPage) return adminPage.renderAdmin();
   const v=$('#adminView'); v.innerHTML=''; v.append(el('p',{class:'libempty',text:'กำลังโหลด…'}));
-  import('./admin-page.js').then(m=>{ adminPage=m; if(S.view==='admin') m.renderAdmin(); }).catch(()=>{
+  loadAdminPage().then(m=>{ adminPage=m; if(S.view==='admin') m.renderAdmin(); }).catch(()=>{
     // usually: a new version went live since this page opened, and the old file is gone
-    v.innerHTML=''; v.append(el('p',{class:'err',text:'โหลดหน้าดูแลระบบไม่สำเร็จ'}), el('button',{class:'primary',text:'โหลดใหม่',onclick:()=>location.reload()}));
+    v.innerHTML=''; v.append(el('p',{class:'err',text:'โหลดหน้าดูแลระบบไม่สำเร็จ'}), el('button',{class:'primary',text:'โหลดใหม่',onclick:()=>location.assign('/admin')}));
   });
 }
 // /admin opens the admin page after sign-in; /admin?tab=… picks the tab
