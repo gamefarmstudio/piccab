@@ -277,10 +277,19 @@ function box(id){
   const w=wrap.getBoundingClientRect(), q=e.getBoundingClientRect();
   return {l:q.left-w.left, t:q.top-w.top, r:q.right-w.left, b:q.bottom-w.top, cx:(q.left+q.right)/2-w.left, cy:(q.top+q.bottom)/2-w.top, W:w.width, H:w.height};
 }
+// Word cards (a word list made into a picture: equal wide boxes in a grid) have their Thai meaning in the middle, so
+// labels and ✓ ★ sit on a card's top edge, not over the text. Photo scenes keep them in the middle of the box.
+const CARDS=new WeakMap();
+function cardLike(its){
+  if(CARDS.has(its)) return CARDS.get(its);
+  const v=Object.values(its||{}).filter(it=>it && it.w!=null && !it.at), f=v[0];
+  const r=!!f && v.length>=4 && f.w>=f.h*2.5 && v.every(it=>Math.abs(it.w-f.w)<=3 && Math.abs(it.h-f.h)<=3);
+  CARDS.set(its, r); return r;
+}
 function anchor(id){
-  const it=items()[id]; if(!it) return null;
+  const its=items(), it=its[id]; if(!it) return null;
   let x,y;
-  if(it.at){ x=it.at[0]; y=it.at[1]; } else if(it.w!=null){ x=it.x+it.w/2; y=it.y+it.h/2; } else { const b=box(id); return b?{x:b.cx,y:b.cy}:null; }
+  if(it.at){ x=it.at[0]; y=it.at[1]; } else if(it.w!=null){ x=it.x+it.w/2; y=cardLike(its) ? it.y : it.y+it.h/2; } else { const b=box(id); return b?{x:b.cx,y:b.cy}:null; }
   const ctm=svg.getScreenCTM(); if(!ctm) return null;
   const p=svg.createSVGPoint(); p.x=x; p.y=y; const q=p.matrixTransform(ctm); const w=wrap.getBoundingClientRect();
   return {x:q.x-w.left, y:q.y-w.top};
