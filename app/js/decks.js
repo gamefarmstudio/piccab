@@ -12,6 +12,7 @@ import { user } from './account.js';
 import { isStudent } from './classes.js';
 import { ADM } from './admin.js';
 import { galEditOf, galPushEdit } from './gallery.js';
+import { focusIds, scopeWords } from './focus.js';
 import { answerXp, fxBad, fxGood } from './fx.js';
 import { roundMini, roundStart } from './rounds.js';
 import { openShare } from './share.js';
@@ -226,11 +227,13 @@ function startReview(list, all){
   rvQuestion();
 }
 // Today's spaced-repetition review: the most overdue / least known words first, 10 at a time.
-function startDueReview(){
-  const due=dueWords();
+// scope: what is being practised (🎯 focus; everything if nothing is chosen), or one group / 'others' / 'all'
+function startDueReview(scope){
+  if(typeof scope!=='string') scope='focus';
+  const due=dueWords(scopeWords(scope));
   if(!due.length){ toast('วันนี้ทบทวนครบแล้ว 🎉'); return; }
   const pick=due.map(w=>({w, r:srsOf(w.sc.id,w.pid)})).sort((a,b)=>a.r.d-b.r.d || a.r.b-b.r.b).slice(0,10).map(x=>x.w);
-  RV={list:shuffle(pick), src:[], i:0, ok:0, star:0, due:true}; roundStart('review','rv',true);
+  RV={list:shuffle(pick), src:[], i:0, ok:0, star:0, due:true, scope}; roundStart('review','rv',true);
   markActive(0);
   rvQuestion();
 }
@@ -309,17 +312,17 @@ function rvNext(){ if(!RV) return; RV.i++; rvQuestion(); }
 function rvDone(){
   const r=RV, n=r.list.length;
   if(r.due){
-    const left=dueWords().length, tmr=dueOn(dayNo()+1);
+    const W=scopeWords(r.scope), left=dueWords(W).length, tmr=dueOn(dayNo()+1, W), part=r.scope!=='focus' || focusIds().length>0;
     openModal(m=>{
       m.classList.add('rvbox');
       m.append(el('div',{class:'rv-end'},
         el('div',{class:'big',text: left ? (r.ok===n?'🎉':'👍') : '🏆'}),
-        el('h3',{text: left ? 'ทบทวนชุดนี้เสร็จแล้ว' : 'ทบทวนครบสำหรับวันนี้แล้ว!'}), roundMini(r.star, n),
+        el('h3',{text: left ? 'ทบทวนชุดนี้เสร็จแล้ว' : part ? 'ทบทวนครบในกลุ่มนี้แล้ววันนี้!' : 'ทบทวนครบสำหรับวันนี้แล้ว!'}), roundMini(r.star, n),
         el('p',{text:`ตอบถูก ${r.ok}/${n} คำ`+(r.star?` · ★ ${r.star} คำไม่ใช้ตัวช่วย`:'')}),
         el('p',{class:'rv-next',text: left ? `ยังเหลือคำที่ถึงรอบวันนี้อีก ${left} คำ` : (tmr ? `พรุ่งนี้มีคำให้ทบทวน ${tmr} คำ — มาต่อ 🔥 กันนะ` : 'คำที่ตอบถูกจะกลับมาให้ทบทวนในอีกไม่กี่วัน')}),
         el('div',{class:'row'},
           el('button',{text:'ปิด',onclick:closeModal}),
-          left ? el('button',{class:'primary',text:`🔁 ทบทวนต่อ (${Math.min(10,left)} คำ)`,onclick:startDueReview}) : null)));
+          left ? el('button',{class:'primary',text:`🔁 ทบทวนต่อ (${Math.min(10,left)} คำ)`,onclick:()=>startDueReview(r.scope)}) : null)));
     });
     G.modalClose=()=>{ RV=null; if(S.view==='words') updateWords(); else if(S.view==='home') renderHome(); };
     return;
