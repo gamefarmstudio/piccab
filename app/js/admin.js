@@ -32,13 +32,14 @@ async function checkAdmin(){
 }
 // The admin page itself is in admin-page.js and loads only when an admin opens it (people who aren't admins never download it).
 let adminPage=null;
-// The browser may have saved a "not found" for this file (opened while a new version was going live): fetch it again past the saved answer.
+// The browser may have saved a "not found" for this file (opened while a new version was going live), and some keep the failed
+// module too: ask again under another address (?r=…).
 async function loadAdminPage(){
   try{ return await import('./admin-page.js'); }
   catch(e){
     const u=(/https?:\/\/\S+?\.js/.exec(e && e.message)||[])[0];
-    if(!u || new URL(u).origin!==location.origin || !(await fetch(u,{cache:'reload'})).ok) throw e;
-    return import('./admin-page.js');
+    if(!u || new URL(u).origin!==location.origin) throw e;
+    return import(/* @vite-ignore */ u+'?r='+Date.now());
   }
 }
 function renderAdmin(){

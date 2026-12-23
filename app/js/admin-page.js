@@ -182,14 +182,16 @@ function renderGalleryAdmin(v){
   const inp=el('input',{type:'file',multiple:'',accept:'image/png,image/jpeg,image/webp,.json,.txt',hidden:'',class:'galfiles'});
   inp.addEventListener('change',()=>{ const f=[...inp.files]; inp.value=''; if(f.length) galImport(f); });
   const crop=el('input',{type:'checkbox',class:'galcrop'}); crop.checked=GA.crop; crop.addEventListener('change',()=>{ GA.crop=crop.checked; });
+  const pubNow=el('input',{type:'checkbox',class:'galpub'}); pubNow.checked=GA.pub; pubNow.addEventListener('change',()=>{ GA.pub=pubNow.checked; });
   const cat=el('select',{class:'galcat','aria-label':'หมวดที่จะใส่'}, el('option',{value:'',text:'ตามที่เขียนในไฟล์ JSON'}), ...D.categories.map(c=>el('option',{value:c.id,text:`${c.emoji} ${catName(c)}`})));
   cat.value=GA.cat||''; cat.addEventListener('change',()=>{ GA.cat=cat.value; });
   v.append(el('div',{class:'admcard galimp'},
     el('h4',{text:'📥 นำเข้าจาก Gemini'}),
-    el('p',{class:'note',text:'เลือกรูปกับไฟล์ JSON ที่ชื่อเดียวกัน เช่น kitchen.png + kitchen.json เลือกหลายฉากพร้อมกันได้ ฉากที่นำเข้าจะเป็นฉบับร่าง ตรวจกรอบก่อนแล้วค่อยกดเผยแพร่'}),
+    el('p',{class:'note',text:'เลือกรูปกับไฟล์ JSON ที่ชื่อเดียวกัน เช่น kitchen.png + kitchen.json เลือกหลายฉากพร้อมกันได้'}),
     el('p',{class:'note',text:'เลือกไฟล์ JSON อย่างเดียว (ไม่มีรูป) เพื่อเติมประโยคให้ฉากที่มีอยู่แล้ว ระบบหาฉากจาก id หรือชื่อฉากในไฟล์'}),
     el('label',{class:'galcatrow'}, el('span',{text:'ใส่ในหมวด'}), cat),
     el('label',{class:'chk'}, crop, el('span',{text:'ตัดขอบขวาและล่าง 4% (ลบลายน้ำ Gemini ที่มุมขวาล่าง)'})),
+    el('label',{class:'chk'}, pubNow, el('span',{text:'เผยแพร่ทุกฉากทันทีที่นำเข้า (ไม่ติ๊ก = เป็นฉบับร่าง ตรวจก่อนแล้วค่อยเผยแพร่)'})),
     el('div',{class:'row'}, el('button',{class:'primary',text:'เลือกไฟล์…',onclick:()=>inp.click()})), inp));
   // ✨ CEFR levels for the words that have none, scene by scene (AI, the words only)
   const noCefr=D.scenes.filter(g=>Object.values(g.items||{}).some(it=>it && it.word && !cefrKey(it.cefr)));
@@ -231,6 +233,9 @@ function renderGalleryAdmin(v){
     el('button',{class:GA.fst==='pub'?'on':'',text:`✓ เผยแพร่แล้ว (${base.length-nd})`,onclick:()=>galShow(GA.fcat,'pub')})));
   const shown=base.filter(ofSt);
   if(!shown.length){ v.append(el('p',{class:'libempty',text: GA.fst==='draft' ? '🎉 ไม่มีฉบับร่างในหมวดนี้' : 'ไม่มีฉากในตัวกรองนี้'})); return; }
+  const drafts=shown.filter(g=>!live(g) && g.img_ver);
+  GA.sel=new Set(drafts.filter(g=>GA.sel.has(g.id)).map(g=>g.id));   // only what is on the list
+  if(drafts.length) v.append(galPickBar(drafts));
   if(GA.fcat!=='all'){ shown.forEach(g=>v.append(galAdminRow(g, D))); return; }
   D.categories.forEach(c=>{
     const list=shown.filter(g=>g.category===c.id); if(!list.length) return;
@@ -238,6 +243,29 @@ function renderGalleryAdmin(v){
     list.forEach(g=>v.append(galAdminRow(g, D)));
   });
   shown.filter(g=>!known.has(g.category)).forEach(g=>v.append(galAdminRow(g, D)));
+}
+// ☐ choose all / publish the chosen ones, above the drafts (each draft has its own tick)
+function galPickBar(drafts){
+  const all=el('input',{type:'checkbox',class:'galall'}), go=el('button',{class:'primary galgo'});
+  const paint=()=>{ const n=GA.sel.size; all.checked=n===drafts.length; all.indeterminate=n>0 && n<drafts.length;
+    go.disabled=!n; go.textContent=n ? `เผยแพร่ที่เลือก (${n})` : 'เผยแพร่ที่เลือก'; };
+  const bar=el('div',{class:'admcard galpick'}, el('label',{class:'chk'}, all, el('span',{text:`เลือกฉบับร่างทั้งหมด (${drafts.length})`})), el('span',{class:'sp'}), go);
+  bar.addEventListener('galpick', paint);
+  all.addEventListener('change',()=>{ GA.sel=new Set(all.checked ? drafts.map(g=>g.id) : []);
+    document.querySelectorAll('#adminView .galtick').forEach(c=>{ c.checked=GA.sel.has(c.dataset.id); }); paint(); });
+  go.addEventListener('click',async()=>{
+    const list=[...GA.sel]; let ok=0; all.disabled=go.disabled=true;
+    document.querySelectorAll('#adminView .galtick').forEach(c=>{ c.disabled=true; });
+    for(const [i,id] of list.entries()){ go.textContent=`กำลังเผยแพร่… ${i+1}/${list.length}`; if(await galPublish(id)){ ok++; GA.sel.delete(id); } }
+    toast(`เผยแพร่แล้ว ${ok} ฉาก`+(ok<list.length?` · ไม่สำเร็จ ${list.length-ok} ฉาก ลองกดอีกครั้ง`:''), 5000);
+    ADM.gal=null; GAL.data=null; if(S.view==='admin') renderAdmin();
+  });
+  paint(); return bar;
+}
+function galTick(g){
+  const c=el('input',{type:'checkbox',class:'galtick','data-id':g.id,'aria-label':'เลือกเพื่อเผยแพร่'}); c.checked=GA.sel.has(g.id);
+  c.addEventListener('change',()=>{ if(c.checked) GA.sel.add(g.id); else GA.sel.delete(g.id); const b=document.querySelector('#adminView .galpick'); if(b) b.dispatchEvent(new Event('galpick')); });
+  return c;
 }
 function galAdminRow(g, D){
   const items=Object.values(g.items||{}), live=g.published && g.img_ver, sents=g.sentences||[];
@@ -251,7 +279,7 @@ function galAdminRow(g, D){
   const cfSel=el('select',{'aria-label':'CEFR'}, ...Object.entries(CEFR_NAME).map(([k,t])=>el('option',{value:k,text:t})));
   cfSel.value=g.cefr || Object.keys(CEFR_NAME).find(k=>CEFR_NAME[k]===cefrOf(g)) || 'preA1'; cfSel.addEventListener('change',()=>patch({ cefr:cfSel.value }, 'เปลี่ยน CEFR แล้ว'));
   if(D.no_stage){ [stSel, cfSel].forEach(x=>{ x.disabled=true; x.title='รัน supabase/2026-11-gallery-levels.sql ก่อน'; }); }
-  return el('div',{class:'admcard galrow'},
+  return el('div',{class:'admcard galrow'}, !live && g.img_ver ? galTick(g) : null,
     g.img_ver ? el('img',{class:'galthumb',alt:'',loading:'lazy',src:galImg(g,true)}) : el('div',{class:'galthumb none',text:'ไม่มีรูป'}),
     el('div',{class:'galinfo'},
       el('div',{class:'admtop'}, el('b',{'data-noi18n':'',text:g.title+(g.title_th?' · '+g.title_th:'')}),
@@ -280,7 +308,7 @@ async function galEditLocal(g, existing){
     toast('แก้กรอบหรือคำได้เลย เสร็จแล้วกด ⬆️ บันทึกเข้าคลังภาพ ด้านบน', 5000);
   }catch(e){ toast('เปิดไม่สำเร็จ'); }
 }
-var GA={ crop:true, cat:'', fcat:String(store.get('pv-adm-gcat','')||''), fst:String(store.get('pv-adm-gst','all')||'all') };
+var GA={ crop:true, pub:false, sel:new Set(), cat:'', fcat:String(store.get('pv-adm-gcat','')||''), fst:String(store.get('pv-adm-gst','all')||'all') };
 // which scenes the list shows: a category ('all' = every one, '' = none chosen yet) and published / drafts
 function galShow(cat, st){
   GA.fcat=cat; if(st) GA.fst=st; store.set('pv-adm-gcat',GA.fcat); store.set('pv-adm-gst',GA.fst); renderAdmin();
@@ -391,6 +419,7 @@ async function galPutImg(id, blob, thumb){
   const r=await fetch(`/api/admin/gallery/${id}/img${thumb?'?thumb=1':''}`,{ method:'PUT', headers:{ 'content-type':blob.type, ...(tok?{authorization:'Bearer '+tok}:{}) }, body:blob });
   if(!r.ok) throw new Error('อัปโหลดรูปไม่สำเร็จ ('+r.status+')');
 }
+async function galPublish(id){ return (await adminApi('PATCH','/gallery/'+id,{ published:true }).catch(()=>({ok:false}))).ok; }
 async function galImportOne(p, cats, scs){
   const meta=galParse(await p.json.text());
   const bmp=await createImageBitmap(p.img);
@@ -412,7 +441,10 @@ async function galImportOne(p, cats, scs){
   const id=old ? old.id : r.j.id;
   await galPutImg(id, await galEncode(bmp, W1, H1, 480, Math.round(H*480/W), 0.8), true);
   await galPutImg(id, await galEncode(bmp, W1, H1, W, H, 0.86), false);
-  return { n:Object.keys(items).length, catOk:cats.includes(cat), sent:r.j.sentences||0, sentLost:!!r.j.sentences_not_saved, upd:!!old };
+  // ticked "publish": not when the category is unknown (it went into the first one) — that needs a look first
+  let live=!!(old && old.published);
+  if(GA.pub && !live && (old || cats.includes(cat))) live=await galPublish(id);
+  return { live, n:Object.keys(items).length, catOk:cats.includes(cat), sent:r.j.sentences||0, sentLost:!!r.j.sentences_not_saved, upd:!!old };
 }
 async function galImport(files){
   const by={};
@@ -437,21 +469,22 @@ async function galImport(files){
       else sent.push(`${p.name} → ${g.title}${g.title_th?' · '+g.title_th:''}: ${list.length} ประโยค`);
     }catch(e){ fail.push(`${p.name}: ${e && e.message || e}`); }
   }
-  let i=0;
+  let i=0, live=0;
   for(const p of pairs.filter(p=>p.img && p.json)){
     toast(`กำลังนำเข้า ${++i}: ${p.name}…`, 60000);
-    try{ const r=await galImportOne(p, cats, scs); done.push(`${p.name}: ${r.upd?'อัปเดตฉากเดิม · ':''}${r.n} คำ · ประโยค ${r.sent}`+(r.sentLost?' (ประโยคยังไม่ถูกบันทึก: รัน SQL ก่อน)':'')+(r.catOk?'':' (ไม่รู้จักหมวด ใส่ไว้หมวดแรก)')); }
+    try{ const r=await galImportOne(p, cats, scs); if(r.live) live++; done.push(`${p.name}: ${r.upd?'อัปเดตฉากเดิม · ':''}${r.n} คำ · ประโยค ${r.sent}`+(r.sentLost?' (ประโยคยังไม่ถูกบันทึก: รัน SQL ก่อน)':'')+(r.catOk?'':' (ไม่รู้จักหมวด ใส่ไว้หมวดแรก)')+(GA.pub && !r.live?' · ยังเป็นฉบับร่าง':'')); }
     catch(e){ fail.push(`${p.name}: ${e && e.message || e}`); }
   }
   toast('นำเข้าเสร็จแล้ว', 1500);
-  if(done.length){ GA.fcat=GA.cat||'all'; GA.fst='draft'; store.set('pv-adm-gcat',GA.fcat); store.set('pv-adm-gst',GA.fst); }
+  if(done.length){ GA.fcat=GA.cat||'all'; GA.fst=live<done.length?'draft':'pub'; store.set('pv-adm-gcat',GA.fcat); store.set('pv-adm-gst',GA.fst); }
   ADM.gal=null; renderAdmin();
   openModal(m=>m.append(...[el('h3',{text:'📥 นำเข้าคลังภาพ'}),
     el('p',{}, el('b',{text:`นำเข้าแล้ว ${done.length} ฉาก`})), ...done.map(t=>el('p',{class:'note small','data-noi18n':'',text:'✓ '+t})),
     sent.length ? el('p',{}, el('b',{text:`เติมประโยคแล้ว ${sent.length} ฉาก`})) : null, ...sent.map(t=>el('p',{class:'note small','data-noi18n':'',text:'✓ '+t})),
     fail.length ? el('p',{}, el('b',{text:'ไม่สำเร็จ'})) : null, ...fail.map(t=>el('p',{class:'note small err','data-noi18n':'',text:'✗ '+t})),
     half.length ? el('p',{}, el('b',{text:'ไฟล์ไม่ครบคู่'})) : null, ...half.map(t=>el('p',{class:'note small','data-noi18n':'',text:t})),
-    done.length ? el('p',{class:'note',text:'ฉากที่นำเข้าเป็นฉบับร่าง ตรวจกรอบ (✏️ แก้กรอบ) แล้วกด “เผยแพร่”'}) : null,
+    live ? el('p',{class:'note',text:`เผยแพร่แล้ว ${live} ฉาก`}) : null,
+    done.length>live ? el('p',{class:'note',text:`เป็นฉบับร่าง ${done.length-live} ฉาก ตรวจแล้วติ๊กเลือกในรายการเพื่อเผยแพร่`}) : null,
     el('div',{class:'row'}, el('span',{class:'sp'}), el('button',{class:'primary',text:'ตกลง',onclick:closeModal}))].filter(Boolean)));
 }
 function renderStatsAdmin(v){
