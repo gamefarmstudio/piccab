@@ -145,7 +145,8 @@ function renderProAdmin(v){
 }
 // 🖼️ Admin: what the library holds, import from Gemini (picture + JSON), publish, fix boxes
 // Scenes in the library more than once: the same category and title, and one has all the words of the other.
-const galKey=g=>g.category+'|'+String(g.title||'').trim().toLowerCase();
+// The number at the end does not count: "get 2" repeats "get" once "get" holds its words (go 1 and go 2 share none, so both stay).
+const galKey=g=>g.category+'|'+String(g.title||'').trim().toLowerCase().replace(/\s+\d+$/,'');
 const galWords=g=>new Set(Object.values(g.items||{}).map(it=>String(it && it.word || '').trim().toLowerCase()).filter(Boolean));
 const galCovers=(a, b)=>{ const A=galWords(a), B=galWords(b); return B.size>0 && [...B].every(w=>A.has(w)); };
 // groups: published ones to make one of ({ keep, drop }: the fullest stays, then the oldest); hidden: id → the published scene it repeats
@@ -172,7 +173,7 @@ function galTwinBox(D, groups){
     el('p',{class:'note',text:'ฉากชื่อเดียวกันในหมวดเดียวกันจะเหลือชื่อละ 1 ฉาก เก็บฉากที่คำครบที่สุดไว้ ที่เหลือซ่อน ไม่ได้ลบ ความคืบหน้าของผู้เรียนย้ายมาที่ฉากที่เก็บไว้'}),
     el('details',{open:''}, el('summary',{text:`ดูรายการ (${groups.length} ชื่อ)`}),
       ...[...new Set(groups.map(x=>x.keep.category))].map(c=>el('div',{}, el('p',{class:'note'}, el('b',{'data-noi18n':'',text:cat(c)})),
-        el('ul',{class:'note small'}, ...groups.filter(x=>x.keep.category===c).map(x=>el('li',{}, el('span',{'data-noi18n':'',text:x.keep.title}), el('span',{text:` · มี ${x.drop.length+1} ฉาก เก็บฉากที่มี ${galWords(x.keep).size} คำ`}))))))),
+        el('ul',{class:'note small'}, ...groups.filter(x=>x.keep.category===c).map(x=>el('li',{}, el('span',{'data-noi18n':'',text:[...new Set([x.keep,...x.drop].map(g=>g.title))].join(' + ')}), el('span',{text:` · มี ${x.drop.length+1} ฉาก เก็บฉากที่มี ${galWords(x.keep).size} คำ`}))))))),
     el('div',{class:'row'}, el('span',{class:'sp'}), go));
 }
 function galStats(D, hidden){

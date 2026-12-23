@@ -71,6 +71,7 @@ async def main():
         few=dict(list(look['items'].items())[:6])
         for i,(g,its) in enumerate(((look,look['items']),(look,few),(make,make['items']))):
             fake('/rest/v1/gallery_scenes', {**g,'id':f'dup{i}aaaaaa','items':its,'word_count':len(its),'published':True,'created_at':f'z{i}'})
+        fake('/rest/v1/gallery_scenes', {**look,'id':'dup3aaaaaa','title':'Phrasal verbs: look 2','items':dict(list(look['items'].items())[6:]),'word_count':5,'published':True,'created_at':'z3'})   # chapters made one
         await A.click('#adminView button[title="โหลดใหม่"]'); await A.wait_for_selector('.galtwins', timeout=20000)
         out['twins']=await A.inner_text('.galtwins'); await A.locator('.galtwins').scroll_into_view_if_needed(); await A.screenshot(path=shot('gal_twins.png'))
         await A.click('.galmerge')
@@ -79,7 +80,8 @@ async def main():
             if not await A.locator('.galtwins').count(): break
         await A.click('.galst button:has-text("ซ้ำ ซ่อนไว้")'); await A.wait_for_timeout(400)
         out['hid_view']=[await A.locator('.galrow').count(), await A.locator('.galtick').count()]; await A.screenshot(path=shot('gal_twins_hidden.png'))
-        out['merged']=sorted((g['id'][:4] if g['id'].startswith('dup') else 'kept', g['published']) for g in fake('/rest/v1/gallery_scenes') if g['title'] in ('Phrasal verbs: look','Phrasal verbs: make'))
+        out['merged']=sorted((g['id'][:4] if g['id'].startswith('dup') else 'kept', g['published']) for g in fake('/rest/v1/gallery_scenes') if g['title'] in ('Phrasal verbs: look','Phrasal verbs: look 2','Phrasal verbs: make'))
+        out['go']=[g['published'] for g in fake('/rest/v1/gallery_scenes') if g['title'] in ('Phrasal verbs: go 1','Phrasal verbs: go 2')]
         out['was']=await A.evaluate("fetch('/api/gallery?x=1').then(r=>r.json()).then(j=>Object.fromEntries(j.scenes.filter(g=>g.was).map(g=>[g.title, g.was.filter(x=>x.startsWith('dup')).length])))")
         await b.close()
     src=v1
@@ -92,10 +94,11 @@ async def main():
     check('เผยแพร่แล้ว' in out['result2'] and 'ยังเป็นฉบับร่าง' not in out['result2'], 'the import result says they are published', out['result2'][-300:])
     gs2=snap
     check(out['again']==(1, [('Phrasal verbs: give', 6, False)]) and out['result3'].count('อัปเดตฉากเดิม')==3 and 'มีฉากชื่อนี้อยู่แล้ว' in out['result3'], 'importing again adds nothing twice; other words under a taken name stay a draft', (out['again'], out['result3']))
-    check('มีฉากซ้ำ 3 ฉาก' in out['twins'] and 'มี 3 ฉาก เก็บฉากที่มี 11 คำ' in out['twins'], 'the repeats are listed first', out['twins'])
-    check(out['merged']==[('dup0',False),('dup1',False),('dup2',False),('kept',True),('kept',True)], 'one of each name stays published, nothing is deleted', out['merged'])
+    check('มีฉากซ้ำ 4 ฉาก' in out['twins'] and 'look + Phrasal verbs: look 2 · มี 4 ฉาก เก็บฉากที่มี 11 คำ' in out['twins'], 'the repeats are listed first', out['twins'])
+    check(out['merged']==[('dup0',False),('dup1',False),('dup2',False),('dup3',False),('kept',True),('kept',True)], 'one of each name stays published, nothing is deleted', out['merged'])
+    check(out['go']==[True,True], 'go 1 and go 2 hold different words: both stay', out['go'])
     check(out['hid_view'][0]>=3 and out['hid_view'][1]==0, 'hidden repeats have their own list and no tick to publish them again', out['hid_view'])
-    check(out['was'].get('Phrasal verbs: look')==2 and out['was'].get('Phrasal verbs: make')==1, 'the app is told which hidden scenes the kept one replaces', out['was'])
+    check(out['was'].get('Phrasal verbs: look')==3 and out['was'].get('Phrasal verbs: make')==1, 'the app is told which hidden scenes the kept one replaces', out['was'])
     out['scenes']=sorted((g['category'], g['title'], g['word_count'], g.get('stage'), g.get('cefr'), g['level']) for g in gs)
     give=[g for g in gs if g['title']=='Phrasal verbs: give'][0]
     its=sorted(give['items'].values(), key=lambda x:(x['y'], x['x']))

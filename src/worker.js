@@ -2065,10 +2065,10 @@ function cardSheet(items) {
   const v = Object.values(items || {}).filter(it => it && it.w != null && !it.at), f = v[0];
   return !!f && v.length >= 4 && f.w >= f.h * 2.5 && v.every(it => Math.abs(it.w - f.w) <= 3 && Math.abs(it.h - f.h) <= 3);
 }
-// Hidden scenes that a published one replaces (same category and title, and it has all their words): the published scene
-// carries their ids (was), so the app moves the learners' copies and progress over to it.
+// Hidden scenes that a published one replaces (same category and title, and it has all their words; "get 2" counts as
+// "get", for chapters that were made one): the published scene carries their ids (was), so the app moves the learners' copies and progress over to it.
 export function galReplaced(live, hidden) {
-  const key = g => g.category + '|' + String(g.title || '').trim().toLowerCase();
+  const key = g => g.category + '|' + String(g.title || '').trim().toLowerCase().replace(/\s+\d+$/, '');
   const words = g => new Set(Object.values(g.items || {}).map(it => String(it && it.word || '').trim().toLowerCase()).filter(Boolean));
   const by = {}, out = {};
   const shown = new Set((live || []).map(g => g.id));

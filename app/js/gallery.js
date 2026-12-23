@@ -31,14 +31,17 @@ function galMoveCopies(){
   for(const g of (GAL.data && GAL.data.scenes)||[]) for(const old of Array.isArray(g.was) ? g.was : []){
     const from=galMine(old); if(!from || (S.view==='play' && S.sceneId===from)) continue;
     const sc=scenes().find(x=>x.id===from), to=galMine(g.id);
-    if(to && to!==from) galAddProg(sc, scenes().find(x=>x.id===to));
+    if(to && to!==from){
+      if(g.img_ver && galVer[to]!==g.img_ver) continue;                      // my copy of the one that stayed has not taken its new words yet: after that
+      galAddProg(sc, scenes().find(x=>x.id===to));
+    }
     else { galAdded[g.id]=from; delete galVer[from]; }
     delete galAdded[old];
     const { gv, ...meta }=sc.meta||{}; sc.meta={ ...meta, gal:g.id };
     n++;
   }
-  if(!n) return;
-  store.set('pv-gal',galAdded); store.set('pv-galv',galVer); saveScenes(); saveProg();
+  if(n){ store.set('pv-gal',galAdded); store.set('pv-galv',galVer); saveScenes(); saveProg(); }
+  return n;
 }
 function galAddProg(a, b){                      // progress keys: the item id, or id@de for another language
   const A=progress[a.id]; if(!A) return;
@@ -69,7 +72,7 @@ var galVer=store.get('pv-galv',{})||{};
 var galRefreshing=false;
 async function galRefreshCopies(){
   if(galRefreshing || !GAL.data || GAL.data.offline) return;
-  galMoveCopies();
+  let moved=galMoveCopies();
   galRefreshing=true;
   let n=0;
   try{
@@ -83,7 +86,9 @@ async function galRefreshCopies(){
       if(await galRefreshCopy(g, sc).catch(()=>false)) n++;
     }
   } finally { galRefreshing=false; store.set('pv-galv', galVer); }
-  if(!n) return;
+  if(n) saveScenes();
+  moved+=galMoveCopies();                                                     // those that waited for the new words
+  if(!n){ if(moved) galViews(); return; }
   saveScenes();
   toast(`อัปเดตฉากจากคลังภาพแล้ว ${n} ฉาก`, 3000);
   galViews();
