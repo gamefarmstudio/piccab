@@ -16,7 +16,39 @@ var galAdded=store.get('pv-gal',{})||{};        // library scene id → my scene
 var galEdits=store.get('pv-gal-edit',{})||{};   // (admin) my scene id → library scene id it is an editing copy of
 function galImg(g, thumb){ return `/g/${g.id}${thumb?'-t':''}.webp?v=${g.img_ver}`; }
 function catName(c){ return UI==='en' ? c.name_en : c.name_th; }
-function galMine(gid){ const sid=galAdded[gid]; return sid && scenes().some(x=>x.id===sid) ? sid : null; }
+// my copy of a library scene: the list on this device, else (added on another device) the copy that says so (meta.gal),
+// the one practised most when there are more
+function galMine(gid){
+  const all=scenes(), sid=galAdded[gid]; if(sid && all.some(x=>x.id===sid)) return sid;
+  const done=id=>Object.keys((progress[id]||{}).done||{}).length;
+  const c=all.filter(x=>x.meta && x.meta.gal===gid && !galEdits[x.id]).sort((a,b)=>done(b.id)-done(a.id))[0];
+  return c ? c.id : null;
+}
+// Library scenes that were in twice and are now one (g.was: the hidden ones): a copy of a hidden one becomes the copy of the
+// scene that stayed. With copies of both, what was passed in one counts in the other too; no scene of the learner's is removed.
+function galMoveCopies(){
+  let n=0;
+  for(const g of (GAL.data && GAL.data.scenes)||[]) for(const old of Array.isArray(g.was) ? g.was : []){
+    const from=galMine(old); if(!from || (S.view==='play' && S.sceneId===from)) continue;
+    const sc=scenes().find(x=>x.id===from), to=galMine(g.id);
+    if(to && to!==from) galAddProg(sc, scenes().find(x=>x.id===to));
+    else { galAdded[g.id]=from; delete galVer[from]; }
+    delete galAdded[old];
+    const { gv, ...meta }=sc.meta||{}; sc.meta={ ...meta, gal:g.id };
+    n++;
+  }
+  if(!n) return;
+  store.set('pv-gal',galAdded); store.set('pv-galv',galVer); saveScenes(); saveProg();
+}
+function galAddProg(a, b){                      // progress keys: the item id, or id@de for another language
+  const A=progress[a.id]; if(!A) return;
+  const word=it=>String(it && it.word || '').toLowerCase(), id={}, step=v=>v && typeof v==='object' ? v.b|0 : v ? 1 : 0;
+  for(const [k,it] of Object.entries(b.items||{})) id[word(it)]=k;
+  const B=progress[b.id]||(progress[b.id]={ done:{}, star:{} }); B.done=B.done||{}; B.star=B.star||{};
+  const to=k=>{ const [x,lang]=k.split('@'), y=id[word((a.items||{})[x])]; return y ? y+(lang ? '@'+lang : '') : null; };
+  for(const [k,v] of Object.entries(A.done||{})){ const y=to(k); if(y && step(v)>step(B.done[y])) B.done[y]=v && typeof v==='object' ? { ...v } : v; }
+  for(const [k,v] of Object.entries(A.star||{})){ const y=to(k); if(y && v) B.star[y]=v; }
+}
 function galEditOf(sid){ return galEdits[sid] && scenes().some(x=>x.id===sid) ? galEdits[sid] : null; }
 async function loadGallery(force){
   if(GAL.busy || (GAL.data && !force)) return;
@@ -37,6 +69,7 @@ var galVer=store.get('pv-galv',{})||{};
 var galRefreshing=false;
 async function galRefreshCopies(){
   if(galRefreshing || !GAL.data || GAL.data.offline) return;
+  galMoveCopies();
   galRefreshing=true;
   let n=0;
   try{

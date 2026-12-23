@@ -144,11 +144,42 @@ function renderProAdmin(v){
   });
 }
 // 🖼️ Admin: what the library holds, import from Gemini (picture + JSON), publish, fix boxes
-function galStats(D){
+// Scenes in the library more than once: the same category and title, and one has all the words of the other.
+const galKey=g=>g.category+'|'+String(g.title||'').trim().toLowerCase();
+const galWords=g=>new Set(Object.values(g.items||{}).map(it=>String(it && it.word || '').trim().toLowerCase()).filter(Boolean));
+const galCovers=(a, b)=>{ const A=galWords(a), B=galWords(b); return B.size>0 && [...B].every(w=>A.has(w)); };
+// groups: published ones to make one of ({ keep, drop }: the fullest stays, then the oldest); hidden: id → the published scene it repeats
+function galTwins(scs){
+  const live=g=>g.published && g.img_ver, by={}, groups=[], hidden=new Map();
+  scs.filter(live).forEach(g=>{ (by[galKey(g)]||(by[galKey(g)]=[])).push(g); });
+  for(const list of Object.values(by)){
+    let rest=list.slice().sort((a,b)=>galWords(b).size-galWords(a).size || (b.sentences||[]).length-(a.sentences||[]).length || String(a.created_at).localeCompare(String(b.created_at)));
+    while(rest.length>1){ const keep=rest.shift(), drop=rest.filter(g=>galCovers(keep,g)); if(drop.length) groups.push({ keep, drop }); rest=rest.filter(g=>!drop.includes(g)); }
+  }
+  scs.filter(g=>!g.published).forEach(g=>{ const k=(by[galKey(g)]||[]).find(x=>galCovers(x,g)); if(k) hidden.set(g.id, k); });
+  return { groups, hidden };
+}
+function galTwinBox(D, groups){
+  const n=groups.reduce((a,x)=>a+x.drop.length,0), go=el('button',{class:'primary galmerge',text:`รวมฉากซ้ำ (ซ่อน ${n} ฉาก)`});
+  go.addEventListener('click',async()=>{
+    go.disabled=true; let ok=0; const list=groups.flatMap(x=>x.drop);
+    for(const [i,g] of list.entries()){ go.textContent=`กำลังรวม… ${i+1}/${n}`; if((await adminApi('PATCH','/gallery/'+g.id,{ published:false }).catch(()=>({ok:false}))).ok) ok++; }
+    toast(`รวมแล้ว ซ่อนฉากซ้ำ ${ok} ฉาก`+(ok<n?` · ไม่สำเร็จ ${n-ok} ฉาก ลองกดอีกครั้ง`:''), 5000);
+    ADM.gal=null; GAL.data=null; if(S.view==='admin') renderAdmin();
+  });
+  const cat=id=>{ const c=D.categories.find(x=>x.id===id); return c ? `${c.emoji} ${catName(c)}` : id; };
+  return el('div',{class:'admcard galtwins'}, el('p',{}, el('b',{text:`🧬 มีฉากซ้ำ ${n} ฉาก`})),
+    el('p',{class:'note',text:'ฉากชื่อเดียวกันในหมวดเดียวกันจะเหลือชื่อละ 1 ฉาก เก็บฉากที่คำครบที่สุดไว้ ที่เหลือซ่อน ไม่ได้ลบ ความคืบหน้าของผู้เรียนย้ายมาที่ฉากที่เก็บไว้'}),
+    el('details',{open:''}, el('summary',{text:`ดูรายการ (${groups.length} ชื่อ)`}),
+      ...[...new Set(groups.map(x=>x.keep.category))].map(c=>el('div',{}, el('p',{class:'note'}, el('b',{'data-noi18n':'',text:cat(c)})),
+        el('ul',{class:'note small'}, ...groups.filter(x=>x.keep.category===c).map(x=>el('li',{}, el('span',{'data-noi18n':'',text:x.keep.title}), el('span',{text:` · มี ${x.drop.length+1} ฉาก เก็บฉากที่มี ${galWords(x.keep).size} คำ`}))))))),
+    el('div',{class:'row'}, el('span',{class:'sp'}), go));
+}
+function galStats(D, hidden){
   const per={}, all=new Set(); let words=0, noTh=0, noDe=0;
   const P=id=>per[id]||(per[id]={ pub:0, draft:0, words:0, uniq:new Set() });
   D.categories.forEach(c=>P(c.id));
-  D.scenes.forEach(g=>{ const p=P(g.category); (g.published && g.img_ver) ? p.pub++ : p.draft++;
+  D.scenes.forEach(g=>{ const p=P(g.category); if(hidden && hidden.has(g.id)) return; (g.published && g.img_ver) ? p.pub++ : p.draft++;
     Object.values(g.items||{}).forEach(it=>{ const k=String(it.word||'').toLowerCase(); words++; p.words++; p.uniq.add(k); all.add(k); if(!it.th) noTh++; if(!(it.l && it.l.de)) noDe++; }); });
   return { per, words, uniq:all.size, noTh, noDe, used:D.categories.filter(c=>per[c.id].pub+per[c.id].draft).length };
 }
@@ -158,21 +189,23 @@ function renderGalleryAdmin(v){
   if(D.error){ v.append(el('p',{class:'err',text:D.error})); return; }
   if(D.setup){ v.append(el('div',{class:'admcard'}, el('p',{}, el('b',{text:'ยังไม่ได้เปิดใช้'})),
     el('p',{text:'รันไฟล์ supabase/2026-11-gallery.sql ใน Supabase → SQL Editor ครั้งเดียว แล้วหมวดทั้ง 12 หมวดจะพร้อมใช้'}))); return; }
-  const st=galStats(D), pub=D.scenes.filter(g=>g.published && g.img_ver).length;
+  const tw=galTwins(D.scenes), nh=tw.hidden.size, all=D.scenes.length-nh;   // hidden repeats are not drafts
+  const st=galStats(D, tw.hidden), pub=D.scenes.filter(g=>g.published && g.img_ver).length;
   const card=(title,big,sub)=>el('div',{class:'aicard'}, el('h4',{text:title}), el('div',{class:'aibig'}, el('b',{text:String(big)})), sub?el('p',{class:'note small',text:sub}):null);
   v.append(el('div',{class:'aicards'},
     card('หมวด', D.categories.length, `มีฉากแล้ว ${st.used} หมวด`),
-    card('ฉาก', D.scenes.length, `เผยแพร่ ${pub} · ฉบับร่าง ${D.scenes.length-pub} · มีประโยค ${D.scenes.filter(g=>(g.sentences||[]).length).length}`),
+    card('ฉาก', all, `เผยแพร่ ${pub} · ฉบับร่าง ${all-pub} · มีประโยค ${D.scenes.filter(g=>!tw.hidden.has(g.id) && (g.sentences||[]).length).length}`),
     card('คำศัพท์ทั้งหมด', st.words, `คำไม่ซ้ำ ${st.uniq} คำ`),
     card('ต้องตรวจ', st.noTh, `คำที่ยังไม่มีคำแปลไทย · ไม่มีภาษาเยอรมัน ${st.noDe} คำ`)));
+  if(tw.groups.length) v.append(galTwinBox(D, tw.groups));
   const tb=el('table',{class:'aitable stat'}, el('tr',{}, ...['หมวด','เผยแพร่','ฉบับร่าง','คำ','คำไม่ซ้ำ'].map(h=>el('th',{text:h}))));
   const num=(n, cat, stt, cls)=>el('td',{}, n ? el('button',{class:'galnum'+(cls?' '+cls:''),text:String(n),title:'ดูฉากเหล่านี้',onclick:()=>galShow(cat, stt)}) : '0');
   D.categories.forEach(c=>{ const p=st.per[c.id]; tb.append(el('tr',{},
     el('td',{}, el('button',{class:'linkbtn galcatlink','data-noi18n':'',text:`${c.emoji} ${catName(c)}`,onclick:()=>galShow(c.id,'all')})),
     num(p.pub, c.id, 'pub'), num(p.draft, c.id, 'draft', 'draft'), ...[p.words,p.uniq.size].map(x=>el('td',{text:String(x)})))); });
   tb.append(el('tr',{class:'tot'}, el('td',{}, el('button',{class:'linkbtn galcatlink',text:'รวม',onclick:()=>galShow('all','all')})),
-    num(pub, 'all', 'pub'), num(D.scenes.length-pub, 'all', 'draft', 'draft'), ...[st.words, st.uniq].map(x=>el('td',{text:String(x)}))));
-  if(D.scenes.length>pub) v.append(el('div',{class:'admcard galdrafts'}, el('b',{text:`📝 ฉบับร่าง ${D.scenes.length-pub} ฉาก ยังไม่เผยแพร่`}),
+    num(pub, 'all', 'pub'), num(all-pub, 'all', 'draft', 'draft'), ...[st.words, st.uniq].map(x=>el('td',{text:String(x)}))));
+  if(all>pub) v.append(el('div',{class:'admcard galdrafts'}, el('b',{text:`📝 ฉบับร่าง ${all-pub} ฉาก ยังไม่เผยแพร่`}),
     el('button',{class:'primary',text:'ดูฉบับร่าง',onclick:()=>galShow('all','draft')})));
   if(D.no_stage) v.append(el('div',{class:'admcard'}, el('p',{}, el('b',{text:'ยังตั้งระดับชั้นไม่ได้'})),
     el('p',{text:'รันไฟล์ supabase/2026-11-gallery-levels.sql ใน Supabase → SQL Editor ครั้งเดียว ฉากจะมีระดับชั้นและ CEFR สำหรับหน้าเส้นทางคำศัพท์'})));
@@ -215,34 +248,38 @@ function renderGalleryAdmin(v){
   // scenes: choose a category (and drafts / published) first — the whole list is long
   const live=g=>!!(g.published && g.img_ver), known=new Set(D.categories.map(c=>c.id));
   if(GA.fcat && GA.fcat!=='all' && !known.has(GA.fcat)) GA.fcat='';
-  if(!['all','draft','pub'].includes(GA.fst)) GA.fst='all';
+  if(!['all','draft','pub','dup'].includes(GA.fst)) GA.fst='all';
+  const isDraft=g=>!live(g) && !tw.hidden.has(g.id);
   const inCat=g=>GA.fcat==='all' || g.category===GA.fcat;
-  const ofSt=g=>GA.fst==='all' || (GA.fst==='draft' ? !live(g) : live(g));
+  const ofSt=g=>GA.fst==='all' || (GA.fst==='dup' ? tw.hidden.has(g.id) : GA.fst==='draft' ? isDraft(g) : live(g));
   v.append(el('h4',{class:'aih',id:'galList',text:'ฉากในคลังภาพ'}));
-  const chip=(id, label, list)=>{ const dr=list.filter(g=>!live(g)).length;
+  const chip=(id, label, list)=>{ const dr=list.filter(isDraft).length;
     return el('button',{type:'button',class:GA.fcat===id?'on':'','aria-pressed':GA.fcat===id?'true':'false',onclick:()=>galShow(id)},
       el('span',{'data-noi18n':'',text:label}), el('small',{text:String(list.length)}), dr ? el('span',{class:'galdr',title:'ฉบับร่าง',text:'ร่าง '+dr}) : null); };
   v.append(el('div',{class:'fchips galchips',role:'group','aria-label':'หมวด'},
     chip('all', tx('ทุกหมวด'), D.scenes),
     ...D.categories.filter(c=>D.scenes.some(g=>g.category===c.id)).map(c=>chip(c.id, `${c.emoji} ${catName(c)}`, D.scenes.filter(g=>g.category===c.id)))));
   if(!GA.fcat){ v.append(el('p',{class:'libempty',text:'เลือกหมวดด้านบนเพื่อดูและแก้ฉาก'})); return; }
-  const base=D.scenes.filter(inCat), nd=base.filter(g=>!live(g)).length;
+  const base=D.scenes.filter(inCat), nd=base.filter(isDraft).length, nl=base.filter(live).length, nt=base.length-nd-nl;
+  if(GA.fst==='dup' && !nt) GA.fst='all';
   v.append(el('div',{class:'seg galst',role:'group','aria-label':'สถานะ'},
     el('button',{class:GA.fst==='all'?'on':'',text:`ทั้งหมด (${base.length})`,onclick:()=>galShow(GA.fcat,'all')}),
     el('button',{class:GA.fst==='draft'?'on':'',text:`📝 ฉบับร่าง (${nd})`,onclick:()=>galShow(GA.fcat,'draft')}),
-    el('button',{class:GA.fst==='pub'?'on':'',text:`✓ เผยแพร่แล้ว (${base.length-nd})`,onclick:()=>galShow(GA.fcat,'pub')})));
+    el('button',{class:GA.fst==='pub'?'on':'',text:`✓ เผยแพร่แล้ว (${nl})`,onclick:()=>galShow(GA.fcat,'pub')}),
+    nt ? el('button',{class:GA.fst==='dup'?'on':'',text:`ซ้ำ ซ่อนไว้ (${nt})`,onclick:()=>galShow(GA.fcat,'dup')}) : null));
+  if(GA.fst==='dup') v.append(el('p',{class:'note',text:'ฉากซ้ำที่ซ่อนไว้ เก็บไว้ก่อนอย่างน้อย 1–2 เดือน เพราะแอปใช้ย้ายความคืบหน้าของผู้เรียนที่ยังไม่ได้เปิดแอป'}));
   const shown=base.filter(ofSt);
   if(!shown.length){ v.append(el('p',{class:'libempty',text: GA.fst==='draft' ? '🎉 ไม่มีฉบับร่างในหมวดนี้' : 'ไม่มีฉากในตัวกรองนี้'})); return; }
-  const drafts=shown.filter(g=>!live(g) && g.img_ver);
+  const drafts=shown.filter(g=>isDraft(g) && g.img_ver);
   GA.sel=new Set(drafts.filter(g=>GA.sel.has(g.id)).map(g=>g.id));   // only what is on the list
   if(drafts.length) v.append(galPickBar(drafts));
-  if(GA.fcat!=='all'){ shown.forEach(g=>v.append(galAdminRow(g, D))); return; }
+  if(GA.fcat!=='all'){ shown.forEach(g=>v.append(galAdminRow(g, D, tw.hidden.get(g.id)))); return; }
   D.categories.forEach(c=>{
     const list=shown.filter(g=>g.category===c.id); if(!list.length) return;
     v.append(el('h4',{class:'aih','data-noi18n':'',text:`${c.emoji} ${catName(c)} (${list.length})`}));
-    list.forEach(g=>v.append(galAdminRow(g, D)));
+    list.forEach(g=>v.append(galAdminRow(g, D, tw.hidden.get(g.id))));
   });
-  shown.filter(g=>!known.has(g.category)).forEach(g=>v.append(galAdminRow(g, D)));
+  shown.filter(g=>!known.has(g.category)).forEach(g=>v.append(galAdminRow(g, D, tw.hidden.get(g.id))));
 }
 // ☐ choose all / publish the chosen ones, above the drafts (each draft has its own tick)
 function galPickBar(drafts){
@@ -267,7 +304,7 @@ function galTick(g){
   c.addEventListener('change',()=>{ if(c.checked) GA.sel.add(g.id); else GA.sel.delete(g.id); const b=document.querySelector('#adminView .galpick'); if(b) b.dispatchEvent(new Event('galpick')); });
   return c;
 }
-function galAdminRow(g, D){
+function galAdminRow(g, D, twin){
   const items=Object.values(g.items||{}), live=g.published && g.img_ver, sents=g.sentences||[];
   const edit=Object.keys(galEdits).find(sid=>galEdits[sid]===g.id && scenes().some(x=>x.id===sid));
   const patch=async(body, okMsg)=>{ const r=await adminApi('PATCH','/gallery/'+g.id, body).catch(()=>({ok:false})); toast(r.ok ? okMsg : 'บันทึกไม่สำเร็จ'); ADM.gal=null; GAL.data=null; renderAdmin(); };
@@ -279,17 +316,17 @@ function galAdminRow(g, D){
   const cfSel=el('select',{'aria-label':'CEFR'}, ...Object.entries(CEFR_NAME).map(([k,t])=>el('option',{value:k,text:t})));
   cfSel.value=g.cefr || Object.keys(CEFR_NAME).find(k=>CEFR_NAME[k]===cefrOf(g)) || 'preA1'; cfSel.addEventListener('change',()=>patch({ cefr:cfSel.value }, 'เปลี่ยน CEFR แล้ว'));
   if(D.no_stage){ [stSel, cfSel].forEach(x=>{ x.disabled=true; x.title='รัน supabase/2026-11-gallery-levels.sql ก่อน'; }); }
-  return el('div',{class:'admcard galrow'}, !live && g.img_ver ? galTick(g) : null,
+  return el('div',{class:'admcard galrow'}, !live && !twin && g.img_ver ? galTick(g) : null,
     g.img_ver ? el('img',{class:'galthumb',alt:'',loading:'lazy',src:galImg(g,true)}) : el('div',{class:'galthumb none',text:'ไม่มีรูป'}),
     el('div',{class:'galinfo'},
       el('div',{class:'admtop'}, el('b',{'data-noi18n':'',text:g.title+(g.title_th?' · '+g.title_th:'')}),
-        el('span',{class:'pill'+(live?' ok':''),text: live ? 'เผยแพร่แล้ว' : 'ฉบับร่าง'})),
+        el('span',{class:'pill'+(live?' ok':''),text: live ? 'เผยแพร่แล้ว' : twin ? 'ซ้ำ ซ่อนไว้' : 'ฉบับร่าง'})),
       el('p',{class:'note small',text:`${items.length} คำ · CEFR ${items.filter(it=>cefrKey(it.cefr)).length}/${items.length} · ประโยค ${sents.length} · ${g.w}×${g.h}`}),
       el('p',{class:'note small galwl','data-noi18n':'',text:items.map(it=>it.word+(it.th?'':' (?)')).join(', ')}),
       el('div',{class:'row galsels'}, el('label',{class:'galcatrow'}, el('span',{text:'หมวด'}), sel),
         el('label',{class:'galcatrow'}, el('span',{text:'ระดับชั้น'}), stSel), el('label',{class:'galcatrow'}, el('span',{text:'CEFR'}), cfSel)),
       el('div',{class:'row'}, el('span',{class:'sp'}),
-        el('button',{class:live?'':'primary',text: live ? 'ซ่อน' : 'เผยแพร่',...(g.img_ver?{}:{disabled:''}),onclick:()=>patch({ published:!g.published }, g.published ? 'ซ่อนแล้ว' : 'เผยแพร่แล้ว ✓')}),
+        el('button',{class:live||twin?'':'primary',text: live ? 'ซ่อน' : 'เผยแพร่',...(g.img_ver?{}:{disabled:''}),onclick:()=>patch({ published:!g.published }, g.published ? 'ซ่อนแล้ว' : 'เผยแพร่แล้ว ✓')}),
         edit ? el('button',{class:'primary',text:'⬆️ อัปเดตจากฉบับแก้ไข',onclick:()=>galPushEdit(edit, true)}) : null,
         el('button',{text:'✏️ แก้กรอบ',onclick:()=>galEditLocal(g, edit)}),
         el('button',{text:`💬 ประโยค (${sents.length})`,...(D.no_sentences?{disabled:'',title:'รัน supabase/2026-11-gallery-sentences.sql ก่อน'}:{}),onclick:()=>galSentEdit(g)}),
@@ -362,7 +399,7 @@ function galSentences(list, items){
 function galFind(meta, scs){
   const id=String(meta.id||'').trim(); if(id){ const g=scs.find(x=>x.id===id); if(g) return g; }
   const t=String(meta.title||'').trim().toLowerCase(), c=String(meta.category||'').trim().toLowerCase(); if(!t) return null;
-  return scs.filter(x=>x.title.toLowerCase()===t && (!c || x.category===c)).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)))[0]||null;
+  return scs.filter(x=>x.title.toLowerCase()===t && (!c || x.category===c)).sort((a,b)=>(b.published?1:0)-(a.published?1:0) || String(b.created_at).localeCompare(String(a.created_at)))[0]||null;
 }
 // 💬 See and fix a scene's sentences.
 function galSentEdit(g){
@@ -434,7 +471,10 @@ async function galImportOne(p, cats, scs){
   // "replace": true — a new version of a scene already in the library (same title and category): it keeps its id, so the
   // learners' copies take the new words and picture and keep their progress. The words first, then the picture, whose new
   // version is what tells the copies to update.
-  const old=meta.replace===true ? galFind({ title:meta.title, category:cats.includes(cat) ? cat : '' }, scs||[]) : null;
+  // Without it: the same words again is the same scene imported once more (updated, not added twice); other words under a
+  // name that is taken is a new scene, kept as a draft to look at.
+  const twin=cats.includes(cat) ? galFind({ title:String(meta.title||p.name).slice(0,60).trim(), category:cat }, scs||[]) : null;
+  const old=twin && (meta.replace===true || (galCovers(twin,{ items }) && galCovers({ items },twin))) ? twin : null;
   const r=old ? await adminApi('PATCH','/gallery/'+old.id, body).catch(()=>({ok:false,j:{}}))
     : await adminApi('POST','/gallery',{ category: cats.includes(cat) ? cat : cats[0], title:String(meta.title||p.name).slice(0,60), ...body }).catch(()=>({ok:false,j:{}}));
   if(!r.ok) throw new Error((r.j && r.j.error) || 'บันทึกไม่สำเร็จ');
@@ -443,8 +483,8 @@ async function galImportOne(p, cats, scs){
   await galPutImg(id, await galEncode(bmp, W1, H1, W, H, 0.86), false);
   // ticked "publish": not when the category is unknown (it went into the first one) — that needs a look first
   let live=!!(old && old.published);
-  if(GA.pub && !live && (old || cats.includes(cat))) live=await galPublish(id);
-  return { live, n:Object.keys(items).length, catOk:cats.includes(cat), sent:r.j.sentences||0, sentLost:!!r.j.sentences_not_saved, upd:!!old };
+  if(GA.pub && !live && (old || (cats.includes(cat) && !twin))) live=await galPublish(id);
+  return { live, n:Object.keys(items).length, catOk:cats.includes(cat), sent:r.j.sentences||0, sentLost:!!r.j.sentences_not_saved, upd:!!old, taken:!!twin && !old };
 }
 async function galImport(files){
   const by={};
@@ -452,6 +492,10 @@ async function galImport(files){
     const name=f.name.replace(/\.[^.]+$/,''), key=name.toLowerCase(), o=by[key]||(by[key]={ name });
     if(/^image\//.test(f.type)) o.img=f; else o.json=f;
   }
+  // the library as it is now (the page may have been open for a while, or an import may have just ended)
+  const now=await adminApi('GET','/gallery').catch(()=>({ok:false}));
+  if(!now.ok || !Array.isArray(now.j.scenes)){ toast('โหลดคลังภาพไม่สำเร็จ ยังไม่ได้นำเข้า ลองใหม่อีกครั้ง', 5000); return; }
+  ADM.gal=now.j;
   const pairs=Object.values(by), cats=(ADM.gal && ADM.gal.categories || []).map(c=>c.id);
   const done=[], fail=[], sent=[], scs=(ADM.gal && ADM.gal.scenes) || [];
   const only=pairs.filter(p=>p.json && !p.img), half=pairs.filter(p=>p.img && !p.json).map(p=>p.name+' (ไม่มี JSON)');
@@ -472,7 +516,7 @@ async function galImport(files){
   let i=0, live=0;
   for(const p of pairs.filter(p=>p.img && p.json)){
     toast(`กำลังนำเข้า ${++i}: ${p.name}…`, 60000);
-    try{ const r=await galImportOne(p, cats, scs); if(r.live) live++; done.push(`${p.name}: ${r.upd?'อัปเดตฉากเดิม · ':''}${r.n} คำ · ประโยค ${r.sent}`+(r.sentLost?' (ประโยคยังไม่ถูกบันทึก: รัน SQL ก่อน)':'')+(r.catOk?'':' (ไม่รู้จักหมวด ใส่ไว้หมวดแรก)')+(GA.pub && !r.live?' · ยังเป็นฉบับร่าง':'')); }
+    try{ const r=await galImportOne(p, cats, scs); if(r.live) live++; done.push(`${p.name}: ${r.upd?'อัปเดตฉากเดิม · ':''}${r.n} คำ · ประโยค ${r.sent}`+(r.sentLost?' (ประโยคยังไม่ถูกบันทึก: รัน SQL ก่อน)':'')+(r.catOk?'':' (ไม่รู้จักหมวด ใส่ไว้หมวดแรก)')+(r.taken?' · ⚠️ มีฉากชื่อนี้อยู่แล้ว แต่คำไม่เหมือนกัน':'')+(GA.pub && !r.live?' · ยังเป็นฉบับร่าง':'')); }
     catch(e){ fail.push(`${p.name}: ${e && e.message || e}`); }
   }
   toast('นำเข้าเสร็จแล้ว', 1500);
