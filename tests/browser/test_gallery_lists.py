@@ -57,17 +57,45 @@ async def main():
         out['pub_off']=not await A.is_checked('.galpub'); await A.check('.galpub')
         await A.locator('.galimp').scroll_into_view_if_needed(); await A.screenshot(path=shot('gal_import.png'))
         await A.set_input_files('.galfiles', files2); await A.wait_for_selector('#mbox h3:has-text("นำเข้าคลังภาพ")', timeout=180000)
-        out['result2']=await A.inner_text('#mbox'); await A.click('#mbox button.primary'); await A.wait_for_timeout(500)
+        out['result2']=await A.inner_text('#mbox'); await A.click('#mbox button.primary'); await A.wait_for_timeout(1500)
+        snap=fake('/rest/v1/gallery_scenes')
+        # the same files again (also a chapter without "replace"): updated, not added twice; other words under a taken name: a draft
+        again=files2[:]+[f for f in files if f.rsplit('.',1)[0].endswith(('-cut','-give'))]
+        again=[f for f in again if f in files or f.rsplit('.',1)[0].endswith(('-make','-look'))]
+        await A.set_input_files('.galfiles', again); await A.wait_for_selector('#mbox h3:has-text("นำเข้าคลังภาพ")', timeout=180000)
+        out['result3']=await A.inner_text('#mbox'); await A.click('#mbox button.primary'); await A.wait_for_timeout(1500)
+        third=fake('/rest/v1/gallery_scenes'); new3=[g for g in third if g['id'] not in {x['id'] for x in snap}]
+        out['again']=(len(third)-len(snap), [(g['title'], g['word_count'], g['published']) for g in new3])
+        # scenes that are in twice (an older app added them): one button makes them one; the repeats are hidden, not deleted
+        look=[g for g in third if g['title']=='Phrasal verbs: look'][0]; make=[g for g in third if g['title']=='Phrasal verbs: make'][0]
+        few=dict(list(look['items'].items())[:6])
+        for i,(g,its) in enumerate(((look,look['items']),(look,few),(make,make['items']))):
+            fake('/rest/v1/gallery_scenes', {**g,'id':f'dup{i}aaaaaa','items':its,'word_count':len(its),'published':True,'created_at':f'z{i}'})
+        await A.click('#adminView button[title="โหลดใหม่"]'); await A.wait_for_selector('.galtwins', timeout=20000)
+        out['twins']=await A.inner_text('.galtwins'); await A.locator('.galtwins').scroll_into_view_if_needed(); await A.screenshot(path=shot('gal_twins.png'))
+        await A.click('.galmerge')
+        for _ in range(60):
+            await A.wait_for_timeout(500)
+            if not await A.locator('.galtwins').count(): break
+        await A.click('.galst button:has-text("ซ้ำ ซ่อนไว้")'); await A.wait_for_timeout(400)
+        out['hid_view']=[await A.locator('.galrow').count(), await A.locator('.galtick').count()]; await A.screenshot(path=shot('gal_twins_hidden.png'))
+        out['merged']=sorted((g['id'][:4] if g['id'].startswith('dup') else 'kept', g['published']) for g in fake('/rest/v1/gallery_scenes') if g['title'] in ('Phrasal verbs: look','Phrasal verbs: make'))
+        out['was']=await A.evaluate("fetch('/api/gallery?x=1').then(r=>r.json()).then(j=>Object.fromEntries(j.scenes.filter(g=>g.was).map(g=>[g.title, g.was.filter(x=>x.startsWith('dup')).length])))")
         await b.close()
     src=v1
     names={json.load(open(f))['title'] for f in files2 if f.endswith('.json')}
-    after=fake('/rest/v1/gallery_scenes'); out['drafts_after']=sorted(g['title'] for g in after if not g['published'])
+    after=snap; out['drafts_after']=sorted(g['title'] for g in after if not g['published'])
     keep_title=[g['title'] for g in after if g['id']==keep][0]
     check(out['ticks']==[10, True] and out['go_all']=='เผยแพร่ที่เลือก (10)' and out['go_some']=='เผยแพร่ที่เลือก (9)' and out['half'], 'drafts: choose all, take one off', (out['ticks'], out['go_all'], out['go_some'], out['half']))
     check(out['left'], 'the chosen drafts are published, the other stays a draft')
     check(out['pub_off'] and out['drafts_after']==([] if keep_title in names else [keep_title]), 'import with "publish straight away" ticked: no new drafts', (out['pub_off'], out['drafts_after']))
     check('เผยแพร่แล้ว' in out['result2'] and 'ยังเป็นฉบับร่าง' not in out['result2'], 'the import result says they are published', out['result2'][-300:])
-    gs2=fake('/rest/v1/gallery_scenes')
+    gs2=snap
+    check(out['again']==(1, [('Phrasal verbs: give', 6, False)]) and out['result3'].count('อัปเดตฉากเดิม')==3 and 'มีฉากชื่อนี้อยู่แล้ว' in out['result3'], 'importing again adds nothing twice; other words under a taken name stay a draft', (out['again'], out['result3']))
+    check('มีฉากซ้ำ 3 ฉาก' in out['twins'] and 'มี 3 ฉาก เก็บฉากที่มี 11 คำ' in out['twins'], 'the repeats are listed first', out['twins'])
+    check(out['merged']==[('dup0',False),('dup1',False),('dup2',False),('kept',True),('kept',True)], 'one of each name stays published, nothing is deleted', out['merged'])
+    check(out['hid_view'][0]>=3 and out['hid_view'][1]==0, 'hidden repeats have their own list and no tick to publish them again', out['hid_view'])
+    check(out['was'].get('Phrasal verbs: look')==2 and out['was'].get('Phrasal verbs: make')==1, 'the app is told which hidden scenes the kept one replaces', out['was'])
     out['scenes']=sorted((g['category'], g['title'], g['word_count'], g.get('stage'), g.get('cefr'), g['level']) for g in gs)
     give=[g for g in gs if g['title']=='Phrasal verbs: give'][0]
     its=sorted(give['items'].values(), key=lambda x:(x['y'], x['x']))
