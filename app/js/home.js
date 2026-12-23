@@ -1,5 +1,5 @@
 // Piccab — Home + library (the scene list) and "my words".
-import { G, $, el, errPage, ic, itemsOf, LOC, mean, NS, pk, progress, S, scenes, store, tally, toast, UI } from './core.js';
+import { G, $, cardLike, el, errPage, ic, itemsOf, LOC, mean, NS, pk, progress, S, scenes, store, tally, toast, UI } from './core.js';
 import { dayNo, dueOn, dueWords } from './progress.js';
 import { closeModal, goHome, IMG_PENDING, openModal, openScene, progOf, rrPath, sceneImg } from './scene.js';
 import { openPreview, renderWords, startDueReview, startReview } from './decks.js';
@@ -62,14 +62,14 @@ function anchorOf(it){ return it.at ? {x:it.at[0], y:it.at[1]} : (it.w!=null ? {
 // Scene image cropped to a frame (like object-fit: cover) with up to 4 word labels that stay on their objects.
 function labeledImg(sc, ar){
   const sv=document.createElementNS(NS,'svg');
-  sv.setAttribute('viewBox',`0 0 ${sc.w} ${sc.h}`); sv.setAttribute('preserveAspectRatio','xMidYMid slice');
+  sv.setAttribute('viewBox',`0 0 ${sc.w} ${sc.h}`); sv.setAttribute('preserveAspectRatio',cardLike(sc.items) ? 'xMidYMid meet' : 'xMidYMid slice');   // word cards: all of it
   const im=document.createElementNS(NS,'image');
   im.setAttribute('href',sceneImg(sc)); im.setAttribute('width',sc.w); im.setAttribute('height',sc.h); im.setAttribute('preserveAspectRatio','none');
   sv.appendChild(im);
   const ia=sc.w/sc.h; let vx0=0,vx1=sc.w,vy0=0,vy1=sc.h;
   if(ia>ar){ const vw=sc.h*ar; vx0=(sc.w-vw)/2; vx1=vx0+vw; } else { const vh=sc.w/ar; vy0=(sc.h-vh)/2; vy1=vy0+vh; }
   const VW=vx1-vx0, fs=VW*0.036, picks=[];
-  for(const it of (isList(sc) ? [] : Object.values(itemsOf(sc)))){ if(!it.word) continue;   // a word sheet: no labels, they would give the answers away
+  for(const it of (isList(sc) || cardLike(sc.items) ? [] : Object.values(itemsOf(sc)))){ if(!it.word) continue;   // a word sheet or word cards: no labels, they would cover the text and give the answers away
     const a=anchorOf(it); if(!a) continue;
     if(a.x<vx0+VW*0.1||a.x>vx1-VW*0.1||a.y<vy0+fs*2.2||a.y>vy1-fs*2.2) continue;
     if(picks.some(p=>Math.abs(p.x-a.x)<VW*0.3 && Math.abs(p.y-a.y)<fs*3.6)) continue;
@@ -105,7 +105,7 @@ function labeledImg(sc, ar){
 function sceneCard(sc, lib){   // lib: {hit} in the library — adds who made it, when it was opened and a search hit
   const {n,d}=progOf(sc), full=n&&d===n, own=sc.builtin?'ตัวอย่าง':'ของฉัน';
   return el('button',{class:'card'+(lib?' lcard':''),onclick:()=>openPreview(sc.id),'aria-label':'ดูตัวอย่างฉาก '+sc.name},
-    el('div',{class:'thumb'}, el('img',{alt:'',loading:'lazy',src:sceneImg(sc)}),
+    el('div',{class:'thumb'+(cardLike(sc.items)?' sheet':'')}, el('img',{alt:'',loading:'lazy',src:sceneImg(sc)}),
       lib ? el('span',{class:'own '+(sc.builtin?'smp':'mine'),title:own}, ic(sc.builtin?'auto_stories':'person')) : null,
       starsEl(sceneStars(sc.id)),
       n?el('span',{class:'cnt'+(full?' full':''),title:`${n} คำ`}, ic(full?'check_circle-fill':'sell-fill'), String(n)):null),
@@ -209,7 +209,7 @@ function renderHome(){
     const {n,d}=progOf(cur), md=lastMode[cur.id]||'learn', full=n&&d===n;
     h.append(el('div',{class:'hsec'}, el('h3',{}, ic('play_circle'), started.length?'เรียนต่อ':firstRun?'ลองฉากตัวอย่าง':'เริ่มเรียน'),
       n ? el('span',{class:'hcount'+(full?' full':''),title:`ทบทวนแล้ว ${d}/${n} คำ`}, el('i',{class:'dot'}), `${d}/${n}`) : null));
-    const cimg=el('div',{class:'cimg',onclick:()=>openPreview(cur.id),title:'ดูตัวอย่างฉาก'});
+    const cimg=el('div',{class:'cimg'+(cardLike(cur.items)?' sheet':''),onclick:()=>openPreview(cur.id),title:'ดูตัวอย่างฉาก'});
     cimg.append(labeledImg(cur, window.innerWidth>=900 ? 1.7 : 3/2));
     h.append(el('div',{class:'cont'}, cimg,
       el('div',{class:'cb'},

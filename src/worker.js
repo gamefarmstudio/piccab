@@ -2060,6 +2060,11 @@ async function galSelect(env, mk, extra) {
     }
   }
 }
+// A list made into a picture (equal wide cards, like cardLike() in app/js/core.js): the library shows all of it, not a cropped middle.
+function cardSheet(items) {
+  const v = Object.values(items || {}).filter(it => it && it.w != null && !it.at), f = v[0];
+  return !!f && v.length >= 4 && f.w >= f.h * 2.5 && v.every(it => Math.abs(it.w - f.w) <= 3 && Math.abs(it.h - f.h) <= 3);
+}
 async function galleryPublic(request, env, url) {
   if (request.method !== 'GET') return error('method_not_allowed', 405);
   if (!env.SUPABASE_SECRET_KEY) return json({ categories: [], scenes: [] });
@@ -2076,7 +2081,7 @@ async function galleryPublic(request, env, url) {
       // how many sentences each has (for the 💬 badge), and its school years / CEFR level
       // and its words with their CEFR levels (wl: [[word, cefr]]), for counting words by level; not the boxes
       galSelect(env, c => `gallery_scenes?select=${GAL_LIST},items${c}&published=is.true&img_ver=gt.0&order=sort.asc,created_at.asc&limit=1000`, ['sentences', 'stage', 'cefr'])
-        .then(({ rows }) => (rows || []).map(({ sentences, items, ...g }) => ({ ...g, sentence_count: Array.isArray(sentences) ? sentences.length : 0,
+        .then(({ rows }) => (rows || []).map(({ sentences, items, ...g }) => ({ ...g, ...(cardSheet(items) ? { cards: true } : {}), sentence_count: Array.isArray(sentences) ? sentences.length : 0,
           wl: Object.values(items || {}).filter(it => it && it.word).map(it => [it.word, cleanCefr(it.cefr)]) }))),
     ]);
     const res = json({ categories: categories || [], scenes: scenes || [] });

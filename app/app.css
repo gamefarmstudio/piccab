@@ -746,6 +746,10 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .thumb .cnts{position:absolute;top:8px;right:8px;display:flex;gap:5px}
 .thumb .cnts .cnt{position:static}
 .thumb .cnt.sent{background:rgba(254,94,122,.92)}
+/* a list made into a picture: the whole of it (its heading is at the top), the badges in a strip above */
+.thumb.sheet{aspect-ratio:auto;padding-top:38px;background:#fdf9f3}
+.thumb.sheet img{height:auto;aspect-ratio:4/3;object-fit:contain}
+.cont .cimg.sheet{background:#fdf9f3}
 .meta2{align-items:center;font-family:'Fredoka','Sarabun',sans-serif}
 .meta2.okt{color:#24a164;font-weight:600}
 .meta2 .ico{width:17px;height:17px}
@@ -1325,6 +1329,7 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .rdend .row{flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
 .rdmini{display:flex;flex-direction:column;align-items:center}
 .cstars{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.94);border-radius:99px;padding:1px 8px;font-size:14px;color:#f2a200;letter-spacing:1px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.thumb.sheet .cstars{top:9px;bottom:auto;left:42px}
 .cstars i{font-style:normal;color:#d9cfc1}
 .cstars.inl{position:static;box-shadow:none;background:#fff8e1;margin-left:6px;vertical-align:middle}
 @media (max-width:480px){ .rdstats{grid-template-columns:repeat(2,1fr)} }

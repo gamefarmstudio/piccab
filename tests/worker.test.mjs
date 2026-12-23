@@ -1321,11 +1321,13 @@ import { pickProvider, geminiModels, COMPARE_MODELS } from '../src/worker.js';
   const saved = globalThis.fetch;
   globalThis.fetch = async (url) => { const u = String(url);
     if (u.includes('gallery_categories')) return new Response(JSON.stringify([{ id:'home', name_th:'บ้าน', name_en:'Home', emoji:'🏠', sort:10 }]), { status:200 });
-    if (u.includes('gallery_scenes')) { assert.match(u, /published=is\.true/); assert.match(u, /img_ver=gt\.0/); return new Response(JSON.stringify([{ id:'abc123def', category:'home', title:'Kitchen', word_count:12, img_ver:1 }]), { status:200 }); }
+    if (u.includes('gallery_scenes')) { assert.match(u, /published=is\.true/); assert.match(u, /img_ver=gt\.0/); return new Response(JSON.stringify([{ id:'abc123def', category:'home', title:'Kitchen', word_count:12, img_ver:1, items:{ a:{ word:'cup', x:1, y:1, w:60, h:50 } } },
+      { id:'abc123xyz', category:'home', title:'Cards', word_count:4, img_ver:1, items:Object.fromEntries([0,1,2,3].map(i => ['c'+i, { word:'w'+i, x:28+(i%2)*582, y:128+(i>>1)*170, w:563, h:152 }])) }]), { status:200 }); }
     return new Response('{}', { status:404 }); };
   const DB = { SUPABASE_SECRET_KEY:'sb_secret_test' };
   const r = await call('/api/gallery', { method:'GET' }, DB);
   assert.equal(r.status, 200); const j = await r.json(); assert.equal(j.scenes[0].title, 'Kitchen'); assert.equal(j.categories[0].id, 'home');
+  assert.deepEqual(j.scenes.map(g => g.cards), [undefined, true]);                               // word cards: the app shows the whole picture
   assert.equal((await call('/api/gallery/Bad-ID', { method:'GET' }, DB)).status, 404);
   assert.equal((await call('/g/abc123def.webp', { method:'GET' }, {})).status, 404);
   assert.equal((await call('/api/admin/gallery', { method:'GET' }, DB)).status, 404);           // not an admin

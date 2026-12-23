@@ -16,7 +16,7 @@ def photo(gid):
         [('cup', 'ถ้วย', 60, 300, 120, 100), ('lamp', 'โคมไฟ', 400, 60, 90, 200), ('book', 'หนังสือ', 700, 360, 160, 60), ('chair', 'เก้าอี้', 900, 200, 150, 220)])}
     return {'id': gid, 'title': 'Idioms: photo', 'title_th': '', 'category': 'idioms', 'level': 'intermediate', 'stage': 'm13', 'cefr': 'B1',
             'img_ver': 1, 'word_count': 4, 'w': 1200, 'h': 480, 'items': items, 'sentence_count': 0, 'wl': [[i['word'], 'B1'] for i in items.values()]}
-SC = {'gc': cards('gc'), 'gp': photo('gp')}
+SC = {'gc': {**cards('gc'), 'cards': True}, 'gp': photo('gp')}   # the Worker says which are word cards
 PIC = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAGQAAAAeCAIAAABVOSykAAAARUlEQVR42u3QoQ0AAAgDsP3/KhqD4gU0adILmuniKApkyZIlS5YsBbJkyZIlS5YCWbJkyZIlS4EsWbJkyZKlQJYsWbJ+WvuPbKA+kn0JAAAAAElFTkSuQmCC')
 
 async def extra(r):
@@ -54,9 +54,17 @@ async def main():
         await pg.locator('#scene .item[data-id="gci0"]').first.dispatch_event('click'); await pg.wait_for_timeout(300)
         await pg.fill('#qin', 'break a leg'); await pg.press('#qin', 'Enter'); await pg.wait_for_timeout(2600)
         out['badge'] = [x for x in await pg.evaluate(REL) if 'badge' in x[0]]
+        # home and library: the whole picture, nothing on top of it (a photo keeps its labels and badges)
+        await pg.evaluate("document.querySelector('#homeBtn').click()"); await pg.wait_for_timeout(500)
+        out['home']=await pg.evaluate("[document.querySelector('.cont .cimg svg').getAttribute('preserveAspectRatio'), document.querySelectorAll('.cont .cimg svg g').length]")
+        await pg.evaluate("[...document.querySelectorAll('button')].find(b=>/คลังฉาก/.test(b.textContent)).click()"); await pg.wait_for_timeout(1000)
+        out['thumbs']=await pg.evaluate('''[...document.querySelectorAll('.lcard .thumb')].filter(t=>/Idioms/.test(t.parentNode.textContent)).map(t=>{ const i=t.querySelector('img'), r=i.getBoundingClientRect();
+          return [/cards/.test(t.parentNode.textContent), getComputedStyle(i).objectFit, [...t.children].filter(c=>c!==i).some(c=>c.getBoundingClientRect().bottom>r.top+0.5)]; })''')
         await b.close()
     check(len(out['cards']) == 4 and all(r is not None and abs(r) <= 0.12 for _, r in out['cards']), 'word cards: each label on its card\'s top edge', out['cards'])
     check(len(out['photo']) == 4 and all(r is not None and 0.4 <= r <= 0.6 for _, r in out['photo']), 'a photo scene: labels in the middle of their boxes', out['photo'])
+    check(out['home'] == ['xMidYMid meet', 0], 'home: the word cards whole, without labels over them', out['home'])
+    check({tuple(t) for t in out['thumbs']} == {(True, 'contain', False), (False, 'cover', True)}, 'library: word cards whole with the badges above, photos as before', out['thumbs'])
     check(len(out['badge']) == 1 and abs(out['badge'][0][1]) <= 0.12, 'word cards: the ✓ on the top edge too', out['badge'])
     finish('labels on word cards', out, errs)
 asyncio.run(main())
