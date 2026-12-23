@@ -10,6 +10,7 @@ progress: their copies take the new words and picture the next time the library 
 A word with "head" is a synonym card: the card shows the head word ("happy = ?") over the Thai meaning, and the learner
 gives "word" or one of "alts" (up to 4). Its meaning is saved as "happy = มีความสุข" (synOf in app/js/core.js reads that).
 With "sign": "↔" it is an antonym card: "generous ↔ ?", both meanings ("head_th" ↔ "th"), saved as "generous ↔ เห็นแก่ตัว".
+With "sign": "→" it is a suffix card: "happy → ?" over the meaning of the word asked for (happiness). A group can have its own "subtitle".
 Needs Playwright with Chrome (as for the browser tests): CHROME=/path/to/chrome.
 """
 import asyncio, base64, json, os, re, sys
@@ -122,7 +123,7 @@ async def main(src, out, only=()):
         pg = await b.new_page(); await pg.set_content(PAGE); await pg.wait_for_timeout(300)
         for g in d['groups']:
             if only and not any(slug(g['title']).endswith('-' + slug(o)) for o in only): continue
-            r = await pg.evaluate('([g,s,p])=>draw(g,s,p)', [g, d.get('subtitle', ''), g.get('plus', d.get('plus', True))])   # a group can drop the "+ …" too
+            r = await pg.evaluate('([g,s,p])=>draw(g,s,p)', [g, g.get('subtitle', d.get('subtitle', '')), g.get('plus', d.get('plus', True))])   # a group can drop the "+ …" too
             name = slug(g['title'])
             (out / f'{name}.jpg').write_bytes(base64.b64decode(r['img'].split(',', 1)[1]))
             meta = { 'crop': False, **({'replace': True} if g.get('replace') else {}), 'title': g['title'], 'title_th': g.get('title_th', ''), 'category': d['category'], 'level': d.get('level', 'intermediate'),

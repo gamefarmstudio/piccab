@@ -35,7 +35,7 @@ function renderClue(){
   const it=items()[G.quizId], lvl=G.help[G.quizId]||0, sy=synOf(it);
   if(lvl<1 && !sy){ c.hidden=true; return; }
   c.hidden=false;
-  if(sy) c.append(el('div',{class:'synq'}, el('b',{'data-noi18n':'',text:`${sy.head} ${sy.sign} ?`}), ' ', el('span',{text:sy.anti ? 'พิมพ์คำที่ความหมายตรงข้าม' : 'พิมพ์คำที่ความหมายเหมือนกัน'})));   // which word to answer for
+  if(sy) c.append(el('div',{class:'synq'}, el('b',{'data-noi18n':'',text:`${sy.head} ${sy.sign} ?`}), ' ', el('span',{text:sy.suf ? 'เปลี่ยนคำนี้โดยเติมคำลงท้าย' : sy.anti ? 'พิมพ์คำที่ความหมายตรงข้าม' : 'พิมพ์คำที่ความหมายเหมือนกัน'})));   // which word to answer for
   if(lvl<1) return;
   if(mean(it)) c.append(el('div',{class:'th',text:'ความหมาย: '+mean(it)}));
   c.append(el('div',{class:'pat',text:pattern(it.word, lvl-1)}));
@@ -61,7 +61,7 @@ $('#qform').addEventListener('submit', e=>{
       if(!allBefore && ids().every(i=>pp.done[i])) roundEnd({ game:'quiz', right:ids().filter(i=>pp.star[i]).length, total:ids().length, title:'🎉 ทบทวนครบทุกคำแล้ว!', boss:true }); }, synOf(it) ? 2400 : clean || rp.star[key] ? 1100 : 2400);
     return;
   }
-  if(synOf(it) && normFor(v,it)===normFor(synOf(it).head,it)){ setMsg('info', synOf(it).anti ? 'นี่คือคำที่โจทย์ให้มา ลองพิมพ์คำที่ความหมายตรงข้าม' : 'นี่คือคำที่โจทย์ให้มา ลองพิมพ์คำอื่นที่ความหมายเหมือนกัน'); shakeCard(); return; }   // not a miss
+  if(synOf(it) && normFor(v,it)===normFor(synOf(it).head,it)){ setMsg('info', synOf(it).suf ? 'นี่คือคำตั้งต้น ลองเติมคำลงท้าย เช่น -ness, -ful, -ly' : synOf(it).anti ? 'นี่คือคำที่โจทย์ให้มา ลองพิมพ์คำที่ความหมายตรงข้าม' : 'นี่คือคำที่โจทย์ให้มา ลองพิมพ์คำอื่นที่ความหมายเหมือนกัน'); shakeCard(); return; }   // not a miss
   G.qMiss[id]=true; fxBad(null);
   if(res.art==='wrong'){ setMsg('bad',`คำถูกแล้ว แต่ไม่ใช่ “${res.said}” — ลองเปลี่ยน der/die/das หรือพิมพ์แค่คำนาม`); shakeCard(); return; }
   const other=ids().find(o=>o!==id && check(v,items()[o]).ok);

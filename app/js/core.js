@@ -182,10 +182,11 @@ function itemIn(it, lang){
 const mean=it=> !it ? '' : UI==='en' ? (it.lang ? (it.en||'') : '') : (it.th||'');
 // Synonym cards: the meaning is "happy = มีความสุข" and the word is one that means the same (joyful); alts are the others.
 // Antonym cards the same way: "generous ↔ เห็นแก่ตัว", the word is the opposite (selfish).
-// → { head:'happy', sign:'=', anti:false, all:['joyful','cheerful',…] }, or null for any other word
+// Suffix cards: "happy → ความสุข", the word is the head with an ending (happiness).
+// → { head:'happy', sign:'=', anti:false, suf:false, all:['joyful','cheerful',…] }, or null for any other word
 function synOf(it){
-  const m=it && !it.lang && /^([a-z][a-z' -]*) ([=↔]) .*[\u0E00-\u0E7F]/i.exec(String(it.th||''));
-  return m ? { head:m[1], sign:m[2], anti:m[2]==='↔', all:[it.word].concat(it.alts||[]) } : null;
+  const m=it && !it.lang && /^([a-z][a-z' -]*) ([=↔→]) .*[\u0E00-\u0E7F]/i.exec(String(it.th||''));
+  return m ? { head:m[1], sign:m[2], anti:m[2]==='↔', suf:m[2]==='→', all:[it.word].concat(it.alts||[]) } : null;
 }
 function itemsOf(sc, lang){
   lang=lang||S.lang; const src=(sc&&sc.items)||{};

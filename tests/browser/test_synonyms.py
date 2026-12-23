@@ -1,16 +1,17 @@
 # 🧩 Synonym cards ("happy = ?"): the learner types a word that means the same. Any of the synonyms is right (★ too), the
 # answer shows them all, typing the word on the card is not a miss, and pointing at a card shows the other synonyms.
-# An ordinary word beside them is not touched. Antonym cards ("generous ↔ ?") work the same way, asking for the opposite.
+# An ordinary word beside them is not touched. Antonym cards ("generous ↔ ?") work the same way, asking for the opposite,
+# and suffix cards ("happy → ?") ask for the word with an ending.
 import asyncio, base64, json
 from playwright.async_api import async_playwright
 from common import *
 
 CATS = [{'id': 'synonyms', 'name_th': 'คำเหมือน (Synonyms)', 'name_en': 'Synonyms', 'emoji': '🧩', 'sort': 155}]
 WORDS = [('joyful', 'happy = มีความสุข', ['cheerful', 'delighted']), ('large', 'big = ใหญ่', ['huge', 'massive']), ('silent', 'quiet = เงียบ', []), ('teapot', 'กาน้ำชา', ['tea pot']),
-         ('selfish', 'generous ↔ เห็นแก่ตัว', ['mean', 'stingy']), ('cold', 'hot ↔ เย็น', [])]
+         ('selfish', 'generous ↔ เห็นแก่ตัว', ['mean', 'stingy']), ('cold', 'hot ↔ เย็น', []), ('advisor', 'advise → ที่ปรึกษา', ['adviser'])]
 ITEMS = {f'syi{k}': {'word': w, 'th': th, 'alts': al, 'x': 28 + 582 * (k % 2), 'y': 128 + 170 * (k // 2), 'w': 562, 'h': 152} for k, (w, th, al) in enumerate(WORDS)}
 SC = {'id': 'sy', 'title': 'Synonyms: test', 'title_th': '', 'category': 'synonyms', 'level': 'intermediate', 'stage': 'm13', 'cefr': 'B1',
-      'img_ver': 1, 'word_count': 6, 'w': 1200, 'h': 650, 'items': ITEMS}
+      'img_ver': 1, 'word_count': 7, 'w': 1200, 'h': 820, 'items': ITEMS}
 PIC = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAGQAAAAeCAIAAABVOSykAAAARUlEQVR42u3QoQ0AAAgDsP3/KhqD4gU0adILmuniKApkyZIlS5YsBbJkyZIlS5YCWbJkyZIlS4EsWbJkyZKlQJYsWbJ+WvuPbKA+kn0JAAAAAElFTkSuQmCC')
 
 async def extra(r):
@@ -43,6 +44,7 @@ async def main():
         await tap(1); out['wrong'] = await type_('tiny'); out['right'] = await type_('large'); await pg.wait_for_timeout(2700)
         await tap(3); out['plain_clue'] = await pg.is_hidden('#qclue'); out['plain'] = await type_('teapot'); await pg.wait_for_timeout(1500)
         await tap(4); out['aq'] = await pg.inner_text('#qclue'); out['ahead'] = await type_('generous'); out['aok'] = await type_('mean'); await pg.wait_for_timeout(2700)
+        await tap(6); out['sq'] = await pg.inner_text('#qclue'); out['shead'] = await type_('advise'); out['sok'] = await type_('adviser'); await pg.wait_for_timeout(2700)
         out['star'] = await pg.evaluate("Object.values(JSON.parse(localStorage.getItem('pv-progress'))).map(p=>Object.keys(p.star||{}).sort())")
         await b.close()
     check('joyful' in out['tag'] and 'happy = มีความสุข' in out['tag'] and 'คำเหมือนอื่น' in out['tag'] and 'cheerful, delighted' in out['tag'], 'the label: the word, what it equals, the other synonyms', out['tag'])
@@ -51,7 +53,8 @@ async def main():
     check('คำที่โจทย์ให้มา' in out['head'], 'typing the word on the card: told to type another', out['head'])
     check('★' in out['alt'] and 'happy = joyful, cheerful, delighted' in out['alt'], 'any synonym is right, with ★, and all are shown', out['alt'])
     check('ยังไม่ใช่' in out['wrong'] and '✓' in out['right'] and '★' not in out['right'].split('·')[0], 'a wrong word is still a miss', (out['wrong'], out['right']))
-    check(any(s == ['syi0', 'syi3', 'syi4'] for s in out['star']), 'stars kept', out['star'])
+    check(any(s == ['syi0', 'syi3', 'syi4', 'syi6'] for s in out['star']), 'stars kept', out['star'])
     check('generous ↔ ?' in out['aq'] and 'ตรงข้าม' in out['aq'] and 'ตรงข้าม' in out['ahead'] and '★' in out['aok'] and 'generous ↔ selfish, mean, stingy' in out['aok'], 'an antonym card asks for the opposite', (out['aq'], out['ahead'], out['aok']))
+    check('advise → ?' in out['sq'] and 'คำลงท้าย' in out['sq'] and 'advisor' not in out['sq'] and 'เติมคำลงท้าย' in out['shead'] and '★' in out['sok'] and 'advise → advisor, adviser' in out['sok'], 'a suffix card asks for the word with an ending', (out['sq'], out['shead'], out['sok']))
     finish('synonym cards', out, errs)
 asyncio.run(main())
