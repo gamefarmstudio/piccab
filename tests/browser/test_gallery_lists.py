@@ -111,5 +111,27 @@ async def main():
     out['pv_replace']=sorted(m['title'].split(': ')[1] for m in pj if m.get('replace'))
     check(out['pv_pics'] and not out['pv_missing'] and not out['pv_twice'] and out['pv_replace']==['break','get','give','look','take','turn'],
           'Phrasal verbs: pictures, sentences that hold their word, no word twice, 6 chapters replace', (out['pv_pics'], out['pv_missing'], out['pv_twice'], out['pv_replace']))
+    # 🧩 Synonyms: 26 scenes, more than 800 different words, none on two cards; the meaning starts with the word on the card
+    d6=tempfile.mkdtemp()
+    subprocess.run([sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/synonyms.json'), d6], check=True, capture_output=True)
+    sj=[json.load(open(f)) for f in sorted(glob.glob(d6+'/*.json'))]
+    src6=json.load(open(os.path.join(ROOT,'tools/list-scenes/synonyms.json')))
+    w6=[w for g in src6['groups'] for w in g['words']]
+    every=[x.lower() for w in w6 for x in [w['head'], w['word']]+w.get('alts',[])]
+    out['syn']=(len(sj), sum(len(m['items']) for m in sj), sum(len(m['sentences']) for m in sj), sorted({(m['category'], m['stage'], m['cefr']) for m in sj}))
+    out['syn_words']=len(set(every)); out['syn_twice']=sorted({x for x in every if every.count(x)>1})
+    out['syn_bad']=[w['head'] for w in w6 if len(w.get('alts',[]))>4 or not w.get('pic','').startswith('<svg') or w['word'].lower() not in w['en'].lower()]
+    out['syn_th']=[i['word'] for m in sj for i in m['items'] if not (' = ' in i['th'] and len(i['th'])<=120)]
+    check(out['syn']==(26, 262, 262, [('synonyms','m13','B1')]) and all(m.get('replace') for m in sj) and out['syn_words']>=800 and not out['syn_twice'] and not out['syn_bad'] and not out['syn_th'],
+          'Synonyms: 26 scenes, 262 cards, over 800 words, none twice', (out['syn'], out['syn_words'], out['syn_twice'], out['syn_bad'], out['syn_th']))
+    # 🌗 Antonyms: 13 scenes, 132 pairs, none twice or turned round
+    d7=tempfile.mkdtemp()
+    subprocess.run([sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/antonyms.json'), d7], check=True, capture_output=True)
+    nj=[json.load(open(f)) for f in sorted(glob.glob(d7+'/*.json'))]
+    w7=[w for g in json.load(open(os.path.join(ROOT,'tools/list-scenes/antonyms.json')))['groups'] for w in g['words']]
+    pairs=[frozenset((w['head'], w['word'])) for w in w7]
+    out['ant']=(len(nj), sum(len(m['items']) for m in nj), sum(len(m['sentences']) for m in nj), len(set(pairs)), len({w['head'] for w in w7}), len({w['word'] for w in w7}), sorted({(m['category'], m['stage'], m['cefr']) for m in nj}))
+    out['ant_bad']=[w['head'] for w in w7 if len(w.get('alts',[]))>4 or not w.get('pic','').startswith('<svg') or w['word'].lower() not in w['en'].lower()] + [i['word'] for m in nj for i in m['items'] if ' ↔ ' not in i['th']]
+    check(out['ant']==(13, 132, 132, 132, 132, 132, [('antonyms','p56','A2')]) and not out['ant_bad'], 'Antonyms: 13 scenes, 132 pairs, none twice', (out['ant'], out['ant_bad']))
     finish('picture library: word lists', out, errs)
 asyncio.run(main())

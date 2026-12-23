@@ -7,6 +7,9 @@ Thai meaning, and a JSON file with each card's box and the example sentences.
 Then 🛡️ admin → 🖼️ คลังภาพ → นำเข้า: choose all the .jpg and .json files together ("crop": false keeps the edges).
 A group with "replace": true updates the library scene of the same title in place (same id, so learners keep their
 progress: their copies take the new words and picture the next time the library loads).
+A word with "head" is a synonym card: the card shows the head word ("happy = ?") over the Thai meaning, and the learner
+gives "word" or one of "alts" (up to 4). Its meaning is saved as "happy = มีความสุข" (synOf in app/js/core.js reads that).
+With "sign": "↔" it is an antonym card: "generous ↔ ?", both meanings ("head_th" ↔ "th"), saved as "generous ↔ เห็นแก่ตัว".
 Needs Playwright with Chrome (as for the browser tests): CHROME=/path/to/chrome.
 """
 import asyncio, base64, json, os, re, sys
@@ -82,6 +85,18 @@ async function draw(g, sub, plus){
     if(pic){ x.fillStyle='#fbf8f2'; rrect(x,bx+cw-14-ps,by+14,ps,ps,16); x.fill(); x.drawImage(pic,bx+cw-14-ps+6,by+20,ps-12,ps-12); }
     const room=pic ? cw-84-ps-40 : cw-84-28, cx=bx+84+room/2;
     let fs=36, ls=null;
+    if(wd.head){   // synonyms: "happy = ?" and, under it, the meaning on one or two lines
+      let hf=44; const q=` ${wd.sign||'='} ?`, mean=wd.head_th ? wd.head_th+'\u00a0↔ '+wd.th : wd.th, wide=()=>{ x.font=`600 ${hf}px Fredoka, sans-serif`; return x.measureText(wd.head+q).width; };
+      while(wide()>room && hf>26) hf-=2;
+      const hw=x.measureText(wd.head).width, all=wide(); x.textAlign='left';
+      let two=null, tf=28; for(; tf>=20 && !two; tf-=2){ x.font=`600 ${tf}px Sarabun, sans-serif`; two=lines(x, mean, room, 1, true) || lines(x, mean, room, 2, !wd.head_th) || lines(x, mean, room, 2, true); if(two) break; }
+      two=two || [mean]; const hy=by+ch/2-(two.length>1 ? 34 : 22);
+      x.font=`600 ${hf}px Fredoka, sans-serif`; x.fillStyle='#2d2a5a'; x.fillText(wd.head, cx-all/2, hy); x.fillStyle='#8f84e8'; x.fillText(q, cx-all/2+hw, hy);
+      x.textAlign='center'; x.fillStyle='#6b6480'; x.font=`600 ${tf}px Sarabun, sans-serif`;
+      two.forEach((l,j)=>x.fillText(l, cx, hy+44+j*tf*1.25));
+      boxes.push([bx,by,bx+cw,by+ch].map((v,j)=>Math.round(v/(j%2?H:W)*1000)));
+      return;
+    }
     // the biggest size that fits (fewest lines at that size; ★ cards two at most, for the badge); a break inside brackets only when it gives bigger letters
     const fit=soft=>{ for(let f=36; f>=22; f-=2){ x.font=`600 ${f}px Sarabun, sans-serif`; for(const n of (wd.star ? [1,2] : [1,2,3])){ const l=lines(x, wd.th, room, n, soft); if(l) return { f, l }; } } return null; };
     const hard=fit(false), any=fit(true), pick=hard && (!any || hard.f>=any.f-4) ? hard : any;
@@ -112,7 +127,7 @@ async def main(src, out, only=()):
             (out / f'{name}.jpg').write_bytes(base64.b64decode(r['img'].split(',', 1)[1]))
             meta = { 'crop': False, **({'replace': True} if g.get('replace') else {}), 'title': g['title'], 'title_th': g.get('title_th', ''), 'category': d['category'], 'level': d.get('level', 'intermediate'),
                      'stage': g.get('stage', d.get('stage')), 'cefr': g.get('cefr', d.get('cefr')),
-                     'items': [{ 'word': w['word'], 'th': w['th'], **({'alts': w['alts']} if w.get('alts') else {}), 'box': bx } for w, bx in zip(g['words'], r['boxes'])],
+                     'items': [{ 'word': w['word'], 'th': f"{w['head']} {w.get('sign', '=')} {w['th']}" if w.get('head') else w['th'], **({'alts': w['alts']} if w.get('alts') else {}), 'box': bx } for w, bx in zip(g['words'], r['boxes'])],
                      'sentences': [{ 'en': w['en'], 'th': w['en_th'], 'words': [w['word']] } for w in g['words'] if w.get('en')] }
             (out / f'{name}.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1), 'utf8')
             print(f'{name}: {len(g["words"])} words, {r["w"]}x{r["h"]}')

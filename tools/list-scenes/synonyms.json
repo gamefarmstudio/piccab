@@ -1,0 +1,3081 @@
+{
+ "category": "synonyms",
+ "stage": "m13",
+ "cefr": "B1",
+ "level": "intermediate",
+ "subtitle": "Synonyms",
+ "plus": false,
+ "groups": [
+  {
+   "replace": true,
+   "verb": "FEELINGS",
+   "title": "Synonyms: feelings",
+   "title_th": "คำเหมือน: ความรู้สึก",
+   "words": [
+    {
+     "word": "joyful",
+     "head": "happy",
+     "th": "มีความสุข",
+     "alts": [
+      "cheerful",
+      "delighted",
+      "jolly"
+     ],
+     "en": "The children were joyful at the party.",
+     "en_th": "เด็ก ๆ มีความสุขที่งานปาร์ตี้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"52\" r=\"32\" fill=\"#ffc928\"/><path d=\"M34.480000000000004 46.96l4-4 4 4M57.519999999999996 46.96l4-4 4 4\"/><path d=\"M35.2 57.76h29.6q0 16.64 -14.8 16.64t-14.8 -16.64z\" fill=\"#ffffff\"/><path d=\"M12 13v14M5 20h14\" fill=\"none\" stroke=\"#ffc928\"/><path d=\"M88 13v14M81 20h14\" fill=\"none\" stroke=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "unhappy",
+     "head": "sad",
+     "th": "เศร้า, เสียใจ",
+     "alts": [
+      "sorrowful"
+     ],
+     "en": "She looked unhappy after the phone call.",
+     "en_th": "เธอดูเศร้าหลังคุยโทรศัพท์",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"52\" r=\"32\" fill=\"#3fa7f5\"/><circle cx=\"38.480000000000004\" cy=\"44.96\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"61.519999999999996\" cy=\"44.96\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M37.2 68.0q12.8 -12.8 25.6 0\"/><path d=\"M34 56c-4 6-4 10 0 10s4-4 0-10z\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "furious",
+     "head": "angry",
+     "th": "โกรธ",
+     "alts": [
+      "mad"
+     ],
+     "en": "Dad was furious when he saw the broken window.",
+     "en_th": "พ่อโกรธมากเมื่อเห็นหน้าต่างแตก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"56\" r=\"30\" fill=\"#ef5a78\"/><circle cx=\"39.2\" cy=\"49.4\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"60.8\" cy=\"49.4\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M34.2 41.4l9 4M65.8 41.4l-9 4M38.0 71.0q12.0 -8.399999999999999 24.0 0\"/><path d=\"M22 20l-6-8M50 16V6M78 20l6-8\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "irritated",
+     "head": "annoyed",
+     "th": "รำคาญ, หงุดหงิด",
+     "alts": [
+      "bothered"
+     ],
+     "en": "He got irritated by the noise next door.",
+     "en_th": "เขาหงุดหงิดกับเสียงดังจากบ้านข้าง ๆ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"40\" cy=\"54\" r=\"28\" fill=\"#f2683a\"/><circle cx=\"29.92\" cy=\"47.84\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"50.08\" cy=\"47.84\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M24.92 39.84l9 4M55.08 39.84l-9 4M28.799999999999997 68.0q11.200000000000001 -7.84 22.400000000000002 0\"/><path d=\"M76 30c6 4 6 10 0 14M84 22c12 8 12 22 0 30\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "afraid",
+     "head": "scared",
+     "th": "กลัว",
+     "alts": [
+      "frightened",
+      "terrified"
+     ],
+     "en": "The little boy is afraid of the dark.",
+     "en_th": "เด็กชายตัวน้อยกลัวความมืด",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"10\" fill=\"#5b4fc4\"/><circle cx=\"50\" cy=\"54\" r=\"26\" fill=\"#ffc928\"/><circle cx=\"40.64\" cy=\"48.28\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"59.36\" cy=\"48.28\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"64.92\" rx=\"4.68\" ry=\"6.24\"/><path d=\"M20 22l6 4M80 22l-6 4\" fill=\"none\" stroke=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "thrilled",
+     "head": "excited",
+     "th": "ตื่นเต้นดีใจ",
+     "en": "We were thrilled to see the sea.",
+     "en_th": "พวกเราตื่นเต้นดีใจที่ได้เห็นทะเล",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"24\" r=\"7\" fill=\"#ffc928\"/><path d=\"M50 31v23M50 38l-18 -14M50 38l18 -14M50 54l-14 16M50 54l14 16\"/><path transform=\"translate(14 22) scale(0.5)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ef5a78\"/><path transform=\"translate(86 22) scale(0.5)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "exhausted",
+     "head": "tired",
+     "th": "เหนื่อย",
+     "alts": [
+      "weary"
+     ],
+     "en": "After the long walk, I was exhausted.",
+     "en_th": "หลังจากเดินไกล ฉันเหนื่อยหมดแรง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"44\" cy=\"58\" r=\"28\" fill=\"#ffc928\"/><path d=\"M29.92 51.84q4 3 8 0M50.08 51.84q4 3 8 0M32.8 66.4q11.200000000000001 7.84 22.400000000000002 0\"/><path d=\"M70 28h8l-8 8h8M82 16h6l-6 6h6\"/><path d=\"M22 34c-4 6-4 9 0 9s4-3 0-9z\" fill=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "amazed",
+     "head": "surprised",
+     "th": "ประหลาดใจ, ตกใจ",
+     "alts": [
+      "astonished",
+      "startled"
+     ],
+     "en": "I was amazed by her beautiful voice.",
+     "en_th": "ฉันประหลาดใจกับเสียงอันไพเราะของเธอ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"58\" r=\"30\" fill=\"#ffc928\"/><circle cx=\"39.2\" cy=\"51.4\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"60.8\" cy=\"51.4\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"70.6\" rx=\"5.3999999999999995\" ry=\"7.199999999999999\"/><path d=\"M50 4v12M26 10l4 10M74 10l-4 10\" fill=\"none\" stroke=\"#e23b3b\"/></svg>"
+    },
+    {
+     "word": "thankful",
+     "head": "grateful",
+     "th": "รู้สึกขอบคุณ, ซาบซึ้ง",
+     "en": "I am thankful for your help.",
+     "en_th": "ฉันรู้สึกขอบคุณที่คุณช่วย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"42\" cy=\"56\" r=\"28\" fill=\"#ffc928\"/><path d=\"M27.92 49.84q4 3 8 0M48.08 49.84q4 3 8 0M30.799999999999997 64.4q11.200000000000001 7.84 22.400000000000002 0\"/><path transform=\"translate(80 28) scale(0.9)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/></svg>"
+    },
+    {
+     "word": "peaceful",
+     "head": "calm",
+     "th": "สงบ",
+     "alts": [
+      "tranquil"
+     ],
+     "en": "The lake is peaceful in the morning.",
+     "en_th": "ทะเลสาบสงบในตอนเช้า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 56l22-30 16 20 14-16 40 26z\" fill=\"#23915a\"/><path d=\"M4 56h92v32H4z\" fill=\"#3fa7f5\"/><path d=\"M16 68h22M50 76h28\" fill=\"none\" stroke=\"#ffffff\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "PEOPLE",
+   "title": "Synonyms: people",
+   "title_th": "คำเหมือน: นิสัยคน",
+   "words": [
+    {
+     "word": "caring",
+     "head": "kind",
+     "th": "ใจดี",
+     "alts": [
+      "kind-hearted",
+      "gentle",
+      "benevolent"
+     ],
+     "en": "My grandmother is a very caring person.",
+     "en_th": "คุณยายของฉันเป็นคนใจดีมาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"42\" cy=\"52\" r=\"30\" fill=\"#ffc928\"/><circle cx=\"31.200000000000003\" cy=\"45.4\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"52.8\" cy=\"45.4\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M30.0 59.5q12.0 12.0 24.0 0\"/><path transform=\"translate(82 24) scale(0.8)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/><path transform=\"translate(84 66) scale(0.5)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/></svg>"
+    },
+    {
+     "word": "giving",
+     "head": "generous",
+     "th": "ใจกว้าง, เผื่อแผ่",
+     "alts": [
+      "magnanimous"
+     ],
+     "en": "She is a giving person who shares everything.",
+     "en_th": "เธอเป็นคนเผื่อแผ่ แบ่งปันทุกอย่าง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"28\" cy=\"26\" r=\"8\"/><path d=\"M28 34v24\"/><path d=\"M28 40l20 8M28 34l20 0\"/><path d=\"M28 58l-9 20M28 58l9 20\"/><rect x=\"50\" y=\"26\" width=\"22\" height=\"20\" rx=\"2\" fill=\"#ef5a78\"/><path d=\"M50 34h22M61 26v20M61 26c-4-8-12-4-6 0M61 26c4-8 12-4 6 0\"/><circle cx=\"84\" cy=\"34\" r=\"6.4\"/><path d=\"M84 40.4v19\"/><path d=\"M84 45.4l-8 4\"/><path d=\"M84 59.4l-7 16M84 59.4l7 16\"/></svg>"
+    },
+    {
+     "word": "pleasant",
+     "head": "nice",
+     "th": "ดี, น่ารัก, น่าพอใจ",
+     "alts": [
+      "agreeable"
+     ],
+     "en": "We had a pleasant day at the park.",
+     "en_th": "พวกเรามีวันดี ๆ ที่สวนสาธารณะ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M26 86v-26\" fill=\"none\" stroke=\"#b07a4a\" stroke-width=\"7\"/><circle cx=\"26\" cy=\"48\" r=\"17\" fill=\"#23915a\"/><circle cx=\"72\" cy=\"24\" r=\"13\" fill=\"#ffc928\"/><path d=\"M72 2v5M72 41v5M50 24h5M89 24h5M55 7l3 3M89 7l-3 3\" fill=\"none\"/><path d=\"M6 88h88\" fill=\"none\"/><path d=\"M50 74h34M54 74v14M80 74v14\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "amiable",
+     "head": "friendly",
+     "th": "เป็นมิตร",
+     "alts": [
+      "sociable"
+     ],
+     "en": "Our new neighbour is amiable and always smiles.",
+     "en_th": "เพื่อนบ้านใหม่เป็นมิตรและยิ้มเสมอ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"36\" cy=\"26\" r=\"8\"/><path d=\"M36 34v24\"/><path d=\"M36 40l12 -14M36 34l-10 12\"/><path d=\"M36 58l-9 20M36 58l9 20\"/><path d=\"M60 20c-4-6-12-2-8 4l8 8 8-8c4-6-4-10-8-4z\" fill=\"#ef5a78\"/><path d=\"M30 22c4 4 8 4 12 0\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"62\" r=\"14\" fill=\"#ffc928\"/><path d=\"M70 66c4 4 8 4 12 0M71 58h2M79 58h2\"/></svg>"
+    },
+    {
+     "word": "truthful",
+     "head": "honest",
+     "th": "ซื่อสัตย์, จริงใจ",
+     "alts": [
+      "sincere"
+     ],
+     "en": "Please be truthful and tell me what happened.",
+     "en_th": "พูดตามจริงนะ บอกฉันว่าเกิดอะไรขึ้น",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"22\" y=\"44\" width=\"40\" height=\"28\" rx=\"4\" fill=\"#ffc928\"/><path d=\"M22 54h40\"/><circle cx=\"50\" cy=\"63\" r=\"3\"/><path d=\"M62 58h14M70 52l6 6-6 6\"/><circle cx=\"84\" cy=\"46\" r=\"5.6\"/><path d=\"M84 51.6v17\"/><path d=\"M84 68.6l-6 14M84 68.6l6 14\"/><path d=\"M30 30l6 6 12-12\" stroke=\"#23915a\"/></svg>"
+    },
+    {
+     "word": "courageous",
+     "head": "brave",
+     "th": "กล้าหาญ",
+     "alts": [
+      "fearless",
+      "bold",
+      "daring"
+     ],
+     "en": "The courageous firefighter saved the baby.",
+     "en_th": "นักดับเพลิงผู้กล้าหาญช่วยเด็กทารกไว้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M44 30L24 64h52L56 30z\" fill=\"#ef5a78\"/><circle cx=\"50\" cy=\"18\" r=\"8\"/><path d=\"M50 26v24\"/><path d=\"M50 32l-12 8 4 8M50 32l12 8-4 8\"/><path d=\"M50 56l-10 30M50 56l10 30\"/><polygon points=\"50,34 53,41 60,41 54,45 56,52 50,48 44,52 46,45 40,41 47,41\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "idle",
+     "head": "lazy",
+     "th": "ขี้เกียจ",
+     "alts": [
+      "indolent"
+     ],
+     "en": "He is too idle to clean his room.",
+     "en_th": "เขาขี้เกียจเกินกว่าจะทำความสะอาดห้อง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 76h88v10H6z\" fill=\"#5b4fc4\"/><circle cx=\"20\" cy=\"66\" r=\"9\"/><path d=\"M29 68h44c4 0 6-2 6-6M44 68v-6M80 62l8 2\"/><text stroke=\"none\" fill=\"#2d2a5a\" font-family=\"Arial, sans-serif\" font-weight=\"700\" x=\"30\" y=\"40\" font-size=\"14\">z</text><text stroke=\"none\" fill=\"#2d2a5a\" font-family=\"Arial, sans-serif\" font-weight=\"700\" x=\"40\" y=\"28\" font-size=\"18\">z</text></svg>"
+    },
+    {
+     "word": "timid",
+     "head": "shy",
+     "th": "ขี้อาย",
+     "alts": [
+      "bashful"
+     ],
+     "en": "The timid girl hid behind her mother.",
+     "en_th": "เด็กหญิงขี้อายหลบอยู่หลังแม่",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"46\" r=\"26\"/><circle cx=\"41\" cy=\"41\" r=\"2\" fill=\"#2d2a5a\"/><circle cx=\"59\" cy=\"41\" r=\"2\" fill=\"#2d2a5a\"/><path d=\"M42 58c5 2 11 2 16 0\"/><ellipse cx=\"34\" cy=\"54\" rx=\"6\" ry=\"4\" fill=\"#ef5a78\"/><ellipse cx=\"66\" cy=\"54\" rx=\"6\" ry=\"4\" fill=\"#ef5a78\"/><path d=\"M22 76l10-12M78 76L68 64\"/></svg>"
+    },
+    {
+     "word": "clever",
+     "head": "smart",
+     "th": "ฉลาด",
+     "alts": [
+      "intelligent",
+      "brainy",
+      "ingenious"
+     ],
+     "en": "She is clever at solving puzzles.",
+     "en_th": "เธอเก่งเรื่องแก้ปริศนา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"38\" cy=\"60\" r=\"26\" fill=\"#ffc928\"/><circle cx=\"28.64\" cy=\"54.28\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"47.36\" cy=\"54.28\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M27.6 66.5q10.4 10.4 20.8 0\"/><path d=\"M26 54h10M42 54h10M36 54h6\" fill=\"none\"/><path d=\"M66 34a14 14 0 1 1 28 0c0 7-7 10-7 17H73c0-7-7-10-7-17z\" fill=\"#ffc928\"/><path d=\"M73 58h14\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "keen",
+     "head": "eager",
+     "th": "กระตือรือร้น",
+     "alts": [
+      "enthusiastic",
+      "zealous"
+     ],
+     "en": "He is keen to learn new things.",
+     "en_th": "เขากระตือรือร้นที่จะเรียนรู้สิ่งใหม่",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"40\" cy=\"30\" r=\"7\" fill=\"#ffc928\"/><path d=\"M40 37v23M40 44l-10 12M40 44l16 -24M40 60l-8 18M40 60l8 18\"/><rect x=\"56\" y=\"58\" width=\"34\" height=\"28\" rx=\"2\" fill=\"#3fa7f5\"/><path d=\"M73 58v28\" fill=\"none\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "LOOKS & SENSES",
+   "title": "Synonyms: looks & senses",
+   "title_th": "คำเหมือน: รูปลักษณ์และความรู้สึกสัมผัส",
+   "words": [
+    {
+     "word": "gorgeous",
+     "head": "beautiful",
+     "th": "สวยงาม",
+     "alts": [
+      "stunning",
+      "lovely",
+      "pretty"
+     ],
+     "en": "You look gorgeous in that dress.",
+     "en_th": "เธอสวยมากในชุดนั้น",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 90V52\" fill=\"none\" stroke=\"#23915a\" stroke-width=\"5\"/><circle cx=\"50\" cy=\"18\" r=\"11\" fill=\"#ef5a78\"/><circle cx=\"34\" cy=\"30\" r=\"11\" fill=\"#ef5a78\"/><circle cx=\"66\" cy=\"30\" r=\"11\" fill=\"#ef5a78\"/><circle cx=\"40\" cy=\"48\" r=\"11\" fill=\"#ef5a78\"/><circle cx=\"60\" cy=\"48\" r=\"11\" fill=\"#ef5a78\"/><circle cx=\"50\" cy=\"34\" r=\"9\" fill=\"#ffc928\"/><path d=\"M50 74c10-10 20-8 22-8-2 10-10 14-22 8z\" fill=\"#23915a\"/></svg>"
+    },
+    {
+     "word": "appealing",
+     "head": "attractive",
+     "th": "น่าดึงดูด, มีเสน่ห์",
+     "alts": [
+      "charming"
+     ],
+     "en": "The shop window looks very appealing.",
+     "en_th": "ตู้โชว์ของร้านดูน่าดึงดูดมาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M26 14v34a24 24 0 0 0 48 0V14H58v34a8 8 0 0 1-16 0V14z\" fill=\"#e23b3b\"/><path d=\"M26 26h16M58 26h16\" fill=\"none\" stroke=\"#ffffff\"/><path d=\"M14 65v14M7 72h14\" fill=\"none\" stroke=\"#ffc928\"/><path d=\"M86 65v14M79 72h14\" fill=\"none\" stroke=\"#ffc928\"/><path transform=\"translate(50 88) scale(0.5)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/></svg>"
+    },
+    {
+     "word": "spotless",
+     "head": "clean",
+     "th": "สะอาด",
+     "en": "Mum keeps the kitchen spotless.",
+     "en_th": "แม่ดูแลห้องครัวจนสะอาดเอี่ยม",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"16\" y=\"16\" width=\"56\" height=\"56\" rx=\"6\" fill=\"#3fa7f5\"/><path d=\"M28 48l20-20M36 58l24-24\" fill=\"none\" stroke=\"#ffffff\"/><path d=\"M82 17v14M75 24h14\" fill=\"none\" stroke=\"#ffc928\"/><path d=\"M84 53v14M77 60h14\" fill=\"none\" stroke=\"#ffc928\"/><path d=\"M26 79v14M19 86h14\" fill=\"none\" stroke=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "filthy",
+     "head": "dirty",
+     "th": "สกปรก",
+     "alts": [
+      "grubby"
+     ],
+     "en": "His shoes were filthy after the football match.",
+     "en_th": "รองเท้าของเขาสกปรกมากหลังแข่งฟุตบอล",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 40h24c2 12 14 14 30 18 14 4 18 8 18 18H14z\" fill=\"#ffffff\"/><path d=\"M14 76h72v8H14z\" fill=\"#b07a4a\"/><circle cx=\"30\" cy=\"58\" r=\"5\" fill=\"#b07a4a\"/><circle cx=\"56\" cy=\"68\" r=\"4\" fill=\"#b07a4a\"/><circle cx=\"24\" cy=\"70\" r=\"3\" fill=\"#b07a4a\"/><path d=\"M40 46l8-4M50 52l8-4\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "brilliant",
+     "head": "bright",
+     "th": "สว่าง, เจิดจ้า",
+     "alts": [
+      "radiant",
+      "dazzling"
+     ],
+     "en": "A brilliant light filled the room.",
+     "en_th": "แสงเจิดจ้าส่องทั่วห้อง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"50\" r=\"20\" fill=\"#ffc928\"/><path d=\"M50 21v5M50 74v5M21 50h5M74 50h5M26 26l3 3M74 26l-3 3\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "tidy",
+     "head": "neat",
+     "th": "เป็นระเบียบเรียบร้อย",
+     "en": "Please keep your desk tidy.",
+     "en_th": "กรุณาจัดโต๊ะให้เรียบร้อย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 60h84M16 60v30M84 60v30\" fill=\"none\"/><rect x=\"18\" y=\"28\" width=\"8\" height=\"32\" rx=\"1\" fill=\"#e23b3b\"/><rect x=\"26\" y=\"28\" width=\"8\" height=\"32\" rx=\"1\" fill=\"#ffc928\"/><rect x=\"34\" y=\"28\" width=\"8\" height=\"32\" rx=\"1\" fill=\"#23915a\"/><rect x=\"42\" y=\"28\" width=\"8\" height=\"32\" rx=\"1\" fill=\"#3fa7f5\"/><rect x=\"58\" y=\"38\" width=\"20\" height=\"22\" rx=\"2\" fill=\"#23915a\"/><path d=\"M63 38l-3-14M70 38l4-16\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "tasty",
+     "head": "delicious",
+     "th": "อร่อย",
+     "alts": [
+      "yummy"
+     ],
+     "en": "This soup is really tasty.",
+     "en_th": "ซุปนี้อร่อยจริง ๆ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"46\" r=\"28\"/><circle cx=\"40\" cy=\"40\" r=\"2\" fill=\"#2d2a5a\"/><circle cx=\"60\" cy=\"40\" r=\"2\" fill=\"#2d2a5a\"/><path d=\"M38 54c6 10 18 10 24 0z\" fill=\"#ef5a78\"/><path d=\"M58 58c2 4 6 4 6 0\"/><path d=\"M18 22l-4-6M82 22l4-6M50 10V4\"/></svg>"
+    },
+    {
+     "word": "silent",
+     "head": "quiet",
+     "th": "เงียบ",
+     "en": "Please be silent in the library.",
+     "en_th": "กรุณาเงียบในห้องสมุด",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"50\" r=\"34\" fill=\"#ffc928\"/><circle cx=\"37.76\" cy=\"42.519999999999996\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"62.24\" cy=\"42.519999999999996\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M36.4 63.6h27.200000000000003\"/><path d=\"M50 92V62c0-6 9-6 9 0v14h10c5 0 7 4 6 8l-3 10\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "cozy",
+     "head": "comfortable",
+     "th": "สบาย, อบอุ่นน่าอยู่",
+     "alts": [
+      "comfy"
+     ],
+     "en": "Our living room is small but cozy.",
+     "en_th": "ห้องนั่งเล่นของเราเล็กแต่น่าอยู่",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 48c0-24 64-24 64 0v14H18z\" fill=\"#3fa7f5\"/><path d=\"M8 52c0-8 14-8 14 0v14h56V52c0-8 14-8 14 0v28H8z\" fill=\"#3fa7f5\"/><path d=\"M18 80v8M82 80v8\" fill=\"none\"/><path transform=\"translate(50 48) scale(0.6)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/></svg>"
+    },
+    {
+     "word": "dull",
+     "head": "boring",
+     "th": "น่าเบื่อ",
+     "alts": [
+      "tedious"
+     ],
+     "en": "The film was so dull that I fell asleep.",
+     "en_th": "หนังน่าเบื่อจนฉันหลับไป",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"40\" cy=\"54\" r=\"30\" fill=\"#ffc928\"/><path d=\"M25.200000000000003 47.4q4 3 8 0M46.8 47.4q4 3 8 0M28.0 63.0q12.0 8.399999999999999 24.0 0\"/><path d=\"M34 70h12\" fill=\"none\" stroke-width=\"6\"/><path d=\"M72 30h8l-8 8h8M84 18h6l-6 6h6\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "SIZE & AMOUNT",
+   "title": "Synonyms: size & amount",
+   "title_th": "คำเหมือน: ขนาดและปริมาณ",
+   "words": [
+    {
+     "word": "large",
+     "head": "big",
+     "th": "ใหญ่",
+     "alts": [
+      "huge",
+      "massive"
+     ],
+     "en": "They live in a large house by the river.",
+     "en_th": "พวกเขาอยู่ในบ้านหลังใหญ่ริมแม่น้ำ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 84V48c0-20 14-28 32-28h14c16 0 22 10 22 24 0 6 2 20 12 20\" fill=\"#b8b5c9\"/><path d=\"M22 84V66M42 84V66M58 84V56\" fill=\"none\"/><path d=\"M8 84h14M42 84h16\" fill=\"none\"/><circle cx=\"62\" cy=\"36\" r=\"2.5\" fill=\"#2d2a5a\"/><path d=\"M40 24c-8 10-6 24 6 26\" fill=\"#b8b5c9\"/></svg>"
+    },
+    {
+     "word": "enormous",
+     "head": "giant",
+     "th": "ใหญ่ยักษ์, มหึมา",
+     "alts": [
+      "gigantic"
+     ],
+     "en": "An enormous balloon flew over the city.",
+     "en_th": "บอลลูนมหึมาลอยอยู่เหนือเมือง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6c22 0 32 16 32 30 0 16-16 24-22 34H40C34 60 18 52 18 36 18 22 28 6 50 6z\" fill=\"#e23b3b\"/><path d=\"M50 6c-10 12-12 44-6 64M50 6c10 12 12 44 6 64\" fill=\"none\"/><rect x=\"42\" y=\"78\" width=\"16\" height=\"14\" rx=\"3\" fill=\"#b07a4a\"/><path d=\"M42 70v8M58 70v8\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "broad",
+     "head": "wide",
+     "th": "กว้าง",
+     "alts": [
+      "vast"
+     ],
+     "en": "The river is very broad here.",
+     "en_th": "แม่น้ำตรงนี้กว้างมาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 34h92v36H4z\" fill=\"#3fa7f5\"/><path d=\"M10 20h80M20 12l-10 8 10 8M80 12l10 8-10 8\" fill=\"none\"/><path d=\"M20 48h20M54 58h24\" fill=\"none\" stroke=\"#ffffff\"/><path d=\"M4 84h92\" fill=\"none\" stroke=\"#23915a\" stroke-width=\"7\"/></svg>"
+    },
+    {
+     "word": "tiny",
+     "head": "small",
+     "th": "เล็ก",
+     "alts": [
+      "little",
+      "minute",
+      "minuscule"
+     ],
+     "en": "A tiny ant is walking on the leaf.",
+     "en_th": "มดตัวจิ๋วกำลังเดินบนใบไม้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 78c20-40 60-44 88-40-4 34-40 56-88 40z\" fill=\"#23915a\"/><path d=\"M6 78c30-8 50-18 88-40\" fill=\"none\"/><circle cx=\"34\" cy=\"30\" r=\"7\" fill=\"#e23b3b\"/><circle cx=\"48\" cy=\"28\" r=\"5\" fill=\"#e23b3b\"/><circle cx=\"58\" cy=\"24\" r=\"5\" fill=\"#e23b3b\"/><path d=\"M34 37l-4 8M48 33v10M40 34v10M60 19l4-7M56 19l-2-7\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "high",
+     "head": "tall",
+     "th": "สูง",
+     "alts": [
+      "towering"
+     ],
+     "en": "There is a high building near my school.",
+     "en_th": "มีตึกสูงอยู่ใกล้โรงเรียนของฉัน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"36\" y=\"8\" width=\"30\" height=\"82\" rx=\"2\" fill=\"#3fa7f5\"/><rect x=\"42\" y=\"16\" width=\"6\" height=\"8\" rx=\"0\" fill=\"#ffc928\"/><rect x=\"42\" y=\"32\" width=\"6\" height=\"8\" rx=\"0\" fill=\"#ffc928\"/><rect x=\"42\" y=\"48\" width=\"6\" height=\"8\" rx=\"0\" fill=\"#ffc928\"/><rect x=\"42\" y=\"64\" width=\"6\" height=\"8\" rx=\"0\" fill=\"#ffc928\"/><rect x=\"54\" y=\"16\" width=\"6\" height=\"8\" rx=\"0\" fill=\"#ffc928\"/><rect x=\"54\" y=\"32\" width=\"6\" height=\"8\" rx=\"0\" fill=\"#ffc928\"/><rect x=\"54\" y=\"48\" width=\"6\" height=\"8\" rx=\"0\" fill=\"#ffc928\"/><rect x=\"54\" y=\"64\" width=\"6\" height=\"8\" rx=\"0\" fill=\"#ffc928\"/><rect x=\"8\" y=\"62\" width=\"20\" height=\"28\" rx=\"2\" fill=\"#f2683a\"/><path d=\"M4 90h92\" fill=\"none\"/><path d=\"M84 80v-56M76 32l8-8 8 8\"/></svg>"
+    },
+    {
+     "word": "numerous",
+     "head": "many",
+     "th": "มากมาย, จำนวนมาก",
+     "alts": [
+      "lots of"
+     ],
+     "en": "There are numerous stars in the sky.",
+     "en_th": "มีดาวมากมายบนท้องฟ้า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"8\" width=\"92\" height=\"84\" rx=\"10\" fill=\"#5b4fc4\"/><path transform=\"translate(24 32) scale(0.6)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path transform=\"translate(52 24) scale(0.5)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path transform=\"translate(78 36) scale(0.6)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path transform=\"translate(36 60) scale(0.5)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path transform=\"translate(64 58) scale(0.6)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path transform=\"translate(22 78) scale(0.4)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path transform=\"translate(82 74) scale(0.5)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path transform=\"translate(50 80) scale(0.4)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "plentiful",
+     "head": "abundant",
+     "th": "อุดมสมบูรณ์, มีเหลือเฟือ",
+     "alts": [
+      "ample"
+     ],
+     "en": "Fresh fruit is plentiful in summer.",
+     "en_th": "ผลไม้สดมีเหลือเฟือในหน้าร้อน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"40\" r=\"12\" fill=\"#e23b3b\"/><circle cx=\"52\" cy=\"32\" r=\"12\" fill=\"#f2683a\"/><circle cx=\"70\" cy=\"42\" r=\"12\" fill=\"#e23b3b\"/><circle cx=\"44\" cy=\"48\" r=\"11\" fill=\"#ffc928\"/><circle cx=\"60\" cy=\"50\" r=\"11\" fill=\"#23915a\"/><path d=\"M10 52h80l-10 36H20z\" fill=\"#b07a4a\"/><path d=\"M16 70h68\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "sufficient",
+     "head": "enough",
+     "th": "เพียงพอ",
+     "alts": [
+      "adequate"
+     ],
+     "en": "We have sufficient food for everyone.",
+     "en_th": "เรามีอาหารเพียงพอสำหรับทุกคน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M28 14h44l-4 74H32z\" fill=\"#ffffff\"/><path d=\"M30 34h40l-3 52H33z\" fill=\"#3fa7f5\"/><path d=\"M42 62l6 6 12-12\" stroke=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "brief",
+     "head": "short",
+     "th": "สั้น",
+     "alts": [
+      "concise"
+     ],
+     "en": "He gave a brief speech.",
+     "en_th": "เขากล่าวสุนทรพจน์สั้น ๆ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 14h40a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H28l-8 8v-8h-4a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z\" fill=\"#ffffff\"/><path d=\"M22 32h16\" fill=\"none\"/><circle cx=\"74\" cy=\"72\" r=\"18\" fill=\"#ffffff\"/><path d=\"M74 61.2V72l8.1 5.3999999999999995\"/></svg>"
+    },
+    {
+     "word": "extended",
+     "head": "long",
+     "th": "ยาว, ยาวนาน",
+     "alts": [
+      "lengthy"
+     ],
+     "en": "We took an extended holiday this year.",
+     "en_th": "ปีนี้พวกเราไปเที่ยววันหยุดยาว",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 60c14-24 24 12 38-8s24 12 38-6c6-8 14-2 10 6\" fill=\"none\" stroke=\"#23915a\" stroke-width=\"12\"/><circle cx=\"88\" cy=\"48\" r=\"2\" fill=\"#ffffff\"/><path d=\"M6 86h88M14 80l-8 6 8 6M86 80l8 6-8 6\" fill=\"none\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "GOOD & BAD",
+   "title": "Synonyms: good & bad",
+   "title_th": "คำเหมือน: ดีและไม่ดี",
+   "words": [
+    {
+     "word": "excellent",
+     "head": "good",
+     "th": "ดี",
+     "alts": [
+      "outstanding"
+     ],
+     "en": "You did an excellent job on the project.",
+     "en_th": "เธอทำโครงงานได้ดีเยี่ยม",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 58L24 94l16-6 8 10 4-30M66 58l10 36-16-6-8 10-4-30\" fill=\"#3fa7f5\"/><circle cx=\"50\" cy=\"38\" r=\"28\" fill=\"#ffc928\"/><path transform=\"translate(50 40) scale(1)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "magnificent",
+     "head": "great",
+     "th": "ยอดเยี่ยม, ยิ่งใหญ่",
+     "alts": [
+      "tremendous"
+     ],
+     "en": "The view from the top was magnificent.",
+     "en_th": "วิวจากยอดเขางดงามยิ่งใหญ่มาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 86l32-58 20 34 12-18 28 42z\" fill=\"#23915a\"/><path d=\"M26 46l10-18 11 19-6-3-5 6-5-6z\" fill=\"#ffffff\"/><circle cx=\"76\" cy=\"20\" r=\"9\" fill=\"#ffc928\"/><path d=\"M76 2v5M76 33v5M58 20h5M89 20h5M63 7l3 3M89 7l-3 3\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "amazing",
+     "head": "wonderful",
+     "th": "มหัศจรรย์, วิเศษ",
+     "alts": [
+      "incredible",
+      "fantastic",
+      "fabulous"
+     ],
+     "en": "We had an amazing time at the beach.",
+     "en_th": "พวกเราสนุกสุด ๆ ที่ชายหาด",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 92V44\" fill=\"none\"/><path d=\"M50 40L50 8\" fill=\"none\" stroke=\"#e23b3b\"/><path d=\"M50 40L76 16\" fill=\"none\" stroke=\"#ffc928\"/><path d=\"M50 40L86 40\" fill=\"none\" stroke=\"#3fa7f5\"/><path d=\"M50 40L74 62\" fill=\"none\" stroke=\"#ef5a78\"/><path d=\"M50 40L26 62\" fill=\"none\" stroke=\"#23915a\"/><path d=\"M50 40L14 40\" fill=\"none\" stroke=\"#f2683a\"/><path d=\"M50 40L24 16\" fill=\"none\" stroke=\"#5b4fc4\"/><circle cx=\"50\" cy=\"40\" r=\"5\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "finest",
+     "head": "best",
+     "th": "ดีที่สุด",
+     "alts": [
+      "top"
+     ],
+     "en": "This is the finest restaurant in town.",
+     "en_th": "นี่คือร้านอาหารที่ดีที่สุดในเมือง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"34\" y=\"50\" width=\"32\" height=\"40\" rx=\"1\" fill=\"#ffc928\"/><rect x=\"6\" y=\"64\" width=\"28\" height=\"26\" rx=\"1\" fill=\"#b8b5c9\"/><rect x=\"66\" y=\"70\" width=\"28\" height=\"20\" rx=\"1\" fill=\"#f2683a\"/><path d=\"M46 62l5-4v20\" fill=\"none\"/><path transform=\"translate(50 26) scale(1.2)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "awful",
+     "head": "bad",
+     "th": "แย่",
+     "alts": [
+      "terrible",
+      "horrible"
+     ],
+     "en": "The weather was awful during our trip.",
+     "en_th": "อากาศแย่มากตอนที่เราไปเที่ยว",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 48a10 10 0 0 1 2-20 14 14 0 0 1 26-4 11 11 0 0 1 14 14 6 6 0 0 1-2 10z\" fill=\"#b8b5c9\"/><path d=\"M50 54l-8 14h12l-8 16\" fill=\"none\" stroke=\"#ffc928\"/><path d=\"M28 56l-4 10M70 56l-4 10M30 74l-4 10M70 74l-4 10\" fill=\"none\" stroke=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "flawless",
+     "head": "perfect",
+     "th": "สมบูรณ์แบบ",
+     "alts": [
+      "ideal"
+     ],
+     "en": "Her dance was flawless.",
+     "en_th": "การเต้นของเธอไม่มีที่ติเลย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M26 24h48l18 22-42 44L8 46z\" fill=\"#3fa7f5\"/><path d=\"M8 46h84M26 24l12 22 12 44 12-44 12-22M38 46l12-22 12 22\" fill=\"none\"/><path d=\"M12 9v14M5 16h14\" fill=\"none\" stroke=\"#ffc928\"/><path d=\"M90 11v14M83 18h14\" fill=\"none\" stroke=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "essential",
+     "head": "important",
+     "th": "สำคัญ",
+     "alts": [
+      "crucial",
+      "vital",
+      "significant"
+     ],
+     "en": "Water is essential for life.",
+     "en_th": "น้ำจำเป็นต่อชีวิต",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 8c18 24 28 36 28 52a28 28 0 0 1-56 0c0-16 10-28 28-52z\" fill=\"#3fa7f5\"/><path d=\"M36 62c0 10 6 16 14 18\" fill=\"none\" stroke=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "unique",
+     "head": "special",
+     "th": "พิเศษ, ไม่เหมือนใคร",
+     "alts": [
+      "one of a kind"
+     ],
+     "en": "Every snowflake has a unique shape.",
+     "en_th": "เกล็ดหิมะทุกชิ้นมีรูปร่างไม่เหมือนใคร",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(0 50 50)\"><path d=\"M50 50V10M50 22l-9-8M50 22l9-8M50 36l-7-6M50 36l7-6\" fill=\"none\" stroke=\"#3fa7f5\"/></g><g transform=\"rotate(60 50 50)\"><path d=\"M50 50V10M50 22l-9-8M50 22l9-8M50 36l-7-6M50 36l7-6\" fill=\"none\" stroke=\"#3fa7f5\"/></g><g transform=\"rotate(120 50 50)\"><path d=\"M50 50V10M50 22l-9-8M50 22l9-8M50 36l-7-6M50 36l7-6\" fill=\"none\" stroke=\"#3fa7f5\"/></g><g transform=\"rotate(180 50 50)\"><path d=\"M50 50V10M50 22l-9-8M50 22l9-8M50 36l-7-6M50 36l7-6\" fill=\"none\" stroke=\"#3fa7f5\"/></g><g transform=\"rotate(240 50 50)\"><path d=\"M50 50V10M50 22l-9-8M50 22l9-8M50 36l-7-6M50 36l7-6\" fill=\"none\" stroke=\"#3fa7f5\"/></g><g transform=\"rotate(300 50 50)\"><path d=\"M50 50V10M50 22l-9-8M50 22l9-8M50 36l-7-6M50 36l7-6\" fill=\"none\" stroke=\"#3fa7f5\"/></g></svg>"
+    },
+    {
+     "word": "well-known",
+     "head": "famous",
+     "th": "มีชื่อเสียง",
+     "alts": [
+      "renowned"
+     ],
+     "en": "He is a well-known singer in Thailand.",
+     "en_th": "เขาเป็นนักร้องที่มีชื่อเสียงในไทย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"46\" r=\"24\" fill=\"#ffc928\"/><circle cx=\"41.36\" cy=\"40.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"58.64\" cy=\"40.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M40.4 52.0q9.600000000000001 9.600000000000001 19.200000000000003 0\"/><path d=\"M30 38h16v8H32zM54 38h16l-2 8H54zM46 41h8\" fill=\"#2d2a5a\"/><path d=\"M22 92c0-16 12-22 28-22s28 6 28 22\" fill=\"#ef5a78\"/><path transform=\"translate(12 20) scale(0.5)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path transform=\"translate(88 20) scale(0.5)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "precious",
+     "head": "valuable",
+     "th": "มีค่า",
+     "alts": [
+      "priceless"
+     ],
+     "en": "This old ring is precious to my mother.",
+     "en_th": "แหวนเก่าวงนี้มีค่าสำหรับแม่ของฉัน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"64\" r=\"26\" fill=\"none\"/><circle cx=\"50\" cy=\"64\" r=\"19\" fill=\"none\"/><path d=\"M36 14h28l8 12-22 20-22-20z\" fill=\"#3fa7f5\"/><path d=\"M28 26h44\" fill=\"none\"/><path d=\"M86 33v14M79 40h14\" fill=\"none\" stroke=\"#ffc928\"/><path d=\"M14 33v14M7 40h14\" fill=\"none\" stroke=\"#ffc928\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "TRUE OR NOT",
+   "title": "Synonyms: true or not",
+   "title_th": "คำเหมือน: จริง เท็จ ง่าย ยาก",
+   "words": [
+    {
+     "word": "right",
+     "head": "correct",
+     "th": "ถูกต้อง",
+     "alts": [
+      "accurate"
+     ],
+     "en": "You gave the right answer.",
+     "en_th": "เธอตอบถูก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#23915a\"/><path d=\"M32 52l12 12 24-26\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\"/></svg>"
+    },
+    {
+     "word": "incorrect",
+     "head": "wrong",
+     "th": "ผิด",
+     "alts": [
+      "mistaken",
+      "false"
+     ],
+     "en": "Two of my answers were incorrect.",
+     "en_th": "คำตอบของฉันผิดสองข้อ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#e23b3b\"/><path d=\"M36 36l28 28M64 36L36 64\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\"/></svg>"
+    },
+    {
+     "word": "genuine",
+     "head": "real",
+     "th": "ของจริง, แท้",
+     "alts": [
+      "authentic"
+     ],
+     "en": "Is this bag made of genuine leather?",
+     "en_th": "กระเป๋าใบนี้ทำจากหนังแท้หรือเปล่า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 14l28 10v24c0 20-12 30-28 38-16-8-28-18-28-38v-24z\" fill=\"#23915a\"/><path d=\"M36 48l10 10 20-20\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "factual",
+     "head": "true",
+     "th": "เป็นความจริง",
+     "en": "The story is factual, not made up.",
+     "en_th": "เรื่องนี้เป็นความจริง ไม่ได้แต่งขึ้น",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 34c12-6 24-6 34 2v44c-10-8-22-8-34-2zM84 34c-12-6-24-6-34 2v44c10-8 22-8 34-2z\" fill=\"#ffc928\"/><path d=\"M24 56l6 6 12-12\" stroke=\"#23915a\"/><path d=\"M58 48h18M58 60h14\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "obvious",
+     "head": "clear",
+     "th": "ชัดเจน",
+     "alts": [
+      "evident"
+     ],
+     "en": "It was obvious that he was lying.",
+     "en_th": "เห็นได้ชัดว่าเขาโกหก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M26 40a24 24 0 1 1 48 0c0 12-12 16-12 28H38c0-12-12-16-12-28z\" fill=\"#ffc928\"/><path d=\"M38 78h24M42 88h16M8 40h8M84 40h8M18 12l6 6M82 12l-6 6\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "simple",
+     "head": "easy",
+     "th": "ง่าย",
+     "alts": [
+      "effortless"
+     ],
+     "en": "This is a simple question.",
+     "en_th": "นี่เป็นคำถามง่าย ๆ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 62l66-22v30L14 88z\" fill=\"#ffc928\"/><path d=\"M14 62v26M80 40L56 24 14 62\"/><path d=\"M14 74l66-20\"/><circle cx=\"52\" cy=\"20\" r=\"6\" fill=\"#ef5a78\"/></svg>"
+    },
+    {
+     "word": "hard",
+     "head": "difficult",
+     "th": "ยาก",
+     "alts": [
+      "tough",
+      "challenging"
+     ],
+     "en": "The maths exam was very hard.",
+     "en_th": "ข้อสอบคณิตยากมาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 90L52 22l40 68z\" fill=\"#b8b5c9\"/><path d=\"M52 22V6h16l-4 5 4 5H52\" fill=\"#e23b3b\"/><circle cx=\"24\" cy=\"44\" r=\"7\" fill=\"#ffc928\"/><path d=\"M24 51v23M24 58l12 -4M24 58l-6 12M24 74l-4 14M24 74l10 8\"/></svg>"
+    },
+    {
+     "word": "feasible",
+     "head": "possible",
+     "th": "เป็นไปได้",
+     "alts": [
+      "doable"
+     ],
+     "en": "Your plan is feasible if we work together.",
+     "en_th": "แผนของเธอเป็นไปได้ถ้าเราช่วยกัน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 34h26a9 9 0 1 1 14 0v14a9 9 0 1 0 0 14v24H10z\" fill=\"#3fa7f5\"/><path d=\"M58 34h32v52H58V66a9 9 0 1 0 0-16z\" fill=\"#ffc928\"/><path d=\"M56 16l6 6 12-12\" stroke=\"#23915a\"/></svg>"
+    },
+    {
+     "word": "just",
+     "head": "fair",
+     "th": "ยุติธรรม",
+     "alts": [
+      "impartial"
+     ],
+     "en": "The judge made a just decision.",
+     "en_th": "ผู้พิพากษาตัดสินอย่างยุติธรรม",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 14v68M30 88h40M16 30h68M16 30L6 56h20zM84 30L74 56h20z\" fill=\"none\"/><path d=\"M4 56a12 8 0 0 0 24 0zM72 56a12 8 0 0 0 24 0z\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "extraordinary",
+     "head": "unusual",
+     "th": "ไม่ธรรมดา",
+     "alts": [
+      "remarkable"
+     ],
+     "en": "She has an extraordinary talent for music.",
+     "en_th": "เธอมีพรสวรรค์ด้านดนตรีที่ไม่ธรรมดา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"24\" r=\"9\" fill=\"#b8b5c9\"/><circle cx=\"18\" cy=\"50\" r=\"9\" fill=\"#b8b5c9\"/><circle cx=\"18\" cy=\"76\" r=\"9\" fill=\"#b8b5c9\"/><circle cx=\"40\" cy=\"24\" r=\"9\" fill=\"#b8b5c9\"/><circle cx=\"40\" cy=\"50\" r=\"9\" fill=\"#b8b5c9\"/><circle cx=\"40\" cy=\"76\" r=\"9\" fill=\"#b8b5c9\"/><circle cx=\"62\" cy=\"24\" r=\"9\" fill=\"#b8b5c9\"/><circle cx=\"62\" cy=\"76\" r=\"9\" fill=\"#b8b5c9\"/><circle cx=\"84\" cy=\"24\" r=\"9\" fill=\"#b8b5c9\"/><circle cx=\"84\" cy=\"50\" r=\"9\" fill=\"#b8b5c9\"/><circle cx=\"84\" cy=\"76\" r=\"9\" fill=\"#b8b5c9\"/><path transform=\"translate(62 51) scale(1.1)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "CONDITION",
+   "title": "Synonyms: condition",
+   "title_th": "คำเหมือน: สภาพและอาการ",
+   "words": [
+    {
+     "word": "hazardous",
+     "head": "dangerous",
+     "th": "อันตราย",
+     "alts": [
+      "risky"
+     ],
+     "en": "It is hazardous to swim in deep water.",
+     "en_th": "การว่ายน้ำในที่น้ำลึกอันตราย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16l38 64h-76z\" fill=\"#ffc928\"/><path d=\"M50 40v18M50 68v1\" fill=\"none\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "secure",
+     "head": "safe",
+     "th": "ปลอดภัย",
+     "alts": [
+      "protected"
+     ],
+     "en": "Keep your money in a secure place.",
+     "en_th": "เก็บเงินของเธอไว้ในที่ปลอดภัย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"20\" y=\"44\" width=\"60\" height=\"46\" rx=\"6\" fill=\"#ffc928\"/><path d=\"M32 44V30a18 18 0 0 1 36 0v14\" fill=\"none\" stroke-width=\"6\"/><circle cx=\"50\" cy=\"62\" r=\"5\" fill=\"#2d2a5a\"/><path d=\"M50 66v10\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "cautious",
+     "head": "careful",
+     "th": "ระมัดระวัง",
+     "alts": [
+      "watchful"
+     ],
+     "en": "Be cautious when you cross the road.",
+     "en_th": "ระวังตอนข้ามถนนนะ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"58\" width=\"10\" height=\"32\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"24\" y=\"58\" width=\"10\" height=\"32\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"42\" y=\"58\" width=\"10\" height=\"32\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"60\" y=\"58\" width=\"10\" height=\"32\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"78\" y=\"58\" width=\"10\" height=\"32\" rx=\"0\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"10\" r=\"7\" fill=\"#ffc928\"/><path d=\"M50 17v23M50 24l-14 2M50 24l12 8M50 40l-8 16M50 40l8 16\"/></svg>"
+    },
+    {
+     "word": "powerful",
+     "head": "strong",
+     "th": "แข็งแรง, ทรงพลัง",
+     "alts": [
+      "sturdy",
+      "mighty"
+     ],
+     "en": "An elephant is a powerful animal.",
+     "en_th": "ช้างเป็นสัตว์ที่ทรงพลัง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 40h76\" fill=\"none\" stroke-width=\"6\"/><rect x=\"4\" y=\"24\" width=\"12\" height=\"32\" rx=\"3\" fill=\"#5b4fc4\"/><rect x=\"84\" y=\"24\" width=\"12\" height=\"32\" rx=\"3\" fill=\"#5b4fc4\"/><circle cx=\"50\" cy=\"38\" r=\"9\" fill=\"#ffc928\"/><path d=\"M50 47v22M50 52l-20-12M50 52l20-12M50 69l-10 22M50 69l10 22\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "feeble",
+     "head": "weak",
+     "th": "อ่อนแอ",
+     "alts": [
+      "frail"
+     ],
+     "en": "He was too feeble to stand up.",
+     "en_th": "เขาอ่อนแรงเกินกว่าจะลุกขึ้นยืน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"40\" cy=\"24\" r=\"9\" fill=\"#ffffff\"/><path d=\"M42 33c10 8 10 22 4 32M50 44l16 8M46 65l-8 26M46 65l8 26M66 52v40\" fill=\"none\"/><path d=\"M72 14l-4 8M82 20l-6 6\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "ill",
+     "head": "sick",
+     "th": "ป่วย",
+     "alts": [
+      "unwell"
+     ],
+     "en": "She is ill and cannot go to school.",
+     "en_th": "เธอป่วยและไปโรงเรียนไม่ได้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"44\" cy=\"56\" r=\"20\"/><path d=\"M36 66c4-4 12-4 16 0M36 52h4M48 52h4\"/><rect x=\"66\" y=\"44\" width=\"8\" height=\"34\" rx=\"4\"/><circle cx=\"70\" cy=\"80\" r=\"6\" fill=\"#ef5a78\"/><path d=\"M70 50v26\" stroke=\"#ef5a78\"/><path d=\"M24 22a10 10 0 0 1 18-6 8 8 0 0 1 14 6 6 6 0 0 1-2 12H26a8 8 0 0 1-2-12z\" fill=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "fragile",
+     "head": "delicate",
+     "th": "บอบบาง, แตกง่าย",
+     "alts": [
+      "breakable"
+     ],
+     "en": "This glass is fragile, so hold it carefully.",
+     "en_th": "แก้วใบนี้แตกง่าย ถือดี ๆ นะ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 10h40c0 26-6 36-20 36S30 36 30 10z\" fill=\"#3fa7f5\"/><path d=\"M50 46v34M34 86h32\" fill=\"none\"/><path d=\"M46 10l6 12-8 6 6 10\" fill=\"none\" stroke=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "vacant",
+     "head": "empty",
+     "th": "ว่างเปล่า",
+     "alts": [
+      "unoccupied"
+     ],
+     "en": "There is a vacant seat next to me.",
+     "en_th": "มีที่นั่งว่างข้างฉัน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 10h36v36H32z\" fill=\"#f2683a\"/><path d=\"M26 46h48v12H26z\" fill=\"#f2683a\"/><path d=\"M30 58v32M70 58v32\" fill=\"none\"/><path d=\"M8 28h12M80 28h12\" fill=\"none\" stroke=\"#b8b5c9\"/></svg>"
+    },
+    {
+     "word": "energetic",
+     "head": "active",
+     "th": "กระฉับกระเฉง",
+     "alts": [
+      "lively"
+     ],
+     "en": "Our puppy is very energetic.",
+     "en_th": "ลูกหมาของเรากระฉับกระเฉงมาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"48\" cy=\"18\" r=\"7\" fill=\"#ffc928\"/><path d=\"M48 25v23M48 32l18 -6M48 32l-16 8M48 48l-20 12M48 48l16 16\"/><circle cx=\"82\" cy=\"80\" r=\"9\" fill=\"#ffffff\"/><path d=\"M26 40h-14M28 50h-18M26 60h-12\"/></svg>"
+    },
+    {
+     "word": "capable",
+     "head": "able",
+     "th": "มีความสามารถ",
+     "alts": [
+      "competent"
+     ],
+     "en": "She is capable of fixing the computer herself.",
+     "en_th": "เธอสามารถซ่อมคอมพิวเตอร์เองได้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"36\" width=\"54\" height=\"38\" rx=\"3\" fill=\"#3fa7f5\"/><path d=\"M4 82h62M35 74v8\" fill=\"none\"/><path d=\"M66 60l18-18a10 10 0 1 1 8 8L74 68z\" fill=\"#ffc928\"/><path d=\"M26 54l6 6 12-12\" stroke=\"#ffffff\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "TIME & SPEED",
+   "title": "Synonyms: time & speed",
+   "title_th": "คำเหมือน: เวลาและความเร็ว",
+   "words": [
+    {
+     "word": "quick",
+     "head": "fast",
+     "th": "เร็ว",
+     "alts": [
+      "rapid",
+      "swift",
+      "speedy"
+     ],
+     "en": "He is a quick runner.",
+     "en_th": "เขาเป็นนักวิ่งที่เร็ว",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"60\" cy=\"20\" r=\"7\" fill=\"#ffc928\"/><path d=\"M60 27v23M60 34l16 -6M60 34l-16 8M60 50l-18 12M60 50l16 16\"/><path d=\"M34 40h-14M36 50h-18M34 60h-12\"/></svg>"
+    },
+    {
+     "word": "recent",
+     "head": "new",
+     "th": "ใหม่",
+     "alts": [
+      "brand-new"
+     ],
+     "en": "This is a recent photo of my family.",
+     "en_th": "นี่คือรูปครอบครัวของฉันที่เพิ่งถ่าย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"28\" y=\"16\" width=\"38\" height=\"74\" rx=\"7\" fill=\"#3fa7f5\"/><rect x=\"34\" y=\"26\" width=\"26\" height=\"48\" rx=\"1\" fill=\"#ffffff\"/><path d=\"M16 17v14M9 24h14\" fill=\"none\" stroke=\"#ffc928\"/><path d=\"M80 13v14M73 20h14\" fill=\"none\" stroke=\"#ffc928\"/><path d=\"M84 55v14M77 62h14\" fill=\"none\" stroke=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "contemporary",
+     "head": "modern",
+     "th": "ทันสมัย",
+     "alts": [
+      "up-to-date"
+     ],
+     "en": "They live in a contemporary house.",
+     "en_th": "พวกเขาอยู่ในบ้านสมัยใหม่",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"46\" width=\"50\" height=\"40\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"38\" y=\"20\" width=\"52\" height=\"30\" rx=\"1\" fill=\"#3fa7f5\"/><rect x=\"46\" y=\"28\" width=\"16\" height=\"14\" rx=\"1\" fill=\"#ffc928\"/><rect x=\"68\" y=\"28\" width=\"14\" height=\"14\" rx=\"1\" fill=\"#ffc928\"/><rect x=\"18\" y=\"58\" width=\"24\" height=\"18\" rx=\"1\" fill=\"#3fa7f5\"/><path d=\"M66 50v36M4 86h92\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "ancient",
+     "head": "old",
+     "th": "เก่าแก่",
+     "alts": [
+      "aged"
+     ],
+     "en": "We visited an ancient temple in Ayutthaya.",
+     "en_th": "พวกเราไปเที่ยววัดเก่าแก่ในอยุธยา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6v14M44 24h12l4 14H40zM36 40h28l6 16H30zM24 58h52l8 18H16zM8 78h84v10H8z\" fill=\"#f2683a\"/><path d=\"M34 66l6 8M62 44l-4 8\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "start",
+     "head": "begin",
+     "th": "เริ่ม",
+     "alts": [
+      "commence",
+      "initiate",
+      "launch"
+     ],
+     "en": "The class will start at nine.",
+     "en_th": "ชั้นเรียนจะเริ่มตอนเก้าโมง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#23915a\"/><path d=\"M40 32l28 18-28 18z\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "complete",
+     "head": "finish",
+     "th": "ทำให้เสร็จ",
+     "alts": [
+      "conclude"
+     ],
+     "en": "Please complete your homework before dinner.",
+     "en_th": "ทำการบ้านให้เสร็จก่อนอาหารเย็นนะ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 94V8\" fill=\"none\"/><path d=\"M22 12h58v40H22z\" fill=\"#ffffff\"/><rect x=\"22.0\" y=\"12.0\" width=\"14.5\" height=\"13.3\" rx=\"0\" fill=\"#2d2a5a\"/><rect x=\"51.0\" y=\"12.0\" width=\"14.5\" height=\"13.3\" rx=\"0\" fill=\"#2d2a5a\"/><rect x=\"36.5\" y=\"25.3\" width=\"14.5\" height=\"13.3\" rx=\"0\" fill=\"#2d2a5a\"/><rect x=\"65.5\" y=\"25.3\" width=\"14.5\" height=\"13.3\" rx=\"0\" fill=\"#2d2a5a\"/><rect x=\"22.0\" y=\"38.6\" width=\"14.5\" height=\"13.3\" rx=\"0\" fill=\"#2d2a5a\"/><rect x=\"51.0\" y=\"38.6\" width=\"14.5\" height=\"13.3\" rx=\"0\" fill=\"#2d2a5a\"/></svg>"
+    },
+    {
+     "word": "terminate",
+     "head": "end",
+     "th": "ยุติ, จบ",
+     "alts": [
+      "cease"
+     ],
+     "en": "The company decided to terminate the project.",
+     "en_th": "บริษัทตัดสินใจยุติโครงการ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 10h32l24 24v32L66 90H34L10 66V34z\" fill=\"#e23b3b\"/><rect x=\"28\" y=\"42\" width=\"44\" height=\"16\" rx=\"2\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "carry on",
+     "head": "continue",
+     "th": "ทำต่อไป",
+     "alts": [
+      "persist",
+      "keep on"
+     ],
+     "en": "Take a short break and then carry on.",
+     "en_th": "พักสักครู่แล้วทำต่อ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"30\" cy=\"32\" r=\"7\"/><path d=\"M30 39v23M30 46l20 -6M30 46l20 2M30 62l-10 18M30 62l10 16\"/><rect x=\"44\" y=\"30\" width=\"22\" height=\"22\" fill=\"#f2683a\"/><path d=\"M66 74h24M82 66l8 8-8 8\"/></svg>"
+    },
+    {
+     "word": "postpone",
+     "head": "delay",
+     "th": "เลื่อนออกไป",
+     "alts": [
+      "put off"
+     ],
+     "en": "We had to postpone the match because of the rain.",
+     "en_th": "เราต้องเลื่อนการแข่งขันเพราะฝนตก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"22\" width=\"54\" height=\"56\" rx=\"3\" fill=\"#ffffff\"/><path d=\"M8 38h54M22 14v14M48 14v14\" fill=\"none\"/><path d=\"M18 50h8M32 50h8M18 64h8\" fill=\"none\"/><circle cx=\"72\" cy=\"68\" r=\"20\" fill=\"#ffc928\"/><path d=\"M72 56.0V68l9.0 6.0\"/></svg>"
+    },
+    {
+     "word": "rush",
+     "head": "hurry",
+     "th": "รีบ",
+     "alts": [
+      "hasten"
+     ],
+     "en": "We had to rush to catch the train.",
+     "en_th": "พวกเราต้องรีบไปให้ทันรถไฟ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"34\" cy=\"24\" r=\"7\" fill=\"#ffc928\"/><path d=\"M34 31v23M34 38l14 -6M34 38l-12 8M34 54l-16 12M34 54l14 16\"/><rect x=\"12\" y=\"42\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#b07a4a\"/><circle cx=\"76\" cy=\"34\" r=\"18\" fill=\"#ffffff\"/><path d=\"M76 23.200000000000003V34l8.1 5.3999999999999995\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "TALKING",
+   "title": "Synonyms: talking",
+   "title_th": "คำเหมือน: การพูดคุย",
+   "words": [
+    {
+     "word": "speak",
+     "head": "talk",
+     "th": "พูดคุย",
+     "alts": [
+      "chat",
+      "converse"
+     ],
+     "en": "Can I speak to you for a minute?",
+     "en_th": "ขอคุยด้วยสักครู่ได้ไหม",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 12h36a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H24l-8 8v-8h-4a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z\" fill=\"#ffc928\"/><path d=\"M50 48h36a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H62l-8 8v-8h-4a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6z\" fill=\"#3fa7f5\"/><path d=\"M18 24h22M18 32h14M56 60h22M56 68h14\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "state",
+     "head": "say",
+     "th": "พูด, กล่าว",
+     "alts": [
+      "utter"
+     ],
+     "en": "Please state your name and age.",
+     "en_th": "กรุณาบอกชื่อและอายุ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"34\" cy=\"58\" r=\"26\" fill=\"#ffc928\"/><circle cx=\"24.64\" cy=\"52.28\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"43.36\" cy=\"52.28\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><ellipse cx=\"34\" cy=\"68.92\" rx=\"4.68\" ry=\"6.24\"/><path d=\"M64 12h24a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H76l-8 8v-8h-4a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z\" fill=\"#ffffff\"/><path d=\"M68 26h16\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "reply",
+     "head": "answer",
+     "th": "ตอบ",
+     "alts": [
+      "respond"
+     ],
+     "en": "Please reply to my email soon.",
+     "en_th": "กรุณาตอบอีเมลของฉันเร็ว ๆ นี้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"24\" width=\"62\" height=\"44\" rx=\"3\" fill=\"#ffffff\"/><path d=\"M8 26l31 24 31-24\" fill=\"none\"/><path d=\"M92 88c0-18-10-24-28-24M72 54l-10 10 10 10\" fill=\"none\" stroke=\"#23915a\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "inquire",
+     "head": "ask",
+     "th": "ถาม",
+     "alts": [
+      "question"
+     ],
+     "en": "You can inquire at the front desk.",
+     "en_th": "คุณสอบถามได้ที่เคาน์เตอร์ด้านหน้า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"62\" r=\"24\" fill=\"#ffc928\"/><circle cx=\"23.36\" cy=\"56.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"40.64\" cy=\"56.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M22.4 68.0q9.600000000000001 9.600000000000001 19.200000000000003 0\"/><path d=\"M58 8h30a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H70l-8 8v-8h-4a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z\" fill=\"#ffffff\"/><path transform=\"translate(73 24) scale(0.9)\" d=\"M-6-6c0-8 12-8 12 0 0 6-6 6-6 12M0 14v1\"/></svg>"
+    },
+    {
+     "word": "clarify",
+     "head": "explain",
+     "th": "อธิบาย",
+     "alts": [
+      "make clear"
+     ],
+     "en": "Could you clarify this sentence for me?",
+     "en_th": "ช่วยอธิบายประโยคนี้ให้ฉันหน่อยได้ไหม",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"38\" y=\"14\" width=\"54\" height=\"40\" rx=\"3\" fill=\"#23915a\"/><path d=\"M46 26h20M46 36h34M46 46h12M88 22l-8 4\"/><circle cx=\"22\" cy=\"28\" r=\"8\"/><path d=\"M22 36v24\"/><path d=\"M22 42l16 -6M22 42l-8 10\"/><path d=\"M22 60l-9 20M22 60l9 20\"/><path d=\"M40 62v24M30 86h20\"/></svg>"
+    },
+    {
+     "word": "recommend",
+     "head": "suggest",
+     "th": "แนะนำ, เสนอ",
+     "alts": [
+      "propose"
+     ],
+     "en": "I recommend reading this book.",
+     "en_th": "ฉันแนะนำให้อ่านหนังสือเล่มนี้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"28\" cy=\"62\" r=\"22\" fill=\"#ffc928\"/><circle cx=\"20.08\" cy=\"57.16\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"35.92\" cy=\"57.16\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M19.2 67.5q8.8 8.8 17.6 0\"/><path d=\"M50 8h38a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H62l-8 8v-8h-4a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z\" fill=\"#ffffff\"/><rect x=\"58\" y=\"17\" width=\"20\" height=\"24\" rx=\"2\" fill=\"#ef5a78\"/><path d=\"M63 17v24\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "consent",
+     "head": "agree",
+     "th": "เห็นด้วย, ยินยอม",
+     "alts": [
+      "approve"
+     ],
+     "en": "My parents will never consent to that plan.",
+     "en_th": "พ่อแม่ไม่มีทางยินยอมกับแผนนั้น",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 50c10-14 28-14 38 0-10 14-28 14-38 0z\"/><circle cx=\"25\" cy=\"50\" r=\"6\" fill=\"#3fa7f5\"/><path d=\"M56 50c10-14 28-14 38 0-10 14-28 14-38 0z\"/><circle cx=\"75\" cy=\"50\" r=\"6\" fill=\"#3fa7f5\"/><path d=\"M34 26l16 8 16-8\" stroke=\"#23915a\"/><path d=\"M44 78l6 6 12-12\" stroke=\"#23915a\"/></svg>"
+    },
+    {
+     "word": "acknowledge",
+     "head": "admit",
+     "th": "ยอมรับ (ผิด)",
+     "alts": [
+      "confess"
+     ],
+     "en": "He would not acknowledge his mistake.",
+     "en_th": "เขาไม่ยอมรับความผิดของตัวเอง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"40\" cy=\"40\" r=\"24\" fill=\"#ffc928\"/><circle cx=\"31.36\" cy=\"34.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"48.64\" cy=\"34.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M30.4 52.0q9.600000000000001 -9.600000000000001 19.200000000000003 0\"/><path d=\"M10 94c0-20 12-28 30-28s30 8 30 28\" fill=\"#3fa7f5\"/><path d=\"M66 74c-8 0-14 4-18 10\" fill=\"none\" stroke=\"#ffc928\" stroke-width=\"8\"/><path d=\"M80 30v14M80 52v1\" fill=\"none\" stroke=\"#e23b3b\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "caution",
+     "head": "warn",
+     "th": "เตือน",
+     "alts": [
+      "alert"
+     ],
+     "en": "The sign will caution drivers about the wet road.",
+     "en_th": "ป้ายจะเตือนคนขับรถเรื่องถนนลื่น",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 94V58\" fill=\"none\" stroke-width=\"6\"/><path d=\"M50 6l32 26-32 26-32-26z\" fill=\"#ffc928\"/><path d=\"M50 18v16M50 42v1\" fill=\"none\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "counsel",
+     "head": "advise",
+     "th": "ให้คำปรึกษา, ชี้แนะ",
+     "alts": [
+      "give advice to"
+     ],
+     "en": "Teachers counsel students about their future.",
+     "en_th": "ครูให้คำปรึกษานักเรียนเรื่องอนาคต",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"26\" cy=\"34\" r=\"7\"/><path d=\"M26 41v23M26 48l12 8M26 48l-8 12M26 64l-8 18M26 64l8 18\"/><circle cx=\"72\" cy=\"34\" r=\"7\" fill=\"#ffc928\"/><path d=\"M72 41v23M72 48l-14 -4M72 48l8 12M72 64l-8 18M72 64l8 18\"/><path d=\"M42 4h16a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H54l-8 8v-8h-4a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z\" fill=\"#ffffff\"/><path d=\"M43 13l6 6 12-12\" stroke=\"#23915a\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "THINKING",
+   "title": "Synonyms: thinking",
+   "title_th": "คำเหมือน: การคิด",
+   "words": [
+    {
+     "word": "believe",
+     "head": "think",
+     "th": "คิดว่า, เชื่อว่า",
+     "alts": [
+      "suppose"
+     ],
+     "en": "I believe that honesty is important.",
+     "en_th": "ฉันเชื่อว่าความซื่อสัตย์เป็นเรื่องสำคัญ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"30\" cy=\"66\" r=\"22\" fill=\"#ffc928\"/><circle cx=\"22.08\" cy=\"61.16\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"37.92\" cy=\"61.16\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M21.2 74.8h17.6\"/><rect x=\"48\" y=\"10\" width=\"46\" height=\"30\" rx=\"15.0\" fill=\"#ffffff\"/><circle cx=\"56\" cy=\"46\" r=\"3\"/><circle cx=\"50\" cy=\"54\" r=\"2\"/><path transform=\"translate(71 25) scale(0.8)\" d=\"M-6-6c0-8 12-8 12 0 0 6-6 6-6 12M0 14v1\"/><circle cx=\"16\" cy=\"24\" r=\"10\" fill=\"#f2683a\"/><circle cx=\"16\" cy=\"24\" r=\"6.0\"/></svg>"
+    },
+    {
+     "word": "think about",
+     "head": "consider",
+     "th": "พิจารณา, ไตร่ตรอง",
+     "alts": [
+      "ponder"
+     ],
+     "en": "Please think about my idea.",
+     "en_th": "ลองพิจารณาความคิดของฉันดูนะ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"34\" cy=\"64\" r=\"24\" fill=\"#ffc928\"/><circle cx=\"25.36\" cy=\"58.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"42.64\" cy=\"58.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M24.4 73.6h19.200000000000003\"/><rect x=\"50\" y=\"8\" width=\"44\" height=\"34\" rx=\"17.0\" fill=\"#ffffff\"/><circle cx=\"58\" cy=\"48\" r=\"3\"/><circle cx=\"52\" cy=\"56\" r=\"2\"/><path d=\"M58 25h10M76 18v14M69 25h14\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "recall",
+     "head": "remember",
+     "th": "จำได้, นึกออก",
+     "alts": [
+      "recollect"
+     ],
+     "en": "I cannot recall his phone number.",
+     "en_th": "ฉันนึกเบอร์โทรของเขาไม่ออก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"30\" cy=\"66\" r=\"22\" fill=\"#ffc928\"/><circle cx=\"22.08\" cy=\"61.16\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"37.92\" cy=\"61.16\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M21.2 74.8h17.6\"/><rect x=\"46\" y=\"8\" width=\"48\" height=\"38\" rx=\"19.0\" fill=\"#ffffff\"/><circle cx=\"54\" cy=\"52\" r=\"3\"/><circle cx=\"48\" cy=\"60\" r=\"2\"/><rect x=\"56\" y=\"14\" width=\"28\" height=\"24\" rx=\"2\" fill=\"#ffffff\"/><path d=\"M56 22h28M62 10v6M78 10v6\"/><path d=\"M62 30h4M72 30h4\"/></svg>"
+    },
+    {
+     "word": "comprehend",
+     "head": "understand",
+     "th": "เข้าใจ",
+     "alts": [
+      "grasp"
+     ],
+     "en": "It is hard to comprehend this lesson.",
+     "en_th": "บทเรียนนี้เข้าใจยาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 48c12-6 24-6 34 2v44c-10-8-22-8-34-2zM84 48c-12-6-24-6-34 2v44c10-8 22-8 34-2z\" fill=\"#3fa7f5\"/><path d=\"M38 22a12 12 0 1 1 24 0c0 6-6 8-6 14H44c0-6-6-8-6-14z\" fill=\"#ffc928\"/><path d=\"M26 14l-6-4M74 14l6-4\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "visualize",
+     "head": "imagine",
+     "th": "จินตนาการ, นึกภาพ",
+     "alts": [
+      "picture"
+     ],
+     "en": "Close your eyes and visualize a beach.",
+     "en_th": "หลับตาแล้วนึกภาพชายหาด",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"28\" cy=\"68\" r=\"22\" fill=\"#ffc928\"/><path d=\"M16.08 63.16q4 3 8 0M31.92 63.16q4 3 8 0M19.2 74.6q8.8 6.16 17.6 0\"/><rect x=\"40\" y=\"6\" width=\"56\" height=\"44\" rx=\"22.0\" fill=\"#ffffff\"/><circle cx=\"48\" cy=\"56\" r=\"3\"/><circle cx=\"42\" cy=\"64\" r=\"2\"/><path d=\"M50 40l12-18 8 10 6-6 10 14z\" fill=\"#23915a\"/><circle cx=\"82\" cy=\"18\" r=\"4\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "determine",
+     "head": "decide",
+     "th": "ตัดสินใจ, กำหนด",
+     "alts": [
+      "make up your mind"
+     ],
+     "en": "We must determine our next step.",
+     "en_th": "เราต้องตัดสินใจว่าจะทำอะไรต่อ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 94V54L22 26M50 54l28-28\" fill=\"none\" stroke-width=\"7\"/><path d=\"M18 40V22h18M82 40V22H64\" fill=\"none\" stroke-width=\"5\"/><path transform=\"translate(50 14) scale(0.8)\" d=\"M-6-6c0-8 12-8 12 0 0 6-6 6-6 12M0 14v1\"/></svg>"
+    },
+    {
+     "word": "select",
+     "head": "choose",
+     "th": "เลือก",
+     "alts": [
+      "pick"
+     ],
+     "en": "Please select the best answer.",
+     "en_th": "กรุณาเลือกคำตอบที่ดีที่สุด",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"14\" width=\"22\" height=\"22\" rx=\"3\" fill=\"#e23b3b\"/><rect x=\"39\" y=\"14\" width=\"22\" height=\"22\" rx=\"3\" fill=\"#ffc928\"/><rect x=\"70\" y=\"14\" width=\"22\" height=\"22\" rx=\"3\" fill=\"#3fa7f5\"/><path d=\"M46 94c-8-6-12-14-14-20 4-4 8-2 12 4V48c0-6 10-6 10 0v18l16 4c6 2 6 8 4 14l-4 10z\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "resolve",
+     "head": "solve",
+     "th": "แก้ปัญหา, หาคำตอบ",
+     "alts": [
+      "figure out"
+     ],
+     "en": "We must resolve this problem quickly.",
+     "en_th": "เราต้องแก้ปัญหานี้ให้เร็ว",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 30h20a8 8 0 1 1 14 0h20v18a8 8 0 1 1 0 14v18H48a8 8 0 1 0-14 0H14z\" fill=\"#3fa7f5\"/><path d=\"M80 8l4 8M90 18l-8 2M92 32l-8-2\"/></svg>"
+    },
+    {
+     "word": "concentrate",
+     "head": "focus",
+     "th": "มีสมาธิ, จดจ่อ",
+     "alts": [
+      "pay attention"
+     ],
+     "en": "I cannot concentrate when the TV is on.",
+     "en_th": "ฉันไม่มีสมาธิเวลาเปิดทีวี",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"50\" r=\"24\" fill=\"#3fa7f5\"/><circle cx=\"50\" cy=\"50\" r=\"10\" fill=\"#e23b3b\"/><path d=\"M50 2v16M50 82v16M2 50h16M82 50h16\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "rely on",
+     "head": "trust",
+     "th": "ไว้ใจ, เชื่อใจ",
+     "alts": [
+      "have faith in"
+     ],
+     "en": "You can always rely on me.",
+     "en_th": "เธอไว้ใจฉันได้เสมอ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 44h18l14-8h18l10 10\" stroke-width=\"5\"/><rect x=\"2\" y=\"38\" width=\"10\" height=\"26\" fill=\"#3fa7f5\"/><rect x=\"88\" y=\"38\" width=\"10\" height=\"26\" fill=\"#f2683a\"/><path d=\"M22 64l12 10c4 4 10 4 14 0l22-20c4-4 0-10-4-8L52 56l-6-6-14 10h-10z\" fill=\"#ffc928\"/><path d=\"M88 46H72L56 62\" stroke-width=\"5\"/><path d=\"M50 24v-10M36 28l-4-8M64 28l4-8\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "GIVE & GET",
+   "title": "Synonyms: give & get",
+   "title_th": "คำเหมือน: ให้และรับ",
+   "words": [
+    {
+     "word": "provide",
+     "head": "give",
+     "th": "ให้, จัดหาให้",
+     "alts": [
+      "supply",
+      "offer"
+     ],
+     "en": "The school will provide free lunch.",
+     "en_th": "โรงเรียนจะจัดอาหารกลางวันฟรีให้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 28h36v30H32zM28 18h44v11H28z\" fill=\"#ef5a78\"/><path d=\"M50 18v40\" fill=\"none\" stroke=\"#ffc928\"/><path d=\"M50 18c-6-12-18-6-8 0M50 18c6-12 18-6 8 0\" fill=\"none\"/><path d=\"M8 88V70c20-6 40 2 50 6h22c8 0 8 8 0 10l-30 8H8\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "receive",
+     "head": "get",
+     "th": "ได้รับ",
+     "alts": [
+      "obtain"
+     ],
+     "en": "Did you receive my letter?",
+     "en_th": "เธอได้รับจดหมายของฉันไหม",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"40\" width=\"72\" height=\"48\" rx=\"3\" fill=\"#ffffff\"/><path d=\"M14 42l36 28 36-28\" fill=\"none\"/><path d=\"M50 4v28M42 24l8 8 8-8\"/></svg>"
+    },
+    {
+     "word": "purchase",
+     "head": "buy",
+     "th": "ซื้อ",
+     "alts": [
+      "acquire"
+     ],
+     "en": "I want to purchase a new bike.",
+     "en_th": "ฉันอยากซื้อจักรยานคันใหม่",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 16h14l12 48h44l12-34H26\" fill=\"none\"/><path d=\"M26 30h62L76 64H34z\" fill=\"#ffc928\"/><circle cx=\"38\" cy=\"80\" r=\"7\" fill=\"#ffffff\"/><circle cx=\"70\" cy=\"80\" r=\"7\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "gain",
+     "head": "earn",
+     "th": "ได้มา, หามาได้",
+     "alts": [
+      "be paid"
+     ],
+     "en": "You can gain respect by working hard.",
+     "en_th": "เธอได้รับความนับถือได้ด้วยการทำงานหนัก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"30\" cy=\"76\" r=\"14\" fill=\"#ffc928\"/><circle cx=\"30\" cy=\"76\" r=\"8.4\"/><circle cx=\"30\" cy=\"60\" r=\"14\" fill=\"#ffc928\"/><circle cx=\"30\" cy=\"60\" r=\"8.4\"/><circle cx=\"30\" cy=\"44\" r=\"14\" fill=\"#ffc928\"/><circle cx=\"30\" cy=\"44\" r=\"8.4\"/><circle cx=\"68\" cy=\"76\" r=\"14\" fill=\"#ffc928\"/><circle cx=\"68\" cy=\"76\" r=\"8.4\"/><circle cx=\"68\" cy=\"60\" r=\"14\" fill=\"#ffc928\"/><circle cx=\"68\" cy=\"60\" r=\"8.4\"/><path d=\"M68 40v-28M60 20l8-8 8 8\"/></svg>"
+    },
+    {
+     "word": "fetch",
+     "head": "bring",
+     "th": "ไปเอามา, นำมา",
+     "en": "Please fetch the books from the shelf.",
+     "en_th": "ช่วยไปเอาหนังสือจากชั้นมาหน่อย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"20\" r=\"7\" fill=\"#ffc928\"/><path d=\"M32 27v23M32 34l26 4M32 34l26 4M32 50l-12 16M32 50l12 16\"/><rect x=\"56\" y=\"34\" width=\"30\" height=\"9\" rx=\"3\" fill=\"#e23b3b\"/><rect x=\"58\" y=\"25\" width=\"26\" height=\"9\" rx=\"3\" fill=\"#3fa7f5\"/><rect x=\"56\" y=\"16\" width=\"30\" height=\"9\" rx=\"3\" fill=\"#23915a\"/><path d=\"M70 78h20M82 70l8 8-8 8\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "retain",
+     "head": "keep",
+     "th": "เก็บรักษา, รักษาไว้",
+     "alts": [
+      "maintain",
+      "preserve"
+     ],
+     "en": "Please retain your ticket until the end.",
+     "en_th": "กรุณาเก็บตั๋วไว้จนจบงาน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"34\" width=\"76\" height=\"52\" rx=\"6\" fill=\"#b07a4a\"/><path d=\"M12 52h76\" fill=\"none\"/><rect x=\"42\" y=\"44\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#ffc928\"/><path d=\"M12 40c0-26 76-26 76 0\" fill=\"#b07a4a\"/></svg>"
+    },
+    {
+     "word": "collect",
+     "head": "gather",
+     "th": "รวบรวม, รวมตัว",
+     "alts": [
+      "assemble"
+     ],
+     "en": "Please collect all the papers.",
+     "en_th": "ช่วยรวบรวมกระดาษทั้งหมดด้วย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"34\" r=\"7\"/><path d=\"M24 41v23M24 48l10 10M24 48l-8 12M24 64l-8 18M24 64l8 18\"/><circle cx=\"50\" cy=\"30\" r=\"7\" fill=\"#ffc928\"/><path d=\"M50 37v23M50 44l-10 12M50 44l10 12M50 60l-8 18M50 60l8 18\"/><circle cx=\"76\" cy=\"34\" r=\"7\"/><path d=\"M76 41v23M76 48l-10 10M76 48l8 12M76 64l-8 18M76 64l8 18\"/><path d=\"M50 14c-4-8-14-2-6 4l6 4 6-4c8-6-2-12-6-4z\" fill=\"#ef5a78\"/></svg>"
+    },
+    {
+     "word": "discover",
+     "head": "find",
+     "th": "ค้นพบ, หาเจอ",
+     "alts": [
+      "locate",
+      "uncover"
+     ],
+     "en": "They hope to discover a hidden treasure.",
+     "en_th": "พวกเขาหวังว่าจะค้นพบสมบัติที่ซ่อนอยู่",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 54h56v32H10z\" fill=\"#b07a4a\"/><path d=\"M10 54c0-26 56-26 56 0z\" fill=\"#b07a4a\"/><circle cx=\"26\" cy=\"50\" r=\"7\" fill=\"#ffc928\"/><circle cx=\"26\" cy=\"50\" r=\"4.2\"/><circle cx=\"42\" cy=\"48\" r=\"7\" fill=\"#ffc928\"/><circle cx=\"42\" cy=\"48\" r=\"4.2\"/><circle cx=\"54\" cy=\"51\" r=\"6\" fill=\"#ffc928\"/><circle cx=\"54\" cy=\"51\" r=\"3.5999999999999996\"/><circle cx=\"70\" cy=\"26\" r=\"14\" fill=\"#3fa7f5\"/><path d=\"M79.8 35.8l16 16\" fill=\"none\" stroke-width=\"7\"/></svg>"
+    },
+    {
+     "word": "misplace",
+     "head": "lose",
+     "th": "ทำหาย",
+     "en": "I always misplace my glasses.",
+     "en_th": "ฉันทำแว่นตาหายประจำ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"26\" cy=\"46\" r=\"14\" fill=\"none\"/><circle cx=\"26\" cy=\"46\" r=\"5\" fill=\"none\"/><path d=\"M40 46h36M64 46v12M74 46v10\" fill=\"none\" stroke-width=\"6\"/><path transform=\"translate(80 18) scale(1)\" d=\"M-6-6c0-8 12-8 12 0 0 6-6 6-6 12M0 14v1\"/><path transform=\"translate(52 80) scale(0.8)\" d=\"M-6-6c0-8 12-8 12 0 0 6-6 6-6 12M0 14v1\"/></svg>"
+    },
+    {
+     "word": "settle",
+     "head": "pay",
+     "th": "จ่ายเงิน, ชำระ",
+     "alts": [
+      "cover the cost"
+     ],
+     "en": "Can we settle the bill, please?",
+     "en_th": "ขอชำระค่าอาหารหน่อยครับ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"26\" width=\"64\" height=\"34\" rx=\"3\" fill=\"#23915a\"/><circle cx=\"50\" cy=\"43\" r=\"10\" fill=\"#ffffff\"/><path d=\"M50 37v12\" fill=\"none\"/><path d=\"M4 92V74l24-12h34c6 0 6 8 0 10H44\" fill=\"#ffc928\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "HELPING",
+   "title": "Synonyms: helping",
+   "title_th": "คำเหมือน: การช่วยเหลือ",
+   "words": [
+    {
+     "word": "assist",
+     "head": "help",
+     "th": "ช่วยเหลือ",
+     "alts": [
+      "support",
+      "aid",
+      "back"
+     ],
+     "en": "Could you assist me with this box?",
+     "en_th": "ช่วยฉันยกกล่องนี้หน่อยได้ไหม",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"20\" cy=\"30\" r=\"7\" fill=\"#ffc928\"/><path d=\"M20 37v23M20 44l12 14M20 44l12 14M20 60l-8 18M20 60l8 18\"/><circle cx=\"80\" cy=\"30\" r=\"7\"/><path d=\"M80 37v23M80 44l-12 14M80 44l-12 14M80 60l-8 18M80 60l8 18\"/><rect x=\"35\" y=\"50\" width=\"30\" height=\"26\" rx=\"3\" fill=\"#f2683a\"/><path d=\"M35 59h30M50.0 50v9\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "motivate",
+     "head": "encourage",
+     "th": "ให้กำลังใจ, กระตุ้น",
+     "alts": [
+      "inspire"
+     ],
+     "en": "Good teachers motivate their students.",
+     "en_th": "ครูที่ดีกระตุ้นนักเรียนให้มีกำลังใจ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"70\" cy=\"34\" r=\"7\" fill=\"#ffc928\"/><path d=\"M70 41v23M70 48l-14 -14M70 48l14 -14M70 64l-8 18M70 64l8 18\"/><path d=\"M8 40l26-14v36L8 50z\" fill=\"#e23b3b\"/><path d=\"M42 34l8-4M44 44h8M42 54l8 4\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "rescue",
+     "head": "save",
+     "th": "ช่วยชีวิต",
+     "en": "The lifeguard swam out to rescue the boy.",
+     "en_th": "เจ้าหน้าที่ว่ายน้ำออกไปช่วยเด็กชาย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"46\" r=\"34\" fill=\"#e23b3b\"/><circle cx=\"50\" cy=\"46\" r=\"15\" fill=\"#ffffff\"/><path d=\"M50 12v19M50 61v19M16 46h19M65 46h19\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"9\"/><path d=\"M4 90c8-6 14 6 22 0s14 6 22 0 14 6 22 0 14 6 24 0\" fill=\"none\" stroke=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "instruct",
+     "head": "teach",
+     "th": "สอน",
+     "alts": [
+      "educate"
+     ],
+     "en": "She will instruct us on how to swim.",
+     "en_th": "เธอจะสอนวิธีว่ายน้ำให้พวกเรา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"34\" y=\"10\" width=\"60\" height=\"42\" rx=\"3\" fill=\"#23915a\"/><path d=\"M44 24h26M44 36h38\" fill=\"none\" stroke=\"#ffffff\"/><circle cx=\"18\" cy=\"32\" r=\"7\" fill=\"#ffc928\"/><path d=\"M18 39v23M18 46l20 -10M18 46l-8 12M18 62l-8 18M18 62l8 18\"/></svg>"
+    },
+    {
+     "word": "permit",
+     "head": "allow",
+     "th": "อนุญาต",
+     "alts": [
+      "let"
+     ],
+     "en": "Do they permit dogs in this park?",
+     "en_th": "สวนนี้อนุญาตให้พาหมาเข้าไหม",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"20\" y=\"16\" width=\"60\" height=\"74\" rx=\"5\" fill=\"#ffffff\"/><rect x=\"36\" y=\"8\" width=\"28\" height=\"16\" rx=\"3\" fill=\"#b07a4a\"/><path d=\"M32 40h36M32 52h22\" fill=\"none\"/><circle cx=\"66\" cy=\"72\" r=\"18\" fill=\"#23915a\"/><path d=\"M57 72l7 7 12-14\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "pardon",
+     "head": "forgive",
+     "th": "ให้อภัย, ยกโทษ",
+     "alts": [
+      "excuse"
+     ],
+     "en": "Please pardon me for being late.",
+     "en_th": "ขอโทษที่มาสาย ยกโทษให้ฉันด้วย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"34\" r=\"7\"/><path d=\"M32 41v23M32 48l18 0M32 48l-6 14M32 64l-8 18M32 64l8 18\"/><circle cx=\"68\" cy=\"34\" r=\"7\" fill=\"#ffc928\"/><path d=\"M68 41v23M68 48l-18 0M68 48l6 14M68 64l-8 18M68 64l8 18\"/><path transform=\"translate(50 18) scale(0.8)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/></svg>"
+    },
+    {
+     "word": "console",
+     "head": "comfort",
+     "th": "ปลอบใจ",
+     "alts": [
+      "soothe"
+     ],
+     "en": "I tried to console my crying sister.",
+     "en_th": "ฉันพยายามปลอบน้องสาวที่กำลังร้องไห้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"56\" r=\"20\" fill=\"#ffc928\"/><path d=\"M20.8 51.6q4 3 8 0M35.2 51.6q4 3 8 0M24.0 62.0q8.0 5.6 16.0 0\"/><circle cx=\"70\" cy=\"58\" r=\"18\" fill=\"#3fa7f5\"/><circle cx=\"63.52\" cy=\"54.04\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"76.48\" cy=\"54.04\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M62.8 67.0q7.2 -7.2 14.4 0\"/><path d=\"M14 92c20-14 50-14 70-2\" fill=\"none\" stroke=\"#ffc928\" stroke-width=\"7\"/><path d=\"M80 64c-3 5-3 8 0 8s3-3 0-8z\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "greet",
+     "head": "welcome",
+     "th": "ต้อนรับ, ทักทาย",
+     "alts": [
+      "receive warmly"
+     ],
+     "en": "We stood at the door to greet our guests.",
+     "en_th": "พวกเรายืนต้อนรับแขกที่ประตู",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"18\" width=\"34\" height=\"72\" rx=\"3\" fill=\"#23915a\"/><circle cx=\"37\" cy=\"54.0\" r=\"2\" fill=\"#2d2a5a\"/><circle cx=\"68\" cy=\"30\" r=\"7\" fill=\"#ffc928\"/><path d=\"M68 37v23M68 44l-16 -8M68 44l16 -8M68 60l-8 18M68 60l8 18\"/><path d=\"M4 90h92\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "appreciate",
+     "head": "thank",
+     "th": "ขอบคุณ, ซาบซึ้งในสิ่งที่ทำให้",
+     "alts": [
+      "be grateful to"
+     ],
+     "en": "I really appreciate your help.",
+     "en_th": "ฉันซาบซึ้งในความช่วยเหลือของเธอจริง ๆ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 90V52\" fill=\"none\" stroke=\"#23915a\"/><circle cx=\"34\" cy=\"28\" r=\"9\" fill=\"#ef5a78\"/><circle cx=\"50\" cy=\"20\" r=\"9\" fill=\"#ef5a78\"/><circle cx=\"66\" cy=\"28\" r=\"9\" fill=\"#ef5a78\"/><circle cx=\"42\" cy=\"42\" r=\"9\" fill=\"#ef5a78\"/><circle cx=\"58\" cy=\"42\" r=\"9\" fill=\"#ef5a78\"/><path d=\"M34 52h32l-10 38H44z\" fill=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "collaborate",
+     "head": "cooperate",
+     "th": "ร่วมมือกัน",
+     "alts": [
+      "work together"
+     ],
+     "en": "The two schools will collaborate on this project.",
+     "en_th": "สองโรงเรียนจะร่วมมือกันทำโครงการนี้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"36\" cy=\"40\" r=\"22\" fill=\"#3fa7f5\"/><circle cx=\"36\" cy=\"40\" r=\"8\" fill=\"#ffffff\"/><circle cx=\"68\" cy=\"66\" r=\"18\" fill=\"#ffc928\"/><circle cx=\"68\" cy=\"66\" r=\"6\" fill=\"#ffffff\"/><path d=\"M36 18v-7\" transform=\"rotate(0 36 40)\"/><path d=\"M36 18v-7\" transform=\"rotate(45 36 40)\"/><path d=\"M36 18v-7\" transform=\"rotate(90 36 40)\"/><path d=\"M36 18v-7\" transform=\"rotate(135 36 40)\"/><path d=\"M36 18v-7\" transform=\"rotate(180 36 40)\"/><path d=\"M36 18v-7\" transform=\"rotate(225 36 40)\"/><path d=\"M36 18v-7\" transform=\"rotate(270 36 40)\"/><path d=\"M36 18v-7\" transform=\"rotate(315 36 40)\"/><path d=\"M68 48v-6\" transform=\"rotate(20 68 66)\"/><path d=\"M68 48v-6\" transform=\"rotate(65 68 66)\"/><path d=\"M68 48v-6\" transform=\"rotate(110 68 66)\"/><path d=\"M68 48v-6\" transform=\"rotate(155 68 66)\"/><path d=\"M68 48v-6\" transform=\"rotate(200 68 66)\"/><path d=\"M68 48v-6\" transform=\"rotate(245 68 66)\"/><path d=\"M68 48v-6\" transform=\"rotate(290 68 66)\"/><path d=\"M68 48v-6\" transform=\"rotate(335 68 66)\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "MAKE & CHANGE",
+   "title": "Synonyms: make & change",
+   "title_th": "คำเหมือน: สร้างและเปลี่ยน",
+   "words": [
+    {
+     "word": "create",
+     "head": "make",
+     "th": "ทำ, สร้างสรรค์",
+     "alts": [
+      "produce"
+     ],
+     "en": "Artists create beautiful paintings.",
+     "en_th": "ศิลปินสร้างสรรค์ภาพวาดสวย ๆ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M46 18c26 0 42 14 42 32 0 14-12 14-20 14-10 0-6 10-10 16-4 8-54 4-54-30 0-20 18-32 42-32z\" fill=\"#b07a4a\"/><circle cx=\"30\" cy=\"40\" r=\"6\" fill=\"#e23b3b\"/><circle cx=\"48\" cy=\"32\" r=\"6\" fill=\"#ffc928\"/><circle cx=\"66\" cy=\"40\" r=\"6\" fill=\"#3fa7f5\"/><circle cx=\"26\" cy=\"58\" r=\"6\" fill=\"#23915a\"/></svg>"
+    },
+    {
+     "word": "construct",
+     "head": "build",
+     "th": "ก่อสร้าง",
+     "alts": [
+      "erect"
+     ],
+     "en": "They plan to construct a new bridge.",
+     "en_th": "พวกเขาวางแผนจะสร้างสะพานใหม่",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 90V14h56M24 14L10 26h14M66 14v22\" fill=\"none\" stroke-width=\"5\"/><rect x=\"54\" y=\"36\" width=\"24\" height=\"20\" rx=\"3\" fill=\"#ffc928\"/><path d=\"M54 45h24M66.0 36v9\" fill=\"none\"/><rect x=\"44\" y=\"70\" width=\"46\" height=\"20\" rx=\"1\" fill=\"#f2683a\"/><path d=\"M44 80h46M60 70v10M74 80v10\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "alter",
+     "head": "change",
+     "th": "เปลี่ยนแปลง, ปรับ",
+     "alts": [
+      "modify",
+      "transform"
+     ],
+     "en": "We had to alter our plan.",
+     "en_th": "พวกเราต้องปรับแผน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"26\" cy=\"62\" r=\"18\" fill=\"#e23b3b\"/><rect x=\"58\" y=\"44\" width=\"34\" height=\"34\" rx=\"3\" fill=\"#3fa7f5\"/><path d=\"M26 34c8-20 36-22 48-4M66 28l9 4 3-10\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "enhance",
+     "head": "improve",
+     "th": "ปรับปรุงให้ดีขึ้น",
+     "alts": [
+      "develop",
+      "get better at"
+     ],
+     "en": "Reading every day will enhance your English.",
+     "en_th": "การอ่านทุกวันจะช่วยให้ภาษาอังกฤษดีขึ้น",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"70\" width=\"14\" height=\"20\" rx=\"1\" fill=\"#f2683a\"/><rect x=\"32\" y=\"54\" width=\"14\" height=\"36\" rx=\"1\" fill=\"#ffc928\"/><rect x=\"52\" y=\"38\" width=\"14\" height=\"52\" rx=\"1\" fill=\"#3fa7f5\"/><rect x=\"72\" y=\"22\" width=\"14\" height=\"68\" rx=\"1\" fill=\"#23915a\"/><path d=\"M8 58L62 10M48 8h16v16\" fill=\"none\" stroke=\"#e23b3b\"/></svg>"
+    },
+    {
+     "word": "lift",
+     "head": "raise",
+     "th": "ยกขึ้น",
+     "alts": [
+      "elevate"
+     ],
+     "en": "Can you lift this heavy bag?",
+     "en_th": "เธอยกกระเป๋าหนักใบนี้ไหวไหม",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"40\" r=\"7\" fill=\"#ffc928\"/><path d=\"M50 47v23M50 54l-18 -22M50 54l18 -22M50 70l-10 18M50 70l10 18\"/><rect x=\"30\" y=\"8\" width=\"40\" height=\"22\" rx=\"3\" fill=\"#f2683a\"/><path d=\"M30 17h40M50.0 8v9\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "grow",
+     "head": "increase",
+     "th": "เพิ่มขึ้น",
+     "alts": [
+      "go up",
+      "rise"
+     ],
+     "en": "The number of students will grow next year.",
+     "en_th": "จำนวนนักเรียนจะเพิ่มขึ้นในปีหน้า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"82\" r=\"9\" fill=\"#ffc928\"/><circle cx=\"18\" cy=\"82\" r=\"5.3999999999999995\"/><circle cx=\"44\" cy=\"82\" r=\"9\" fill=\"#ffc928\"/><circle cx=\"44\" cy=\"82\" r=\"5.3999999999999995\"/><circle cx=\"44\" cy=\"66\" r=\"9\" fill=\"#ffc928\"/><circle cx=\"44\" cy=\"66\" r=\"5.3999999999999995\"/><circle cx=\"70\" cy=\"82\" r=\"9\" fill=\"#ffc928\"/><circle cx=\"70\" cy=\"82\" r=\"5.3999999999999995\"/><circle cx=\"70\" cy=\"66\" r=\"9\" fill=\"#ffc928\"/><circle cx=\"70\" cy=\"66\" r=\"5.3999999999999995\"/><circle cx=\"70\" cy=\"50\" r=\"9\" fill=\"#ffc928\"/><circle cx=\"70\" cy=\"50\" r=\"5.3999999999999995\"/><circle cx=\"70\" cy=\"34\" r=\"9\" fill=\"#ffc928\"/><circle cx=\"70\" cy=\"34\" r=\"5.3999999999999995\"/><path d=\"M90 86v-70M82 24l8-8 8 8\"/></svg>"
+    },
+    {
+     "word": "decrease",
+     "head": "reduce",
+     "th": "ลดลง",
+     "alts": [
+      "lessen",
+      "cut down on"
+     ],
+     "en": "We should decrease the amount of plastic we use.",
+     "en_th": "เราควรลดปริมาณพลาสติกที่ใช้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"22\" width=\"14\" height=\"68\" rx=\"1\" fill=\"#f2683a\"/><rect x=\"32\" y=\"38\" width=\"14\" height=\"52\" rx=\"1\" fill=\"#ffc928\"/><rect x=\"52\" y=\"54\" width=\"14\" height=\"36\" rx=\"1\" fill=\"#3fa7f5\"/><rect x=\"72\" y=\"70\" width=\"14\" height=\"20\" rx=\"1\" fill=\"#23915a\"/><path d=\"M30 10l54 46M84 40v16H68\" fill=\"none\" stroke=\"#e23b3b\"/></svg>"
+    },
+    {
+     "word": "merge",
+     "head": "combine",
+     "th": "รวมเข้าด้วยกัน",
+     "alts": [
+      "join",
+      "blend"
+     ],
+     "en": "The two small schools will merge next year.",
+     "en_th": "โรงเรียนเล็กสองแห่งจะรวมกันในปีหน้า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 20c20 0 24 30 42 30M8 80c20 0 24-30 42-30\" fill=\"none\" stroke-width=\"6\"/><path d=\"M50 50h38M76 38l12 12-12 12\" fill=\"none\" stroke=\"#23915a\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"20\" r=\"7\" fill=\"#e23b3b\"/><circle cx=\"10\" cy=\"80\" r=\"7\" fill=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "divide",
+     "head": "separate",
+     "th": "แยก, แบ่ง",
+     "alts": [
+      "split"
+     ],
+     "en": "Please divide the cake into eight pieces.",
+     "en_th": "ช่วยแบ่งเค้กเป็นแปดชิ้น",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M44 54L44 20A34 34 0 1 0 74 70z\" fill=\"#ffc928\"/><path d=\"M28 40c4 2 8 2 12 0M22 62c4 2 8 2 12 0M44 78c4 2 8 2 12 0\"/><path d=\"M58 44V12a32 32 0 0 1 28 46z\" fill=\"#f2683a\"/><path d=\"M66 30c4 2 8 2 10 0\"/></svg>"
+    },
+    {
+     "word": "organize",
+     "head": "arrange",
+     "th": "จัดระเบียบ, จัดเรียง",
+     "alts": [
+      "sort",
+      "put in order"
+     ],
+     "en": "Please organize your books by size.",
+     "en_th": "ช่วยจัดเรียงหนังสือตามขนาด",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"62\" width=\"14\" height=\"24\" rx=\"1\" fill=\"#e23b3b\"/><rect x=\"28\" y=\"50\" width=\"14\" height=\"36\" rx=\"1\" fill=\"#f2683a\"/><rect x=\"46\" y=\"38\" width=\"14\" height=\"48\" rx=\"1\" fill=\"#ffc928\"/><rect x=\"64\" y=\"26\" width=\"14\" height=\"60\" rx=\"1\" fill=\"#23915a\"/><path d=\"M4 88h92\" fill=\"none\"/><path d=\"M10 40l36-30M34 10h12v12\" fill=\"none\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "BREAK & LOSE",
+   "title": "Synonyms: break & lose",
+   "title_th": "คำเหมือน: ทำลายและเสียไป",
+   "words": [
+    {
+     "word": "smash",
+     "head": "break",
+     "th": "ทำแตก",
+     "alts": [
+      "shatter",
+      "fracture"
+     ],
+     "en": "Be careful not to smash the vase.",
+     "en_th": "ระวังอย่าทำแจกันแตก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 10h32l-6 16c14 8 16 24 12 36L50 50 40 66 24 54c0-12 4-22 16-28z\" fill=\"#3fa7f5\"/><path d=\"M22 74l16-6 4 16-18 4zM54 70l18 4-8 16-14-6zM78 80l12 2-4 8z\" fill=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "ruin",
+     "head": "destroy",
+     "th": "ทำลาย",
+     "alts": [
+      "demolish",
+      "wreck"
+     ],
+     "en": "The storm could ruin the crops.",
+     "en_th": "พายุอาจทำลายพืชผล",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 88h84\" fill=\"none\"/><path d=\"M14 88V54l16 8 8-18 14 12 10-6v38z\" fill=\"#f2683a\"/><path d=\"M50 4l-10 20h14l-8 18\" fill=\"none\" stroke=\"#ffc928\" stroke-width=\"6\"/><path d=\"M70 88l18-30M78 70l12 8\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "harm",
+     "head": "damage",
+     "th": "ทำให้เสียหาย, เป็นอันตรายต่อ",
+     "alts": [
+      "spoil"
+     ],
+     "en": "Too much sun can harm your skin.",
+     "en_th": "แดดแรงเกินไปทำร้ายผิวได้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M26 54l8-14c2-3 4-4 8-4h20c4 0 6 2 8 4l8 14 6 2v14H20V56z\" fill=\"#e23b3b\"/><circle cx=\"36\" cy=\"71\" r=\"6\" fill=\"#ffffff\"/><circle cx=\"68\" cy=\"71\" r=\"6\" fill=\"#ffffff\"/><path d=\"M66 34l10-12M74 42l14-6M58 28l2-14\" fill=\"none\" stroke=\"#f2683a\"/><path d=\"M58 44l-8 8 8 6\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "injure",
+     "head": "hurt",
+     "th": "ทำให้บาดเจ็บ",
+     "alts": [
+      "wound"
+     ],
+     "en": "Did you injure your knee in the game?",
+     "en_th": "เธอเจ็บเข่าตอนแข่งหรือเปล่า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(-35 50 50)\"><rect x=\"8\" y=\"34\" width=\"84\" height=\"32\" rx=\"16\" fill=\"#ffc928\"/><rect x=\"34\" y=\"34\" width=\"32\" height=\"32\" rx=\"1\" fill=\"#ffffff\"/></g><circle cx=\"46\" cy=\"50\" r=\"2\" fill=\"#2d2a5a\"/><circle cx=\"54\" cy=\"50\" r=\"2\" fill=\"#2d2a5a\"/><circle cx=\"50\" cy=\"44\" r=\"2\" fill=\"#2d2a5a\"/><circle cx=\"50\" cy=\"57\" r=\"2\" fill=\"#2d2a5a\"/></svg>"
+    },
+    {
+     "word": "rip",
+     "head": "tear",
+     "th": "ฉีก",
+     "en": "Do not rip the paper.",
+     "en_th": "อย่าฉีกกระดาษนะ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 18h34l-6 12 8 10-8 12 8 12-6 18H8z\" fill=\"#ffffff\"/><path d=\"M58 14h34v68H52l6-18-8-12 8-12-8-10z\" fill=\"#ffffff\"/><path d=\"M16 32h12M16 46h14M66 32h16M68 46h14\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "eliminate",
+     "head": "remove",
+     "th": "เอาออก, กำจัด",
+     "alts": [
+      "take away",
+      "get rid of"
+     ],
+     "en": "This soap will eliminate the smell.",
+     "en_th": "สบู่นี้จะกำจัดกลิ่น",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 34h52l-6 56H30z\" fill=\"#b8b5c9\"/><path d=\"M16 34h68M40 34v-8h20v8M42 46v32M58 46v32\" fill=\"none\"/><path d=\"M50 2v14M44 10l6 6 6-6\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "desert",
+     "head": "abandon",
+     "th": "ทอดทิ้ง, ละทิ้ง",
+     "alts": [
+      "leave behind"
+     ],
+     "en": "A good friend will never desert you.",
+     "en_th": "เพื่อนที่ดีจะไม่มีวันทอดทิ้งเธอ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 56l20-16 20 16v26H4z\" fill=\"#b8b5c9\"/><path d=\"M19 82v-12h10v12\" fill=\"none\"/><path d=\"M10 60l8 8M18 60l-8 8\" fill=\"none\" stroke=\"#e23b3b\"/><circle cx=\"74\" cy=\"30\" r=\"7\" fill=\"#ffc928\"/><path d=\"M74 37v23M74 44l-8 12M74 44l10 10M74 60l-10 18M74 60l12 16\"/><path d=\"M56 90h40\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "squander",
+     "head": "waste",
+     "th": "ใช้อย่างสิ้นเปลือง",
+     "alts": [
+      "throw away"
+     ],
+     "en": "Do not squander your money on toys.",
+     "en_th": "อย่าใช้เงินสิ้นเปลืองกับของเล่น",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 50h40l-6 42H36z\" fill=\"#b8b5c9\"/><path d=\"M24 50h52\" fill=\"none\"/><circle cx=\"36\" cy=\"30\" r=\"8\" fill=\"#ffc928\"/><circle cx=\"36\" cy=\"30\" r=\"4.8\"/><circle cx=\"58\" cy=\"18\" r=\"8\" fill=\"#ffc928\"/><circle cx=\"58\" cy=\"18\" r=\"4.8\"/><circle cx=\"66\" cy=\"38\" r=\"7\" fill=\"#ffc928\"/><circle cx=\"66\" cy=\"38\" r=\"4.2\"/><path d=\"M20 10l6 8M80 12l-6 6\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "substitute",
+     "head": "replace",
+     "th": "ใช้แทน, เปลี่ยนแทน",
+     "alts": [
+      "swap"
+     ],
+     "en": "You can substitute honey for sugar.",
+     "en_th": "เธอใช้น้ำผึ้งแทนน้ำตาลได้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 40h34v18a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14zM40 45c12 0 12 16 0 16\" fill=\"#e23b3b\"/><rect x=\"64\" y=\"36\" width=\"26\" height=\"34\" rx=\"3\" fill=\"#3fa7f5\"/><path d=\"M28 24c12-14 32-14 44 0M64 22l9 3 2-10M72 82c-12 12-32 12-44 0M36 84l-9-3-2 10\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "puzzle",
+     "head": "confuse",
+     "th": "ทำให้งง",
+     "alts": [
+      "bewilder"
+     ],
+     "en": "The last question may puzzle some students.",
+     "en_th": "ข้อสุดท้ายอาจทำให้นักเรียนบางคนงง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"62\" r=\"28\" fill=\"#ffc928\"/><circle cx=\"39.92\" cy=\"55.84\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"60.08\" cy=\"55.84\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M38.8 73.2h22.400000000000002\"/><path transform=\"translate(20 20) scale(0.8)\" d=\"M-6-6c0-8 12-8 12 0 0 6-6 6-6 12M0 14v1\"/><path transform=\"translate(50 12) scale(0.9)\" d=\"M-6-6c0-8 12-8 12 0 0 6-6 6-6 12M0 14v1\"/><path transform=\"translate(80 20) scale(0.8)\" d=\"M-6-6c0-8 12-8 12 0 0 6-6 6-6 12M0 14v1\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "MOVING",
+   "title": "Synonyms: moving",
+   "title_th": "คำเหมือน: การเคลื่อนไหว",
+   "words": [
+    {
+     "word": "shift",
+     "head": "move",
+     "th": "ขยับ, ย้าย",
+     "en": "Please shift the chair to the left.",
+     "en_th": "ช่วยขยับเก้าอี้ไปทางซ้าย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16h8v30h26v10H50z\" fill=\"#f2683a\"/><path d=\"M52 56v32M82 56v32\" fill=\"none\"/><path d=\"M40 52h-32M16 44l-8 8 8 8\"/></svg>"
+    },
+    {
+     "word": "stroll",
+     "head": "walk",
+     "th": "เดิน",
+     "alts": [
+      "wander"
+     ],
+     "en": "We like to stroll along the beach.",
+     "en_th": "พวกเราชอบเดินเล่นริมหาด",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"34\" cy=\"22\" r=\"7\" fill=\"#ffc928\"/><path d=\"M34 29v23M34 36l-8 14M34 36l10 12M34 52l-12 18M34 52l12 18\"/><circle cx=\"58\" cy=\"22\" r=\"7\"/><path d=\"M58 29v23M58 36l-10 12M58 36l8 14M58 52l-12 18M58 52l12 18\"/><path d=\"M4 84h92\" fill=\"none\" stroke=\"#ffc928\" stroke-width=\"6\"/><circle cx=\"84\" cy=\"20\" r=\"8\" fill=\"#ffc928\"/><path d=\"M84 3v5M84 32v5M67 20h5M96 20h5M72 8l3 3M96 8l-3 3\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "depart",
+     "head": "leave",
+     "th": "ออกเดินทาง, ออกจาก",
+     "alts": [
+      "exit"
+     ],
+     "en": "The train will depart at six.",
+     "en_th": "รถไฟจะออกตอนหกโมง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"20\" width=\"54\" height=\"50\" rx=\"10\" fill=\"#23915a\"/><rect x=\"18\" y=\"30\" width=\"14\" height=\"16\" rx=\"2\" fill=\"#ffffff\"/><rect x=\"38\" y=\"30\" width=\"14\" height=\"16\" rx=\"2\" fill=\"#ffffff\"/><circle cx=\"22\" cy=\"78\" r=\"6\" fill=\"#ffffff\"/><circle cx=\"48\" cy=\"78\" r=\"6\" fill=\"#ffffff\"/><path d=\"M2 88h92\" fill=\"none\"/><path d=\"M70 46h24M86 38l8 8-8 8\"/></svg>"
+    },
+    {
+     "word": "reach",
+     "head": "arrive at",
+     "th": "มาถึง",
+     "alts": [
+      "get to"
+     ],
+     "en": "We will reach the airport at noon.",
+     "en_th": "พวกเราจะถึงสนามบินตอนเที่ยง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 10c16 0 26 12 26 26 0 18-26 44-26 44S24 54 24 36c0-14 10-26 26-26z\" fill=\"#e23b3b\"/><circle cx=\"50\" cy=\"36\" r=\"9\" fill=\"#ffffff\"/><path d=\"M20 90h60\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "place",
+     "head": "put",
+     "th": "วาง",
+     "alts": [
+      "set",
+      "lay"
+     ],
+     "en": "Please place the book on the table.",
+     "en_th": "กรุณาวางหนังสือบนโต๊ะ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 62h80M20 62v30M80 62v30\" fill=\"none\" stroke-width=\"6\"/><rect x=\"32\" y=\"48\" width=\"36\" height=\"12\" rx=\"2\" fill=\"#3fa7f5\"/><path d=\"M50 8v30M42 30l8 8 8-8\"/></svg>"
+    },
+    {
+     "word": "unfold",
+     "head": "open",
+     "th": "เปิด, กางออก",
+     "alts": [
+      "spread out"
+     ],
+     "en": "She will unfold the map on the desk.",
+     "en_th": "เธอจะกางแผนที่บนโต๊ะ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 24l28-8 28 8 28-8v60l-28 8-28-8-28 8z\" fill=\"#23915a\"/><path d=\"M36 16v60M64 24v60\" fill=\"none\"/><path d=\"M20 58c10-20 30 0 56-20\" fill=\"none\" stroke=\"#e23b3b\"/></svg>"
+    },
+    {
+     "word": "shut",
+     "head": "close",
+     "th": "ปิด",
+     "en": "Please shut the door quietly.",
+     "en_th": "กรุณาปิดประตูเบา ๆ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"28\" y=\"10\" width=\"44\" height=\"80\" rx=\"3\" fill=\"#b07a4a\"/><circle cx=\"65\" cy=\"50.0\" r=\"2\" fill=\"#2d2a5a\"/><path d=\"M8 90h84M8 40h12M12 34l8 6-8 6\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "call on",
+     "head": "visit",
+     "th": "ไปเยี่ยม",
+     "alts": [
+      "drop in on"
+     ],
+     "en": "We will call on our grandparents tomorrow.",
+     "en_th": "พรุ่งนี้พวกเราจะไปเยี่ยมปู่ย่า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 50l20-16 20 16v26H50z\" fill=\"#ffc928\"/><path d=\"M65 76v-12h10v12\" fill=\"none\"/><circle cx=\"22\" cy=\"34\" r=\"7\" fill=\"#ef5a78\"/><path d=\"M22 41v23M22 48l18 4M22 48l-8 12M22 64l-8 18M22 64l8 18\"/><path d=\"M4 82h92\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "evade",
+     "head": "avoid",
+     "th": "หลีกเลี่ยง, หลบ",
+     "alts": [
+      "dodge",
+      "keep away from"
+     ],
+     "en": "He tried to evade the question.",
+     "en_th": "เขาพยายามเลี่ยงคำถาม",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"56\" r=\"14\" fill=\"#b8b5c9\"/><path d=\"M8 90c4-50 28-68 42-66 20 2 32 22 38 48M78 64l10 10 8-12\" fill=\"none\" stroke=\"#23915a\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "vanish",
+     "head": "disappear",
+     "th": "หายไป",
+     "alts": [
+      "fade away"
+     ],
+     "en": "The magician made the rabbit vanish.",
+     "en_th": "นักมายากลทำให้กระต่ายหายไป",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M28 50h44l-6 38H34z\" fill=\"#2d2a5a\"/><ellipse cx=\"50\" cy=\"50\" rx=\"34\" ry=\"7\" fill=\"#2d2a5a\"/><path d=\"M34 78h32\" fill=\"none\" stroke=\"#e23b3b\" stroke-width=\"6\"/><path transform=\"translate(30 24) scale(0.5)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path transform=\"translate(54 14) scale(0.6)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path transform=\"translate(74 28) scale(0.5)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "LOOK & DO",
+   "title": "Synonyms: look & do",
+   "title_th": "คำเหมือน: มองและลงมือทำ",
+   "words": [
+    {
+     "word": "glance",
+     "head": "look",
+     "th": "มอง",
+     "alts": [
+      "gaze",
+      "peek"
+     ],
+     "en": "I saw him glance at his watch.",
+     "en_th": "ฉันเห็นเขาเหลือบมองนาฬิกา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 34c10-14 30-14 40 0-10 14-30 14-40 0z\" fill=\"#ffffff\"/><circle cx=\"26\" cy=\"34\" r=\"6\" fill=\"#2d2a5a\"/><rect x=\"54\" y=\"44\" width=\"40\" height=\"30\" rx=\"3\" fill=\"#23915a\"/><path d=\"M62 54h20M62 64h12M66 74l-4 14M82 74l4 14\"/><path d=\"M36 46l14 8\" stroke-dasharray=\"2 7\"/></svg>"
+    },
+    {
+     "word": "appear",
+     "head": "seem",
+     "th": "ดูเหมือน",
+     "alts": [
+      "look like"
+     ],
+     "en": "You appear tired today.",
+     "en_th": "วันนี้เธอดูเหนื่อยนะ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"48\" y=\"8\" width=\"44\" height=\"66\" rx=\"20\" fill=\"#3fa7f5\"/><circle cx=\"70\" cy=\"40\" r=\"14\" fill=\"#ffc928\"/><circle cx=\"64.96\" cy=\"36.92\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"75.04\" cy=\"36.92\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M64.4 47.0q5.6000000000000005 -5.6000000000000005 11.200000000000001 0\"/><circle cx=\"24\" cy=\"48\" r=\"16\" fill=\"#ffc928\"/><circle cx=\"18.240000000000002\" cy=\"44.48\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"29.759999999999998\" cy=\"44.48\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M17.6 52.0q6.4 6.4 12.8 0\"/><path d=\"M10 92c0-16 6-24 14-24s14 8 14 24M70 74v16\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "observe",
+     "head": "watch",
+     "th": "เฝ้าดู, สังเกต",
+     "alts": [
+      "monitor"
+     ],
+     "en": "Scientists observe animals in the wild.",
+     "en_th": "นักวิทยาศาสตร์เฝ้าสังเกตสัตว์ในป่า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 30h22l6 36H8zM64 30h22l6 36H58z\" fill=\"#2d2a5a\"/><rect x=\"40\" y=\"36\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#b8b5c9\"/><ellipse cx=\"25\" cy=\"68\" rx=\"17\" ry=\"8\" fill=\"#3fa7f5\"/><ellipse cx=\"75\" cy=\"68\" rx=\"17\" ry=\"8\" fill=\"#3fa7f5\"/><path d=\"M16 30v-10h18v10M66 30v-10h18v10\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "spot",
+     "head": "notice",
+     "th": "สังเกตเห็น",
+     "alts": [
+      "detect"
+     ],
+     "en": "Did you spot any mistakes in my work?",
+     "en_th": "เธอสังเกตเห็นข้อผิดในงานฉันไหม",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"10\" width=\"54\" height=\"74\" rx=\"3\" fill=\"#ffffff\"/><path d=\"M18 24h38M18 35h38M18 46h38M18 57h38M18 68h38\" fill=\"none\"/><circle cx=\"60\" cy=\"50\" r=\"17\" fill=\"#ffc928\"/><path d=\"M71.9 61.9l16 16\" fill=\"none\" stroke-width=\"7\"/><path d=\"M60 42v10M60 58v1\" fill=\"none\" stroke=\"#e23b3b\" stroke-width=\"5\"/></svg>"
+    },
+    {
+     "word": "demonstrate",
+     "head": "show",
+     "th": "แสดงให้ดู",
+     "alts": [
+      "display"
+     ],
+     "en": "The teacher will demonstrate the experiment.",
+     "en_th": "ครูจะสาธิตการทดลอง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M38 10h24M43 10v28L20 82c-2 6 0 8 6 8h48c6 0 8-2 6-8L57 38V10\" fill=\"#ffffff\"/><path d=\"M31 62h38l12 22c1 4 0 6-6 6H25c-6 0-7-2-6-6z\" fill=\"#23915a\"/><circle cx=\"48\" cy=\"72\" r=\"3\" fill=\"#ffffff\"/><circle cx=\"58\" cy=\"80\" r=\"3\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "utilize",
+     "head": "use",
+     "th": "ใช้",
+     "alts": [
+      "make use of"
+     ],
+     "en": "We should utilize our time wisely.",
+     "en_th": "เราควรใช้เวลาให้คุ้มค่า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 74l34-34-6-14 14-14 8 2-8 10 4 8 8 4 10-8 2 8-14 14-14-6-34 34z\" fill=\"#b8b5c9\"/><path d=\"M60 60l24 24\" fill=\"none\" stroke=\"#e23b3b\" stroke-width=\"10\"/></svg>"
+    },
+    {
+     "word": "attempt",
+     "head": "try",
+     "th": "พยายาม, ลองทำ",
+     "alts": [
+      "have a go"
+     ],
+     "en": "She will attempt to climb the mountain.",
+     "en_th": "เธอจะพยายามปีนภูเขา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M60 14h30M64 14l4 24h14l4-24\"/><path d=\"M68 38l4-24M82 38l-4-24\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"66\" r=\"18\" fill=\"#f2683a\"/><path d=\"M10 66h36M28 48v36M16 52c8 8 8 20 0 28M40 52c-8 8-8 20 0 28\"/><path d=\"M44 46c6-12 12-18 18-20\" stroke-dasharray=\"2 6\"/></svg>"
+    },
+    {
+     "word": "comply with",
+     "head": "obey",
+     "th": "เชื่อฟัง, ทำตาม",
+     "alts": [
+      "follow"
+     ],
+     "en": "Students must comply with the school rules.",
+     "en_th": "นักเรียนต้องทำตามกฎโรงเรียน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"10\" width=\"46\" height=\"64\" rx=\"3\" fill=\"#ffffff\"/><path d=\"M22 24h30M22 35h30M22 46h30M22 57h30\" fill=\"none\"/><path d=\"M70 92V68c-6-2-6-10 0-10h16c6 0 6 8 2 10\" fill=\"#ffc928\"/><path d=\"M62 34l6 6 12-12\" stroke=\"#23915a\"/><path d=\"M22 82h26\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "disregard",
+     "head": "ignore",
+     "th": "เพิกเฉย, ไม่สนใจ",
+     "alts": [
+      "overlook"
+     ],
+     "en": "Do not disregard the warning signs.",
+     "en_th": "อย่าเพิกเฉยต่อป้ายเตือน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"36\" cy=\"52\" r=\"26\" fill=\"#ffc928\"/><path d=\"M22.64 46.28q4 3 8 0M41.36 46.28q4 3 8 0M25.6 59.8q10.4 7.279999999999999 20.8 0\"/><path d=\"M12 44c-8 0-8 16 0 16M60 44c8 0 8 16 0 16\" fill=\"#ffc928\"/><path d=\"M72 12h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H84l-8 8v-8h-4a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z\" fill=\"#b8b5c9\"/><path d=\"M72 46l12 12M84 46l-12 12\" stroke=\"#e23b3b\"/></svg>"
+    },
+    {
+     "word": "occur",
+     "head": "happen",
+     "th": "เกิดขึ้น",
+     "alts": [
+      "take place"
+     ],
+     "en": "Accidents can occur at any time.",
+     "en_th": "อุบัติเหตุเกิดขึ้นได้ทุกเมื่อ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6l8 24 22-14-8 24 24 6-22 12 14 22-26-6-6 22-12-20-20 14 4-24-24-4 22-12-12-22 24 6z\" fill=\"#ffc928\"/><path d=\"M50 36v18M50 62v1\" fill=\"none\" stroke=\"#e23b3b\" stroke-width=\"7\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "HEART & HOPE",
+   "title": "Synonyms: heart & hope",
+   "title_th": "คำเหมือน: ความต้องการและความรู้สึก",
+   "words": [
+    {
+     "word": "desire",
+     "head": "want",
+     "th": "ต้องการ, ปรารถนา",
+     "alts": [
+      "would like"
+     ],
+     "en": "Most people desire a happy life.",
+     "en_th": "คนส่วนใหญ่ต้องการชีวิตที่มีความสุข",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"28\" cy=\"66\" r=\"22\" fill=\"#ffc928\"/><circle cx=\"20.08\" cy=\"61.16\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"35.92\" cy=\"61.16\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M19.2 71.5q8.8 8.8 17.6 0\"/><rect x=\"46\" y=\"8\" width=\"48\" height=\"42\" rx=\"21.0\" fill=\"#ffffff\"/><circle cx=\"54\" cy=\"56\" r=\"3\"/><circle cx=\"48\" cy=\"64\" r=\"2\"/><rect x=\"58\" y=\"22\" width=\"24\" height=\"18\" rx=\"3\" fill=\"#ef5a78\"/><path d=\"M58 28h24M70 22v18\" fill=\"none\" stroke=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "wish",
+     "head": "hope",
+     "th": "หวัง",
+     "alts": [
+      "dream of"
+     ],
+     "en": "I wish to visit Japan one day.",
+     "en_th": "ฉันหวังว่าจะได้ไปญี่ปุ่นสักวัน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path transform=\"translate(60 28) scale(1.4)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path d=\"M44 40L10 78M36 32L8 60M56 50L30 84\" fill=\"none\" stroke=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "enjoy",
+     "head": "like",
+     "th": "ชอบ",
+     "alts": [
+      "be fond of"
+     ],
+     "en": "I enjoy reading before bed.",
+     "en_th": "ฉันชอบอ่านหนังสือก่อนนอน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 44h18v42H8z\" fill=\"#3fa7f5\"/><path d=\"M26 48l16-14 6-24c10-2 14 6 12 14l-4 14h26c8 0 8 10 4 14l-8 28c-2 4-6 6-10 6H42l-16-6z\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "adore",
+     "head": "love",
+     "th": "รักมาก",
+     "alts": [
+      "cherish"
+     ],
+     "en": "I adore my little cat.",
+     "en_th": "ฉันรักเจ้าแมวน้อยของฉันมาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path transform=\"translate(50 54) scale(2.5)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/><path d=\"M28 40c2-8 8-12 14-12\" fill=\"none\" stroke=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "detest",
+     "head": "hate",
+     "th": "เกลียด",
+     "alts": [
+      "loathe",
+      "despise"
+     ],
+     "en": "I detest waking up early.",
+     "en_th": "ฉันเกลียดการตื่นเช้า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path transform=\"translate(50 54) scale(2.4)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#b8b5c9\"/><path d=\"M50 26l-10 18 18 10-12 26\" fill=\"none\" stroke=\"#e23b3b\"/></svg>"
+    },
+    {
+     "word": "require",
+     "head": "need",
+     "th": "ต้องการ, จำเป็นต้องมี",
+     "en": "Plants require water and sunlight.",
+     "en_th": "ต้นไม้ต้องการน้ำและแสงแดด",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 66h32l-5 26H39z\" fill=\"#f2683a\"/><path d=\"M50 66V38\" fill=\"none\"/><path d=\"M50 46c-14 2-20-8-20-14 12 0 20 4 20 14zM50 40c12 0 18-8 18-14-10 0-18 4-18 14z\" fill=\"#23915a\"/><circle cx=\"84\" cy=\"16\" r=\"7\" fill=\"#ffc928\"/><path d=\"M84 0v5M84 27v5M68 16h5M95 16h5M73 5l3 3M95 5l-3 3\" fill=\"none\"/><path d=\"M14 14c6 8 8 12 8 16a8 8 0 0 1-16 0c0-4 2-8 8-16z\" fill=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "giggle",
+     "head": "laugh",
+     "th": "หัวเราะ",
+     "alts": [
+      "chuckle"
+     ],
+     "en": "The baby began to giggle at the puppy.",
+     "en_th": "เด็กทารกหัวเราะคิกคักใส่ลูกหมา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"52\" r=\"30\" fill=\"#ffc928\"/><path d=\"M35.2 47.4l4-4 4 4M56.8 47.4l4-4 4 4\"/><path d=\"M36.0 57.4h28.0q0 15.600000000000001 -14.0 15.600000000000001t-14.0 -15.600000000000001z\" fill=\"#ffffff\"/><path d=\"M10 40l6 4M10 58h8M90 40l-6 4M90 58h-8\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "commemorate",
+     "head": "celebrate",
+     "th": "เฉลิมฉลอง, รำลึกถึง",
+     "alts": [
+      "mark"
+     ],
+     "en": "We commemorate this day every year.",
+     "en_th": "เราเฉลิมฉลองวันนี้ทุกปี",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 54h64v34H18z\" fill=\"#ef5a78\"/><path d=\"M18 66c8 8 12-4 20 2s14 6 22-1 14 6 22 0\" fill=\"none\" stroke=\"#ffffff\"/><path d=\"M36 54V36M50 54V36M64 54V36\" fill=\"none\"/><path d=\"M36 32v-6M50 32v-6M64 32v-6\" fill=\"none\" stroke=\"#f2683a\" stroke-width=\"6\"/><path d=\"M10 88h80\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "concern",
+     "head": "worry",
+     "th": "ทำให้กังวล, เป็นห่วง",
+     "alts": [
+      "fret"
+     ],
+     "en": "His cough began to concern his mother.",
+     "en_th": "อาการไอของเขาเริ่มทำให้แม่เป็นห่วง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"40\" cy=\"62\" r=\"28\" fill=\"#ffc928\"/><circle cx=\"29.92\" cy=\"55.84\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"50.08\" cy=\"55.84\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M28.799999999999997 76.0q11.200000000000001 -11.200000000000001 22.400000000000002 0\"/><path d=\"M64 22c-8-12 14-18 14-4s-20 10-14 0 24 2 14 10-16-2-14-6\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "liberate",
+     "head": "free",
+     "th": "ปล่อยให้เป็นอิสระ",
+     "alts": [
+      "release"
+     ],
+     "en": "They decided to liberate the birds.",
+     "en_th": "พวกเขาตัดสินใจปล่อยนกให้เป็นอิสระ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 88V44c0-26 44-26 44 0v44z\" fill=\"#ffffff\"/><path d=\"M22 88V32M34 88V26M46 88V32M8 88h52\" fill=\"none\"/><path d=\"M62 30c8-10 14-4 16 2 4-8 12-10 18-4-10 0-12 10-18 14-8-2-8-10-16-12z\" fill=\"#3fa7f5\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "WIN & WORK",
+   "title": "Synonyms: win & work",
+   "title_th": "คำเหมือน: ความสำเร็จและการทำงาน",
+   "words": [
+    {
+     "word": "do well",
+     "head": "succeed",
+     "th": "ประสบความสำเร็จ",
+     "alts": [
+      "make it"
+     ],
+     "en": "You will do well if you study hard.",
+     "en_th": "เธอจะประสบความสำเร็จถ้าตั้งใจเรียน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 90h18V72h18V54h18V36h30v54z\" fill=\"#23915a\"/><circle cx=\"76\" cy=\"8\" r=\"7\" fill=\"#ffc928\"/><path d=\"M76 15v11M76 19l-10 -6M76 19l10 -6M76 26l-5 8M76 26l5 8\"/></svg>"
+    },
+    {
+     "word": "accomplish",
+     "head": "achieve",
+     "th": "บรรลุ, ทำได้สำเร็จ",
+     "alts": [
+      "attain"
+     ],
+     "en": "Work hard to accomplish your goals.",
+     "en_th": "ตั้งใจทำงานเพื่อบรรลุเป้าหมาย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"44\" cy=\"56\" r=\"34\" fill=\"#ffffff\"/><circle cx=\"44\" cy=\"56\" r=\"21\" fill=\"#e23b3b\"/><circle cx=\"44\" cy=\"56\" r=\"8\" fill=\"#ffffff\"/><path d=\"M44 56L86 14M76 12l10 2 2 10\" fill=\"none\" stroke-width=\"5\"/></svg>"
+    },
+    {
+     "word": "triumph",
+     "head": "victory",
+     "th": "ชัยชนะ",
+     "alts": [
+      "win"
+     ],
+     "en": "It was a great triumph for our team.",
+     "en_th": "นี่เป็นชัยชนะครั้งใหญ่ของทีมเรา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 16h36v18a18 18 0 0 1-36 0z\" fill=\"#ffc928\"/><path d=\"M32 22h-11c0 11 5 15 13 15M68 22h11c0 11-5 15-13 15M50 52v14M35 80h30l-4-14h-22z\" fill=\"none\"/><path d=\"M14 23v14M7 30h14\" fill=\"none\" stroke=\"#ffc928\"/><path d=\"M88 49v14M81 56h14\" fill=\"none\" stroke=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "defeat",
+     "head": "loss",
+     "th": "ความพ่ายแพ้",
+     "en": "The team was sad after the defeat.",
+     "en_th": "ทีมเศร้าหลังจากความพ่ายแพ้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(70 50 50)\"><path d=\"M32 16h36v18a18 18 0 0 1-36 0z\" fill=\"#b8b5c9\"/><path d=\"M32 22h-11c0 11 5 15 13 15M68 22h11c0 11-5 15-13 15M50 52v14M35 80h30l-4-14h-22z\" fill=\"none\"/></g><path d=\"M44 30l6 8-6 6\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "rival",
+     "head": "opponent",
+     "th": "คู่แข่ง",
+     "alts": [
+      "competitor"
+     ],
+     "en": "He shook hands with his rival after the match.",
+     "en_th": "เขาจับมือกับคู่แข่งหลังแข่งจบ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"50\" r=\"18\" fill=\"#e23b3b\"/><circle cx=\"17.52\" cy=\"46.04\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"30.48\" cy=\"46.04\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M12.52 38.04l9 4M35.480000000000004 38.04l-9 4M16.8 59.0q7.2 -5.04 14.4 0\"/><circle cx=\"76\" cy=\"50\" r=\"18\" fill=\"#3fa7f5\"/><circle cx=\"69.52\" cy=\"46.04\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"82.48\" cy=\"46.04\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M64.52 38.04l9 4M87.48 38.04l-9 4M68.8 59.0q7.2 -5.04 14.4 0\"/><path d=\"M52 30l-8 18h12l-8 18\" fill=\"none\" stroke=\"#ffc928\" stroke-width=\"5\"/></svg>"
+    },
+    {
+     "word": "resist",
+     "head": "oppose",
+     "th": "ต่อต้าน, คัดค้าน",
+     "alts": [
+      "object to"
+     ],
+     "en": "Many people will resist the new rule.",
+     "en_th": "หลายคนจะต่อต้านกฎใหม่",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"8\" width=\"64\" height=\"42\" rx=\"3\" fill=\"#ffffff\"/><path d=\"M38 16l24 24M62 16l-24 24\" stroke=\"#e23b3b\"/><path d=\"M50 50v42\" fill=\"none\" stroke-width=\"6\"/><path d=\"M36 74h28\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "endeavour",
+     "head": "effort",
+     "th": "ความพยายาม",
+     "alts": [
+      "endeavor",
+      "hard work"
+     ],
+     "en": "He made every endeavour to win the race.",
+     "en_th": "เขาพยายามเต็มที่เพื่อชนะการแข่งขัน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 88L70 40v48z\" fill=\"#ffc928\"/><circle cx=\"56\" cy=\"30\" r=\"17\" fill=\"#b8b5c9\"/><circle cx=\"20\" cy=\"40\" r=\"7\" fill=\"#ffffff\"/><path d=\"M20 47v23M20 54l20 -4M20 54l18 4M20 70l-10 14M20 70l8 10\"/></svg>"
+    },
+    {
+     "word": "chance",
+     "head": "opportunity",
+     "th": "โอกาส",
+     "alts": [
+      "opening"
+     ],
+     "en": "This is a good chance to practise English.",
+     "en_th": "นี่เป็นโอกาสดีที่จะได้ฝึกภาษาอังกฤษ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"8\" width=\"64\" height=\"82\" rx=\"2\" fill=\"#ffc928\"/><path d=\"M18 8l28 10v82L18 90z\" fill=\"#b07a4a\"/><circle cx=\"40\" cy=\"56\" r=\"2.5\" fill=\"#2d2a5a\"/><circle cx=\"66\" cy=\"40\" r=\"8\" fill=\"#ffc928\"/><path d=\"M66 23v5M66 52v5M49 40h5M78 40h5M54 28l3 3M78 28l-3 3\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "guarantee",
+     "head": "ensure",
+     "th": "ทำให้แน่ใจ, รับประกัน",
+     "alts": [
+      "make sure"
+     ],
+     "en": "I can guarantee that you will like it.",
+     "en_th": "ฉันรับประกันว่าเธอจะชอบ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6l10 8 12-2 4 12 12 4-2 12 8 10-8 10 2 12-12 4-4 12-12-2-10 8-10-8-12 2-4-12-12-4 2-12-8-10 8-10-2-12 12-4 4-12 12 2z\" fill=\"#ffc928\"/><path d=\"M34 50l12 12 22-24\" fill=\"none\" stroke=\"#23915a\" stroke-width=\"8\"/></svg>"
+    },
+    {
+     "word": "labour",
+     "head": "work",
+     "th": "ทำงานหนัก, ใช้แรงงาน",
+     "alts": [
+      "labor",
+      "toil"
+     ],
+     "en": "Farmers labour in the fields all day.",
+     "en_th": "ชาวนาทำงานหนักในทุ่งทั้งวัน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 90L66 26\" fill=\"none\" stroke=\"#b07a4a\" stroke-width=\"6\"/><path d=\"M52 14l30 22-6 8-32-20z\" fill=\"#b8b5c9\"/><path d=\"M6 90h88\" fill=\"none\" stroke=\"#23915a\" stroke-width=\"6\"/><path d=\"M80 90V72M80 78c-8 0-10-6-10-10 8 0 10 4 10 10zM80 74c8 0 10-6 10-10-8 0-10 4-10 10z\" fill=\"#23915a\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "PEOPLE & IDEAS",
+   "title": "Synonyms: people & ideas",
+   "title_th": "คำเหมือน: คำนาม: ผู้คนและความคิด",
+   "words": [
+    {
+     "word": "companion",
+     "head": "friend",
+     "th": "เพื่อน",
+     "alts": [
+      "buddy",
+      "pal"
+     ],
+     "en": "My dog is my best companion.",
+     "en_th": "หมาของฉันเป็นเพื่อนที่ดีที่สุด",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"30\" cy=\"42\" r=\"19\" fill=\"#ffc928\"/><circle cx=\"23.16\" cy=\"37.82\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"36.84\" cy=\"37.82\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M22.4 46.75q7.6000000000000005 7.6000000000000005 15.200000000000001 0\"/><circle cx=\"70\" cy=\"42\" r=\"19\" fill=\"#3fa7f5\"/><circle cx=\"63.16\" cy=\"37.82\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"76.84\" cy=\"37.82\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M62.4 46.75q7.6000000000000005 7.6000000000000005 15.200000000000001 0\"/><path d=\"M8 92c0-16 8-24 22-24s20 8 20 24M50 92c0-16 6-24 20-24s22 8 22 24\" fill=\"none\"/><path transform=\"translate(50 16) scale(0.6)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/></svg>"
+    },
+    {
+     "word": "foe",
+     "head": "enemy",
+     "th": "ศัตรู",
+     "en": "The king defeated his foe in battle.",
+     "en_th": "พระราชาเอาชนะศัตรูในสนามรบ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 12l50 56M54 74l18-18M66 70l16 18M86 12L36 68M46 74L28 56M34 70L18 88\" fill=\"none\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "kids",
+     "head": "children",
+     "th": "เด็ก ๆ",
+     "alts": [
+      "youngsters"
+     ],
+     "en": "The kids are playing in the park.",
+     "en_th": "เด็ก ๆ กำลังเล่นอยู่ในสวน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"28\" cy=\"32\" r=\"7\" fill=\"#ffc928\"/><path d=\"M28 39v23M28 46l-12 -10M28 46l12 8M28 62l-8 16M28 62l8 16\"/><circle cx=\"68\" cy=\"32\" r=\"7\" fill=\"#ef5a78\"/><path d=\"M68 39v23M68 46l-12 8M68 46l12 -10M68 62l-8 16M68 62l8 16\"/><circle cx=\"48\" cy=\"80\" r=\"9\" fill=\"#e23b3b\"/><path d=\"M4 90h92\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "occupation",
+     "head": "job",
+     "th": "อาชีพ, งาน",
+     "alts": [
+      "profession"
+     ],
+     "en": "Please write your name and occupation here.",
+     "en_th": "กรุณาเขียนชื่อและอาชีพตรงนี้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"32\" width=\"80\" height=\"52\" rx=\"6\" fill=\"#b07a4a\"/><path d=\"M34 32v-8c0-4 2-6 6-6h20c4 0 6 2 6 6v8M10 54h80\" fill=\"none\"/><rect x=\"43\" y=\"48\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "issue",
+     "head": "problem",
+     "th": "ปัญหา",
+     "alts": [
+      "trouble",
+      "difficulty"
+     ],
+     "en": "We talked about the issue in class.",
+     "en_th": "พวกเราคุยเรื่องปัญหานี้ในชั้นเรียน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 50c0-30 40-40 50-16s-24 40-34 22 20-34 40-18 20 40-4 46-50-6-40-26 44-24 60 10\" fill=\"none\" stroke=\"#5b4fc4\"/></svg>"
+    },
+    {
+     "word": "risk",
+     "head": "danger",
+     "th": "อันตราย, ความเสี่ยง",
+     "alts": [
+      "hazard",
+      "peril"
+     ],
+     "en": "There is a risk of fire in dry weather.",
+     "en_th": "อากาศแห้งมีความเสี่ยงที่จะเกิดไฟไหม้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 16l38 64h-76z\" fill=\"#f2683a\"/><path d=\"M50 40v18M50 68v1\" fill=\"none\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "bravery",
+     "head": "courage",
+     "th": "ความกล้าหาญ",
+     "alts": [
+      "boldness"
+     ],
+     "en": "The soldier got a medal for his bravery.",
+     "en_th": "ทหารได้รับเหรียญจากความกล้าหาญ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 6h14l8 30H42zM68 6H54l-8 30h12z\" fill=\"#e23b3b\"/><circle cx=\"50\" cy=\"62\" r=\"26\" fill=\"#ffc928\"/><path transform=\"translate(50 64) scale(1)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "view",
+     "head": "opinion",
+     "th": "ความคิดเห็น",
+     "alts": [
+      "point of view"
+     ],
+     "en": "What is your view on this topic?",
+     "en_th": "เธอมีความเห็นอย่างไรกับเรื่องนี้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 12h72a6 6 0 0 1 6 6v44a6 6 0 0 1-6 6H26l-8 8v-8h-4a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z\" fill=\"#3fa7f5\"/><path d=\"M28 34v14h-6V34zM34 48l4-18c6 0 6 6 4 10h10v10l-4 8H34\" fill=\"#ffffff\"/><path d=\"M62 34h18M62 46h12\" fill=\"none\" stroke=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "harmony",
+     "head": "peace",
+     "th": "ความสงบสุข, ความปรองดอง",
+     "en": "The two families live in harmony.",
+     "en_th": "สองครอบครัวอยู่ร่วมกันอย่างปรองดอง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 54c14 4 20-2 26-12L22 14c20 2 34 12 38 26 6-8 16-10 22-4l10 6-12 4c-2 22-18 34-38 32l-20 12 4-18c-6-4-10-10-12-18z\" fill=\"#ffffff\"/><circle cx=\"78\" cy=\"40\" r=\"2\" fill=\"#2d2a5a\"/><path d=\"M86 48c4 8 2 16-4 22M86 58l8 2M84 66l6 6\" fill=\"none\" stroke=\"#23915a\"/></svg>"
+    },
+    {
+     "word": "delight",
+     "head": "pleasure",
+     "th": "ความยินดี, ความสุข",
+     "alts": [
+      "joy"
+     ],
+     "en": "The children danced with delight.",
+     "en_th": "เด็ก ๆ เต้นรำด้วยความยินดี",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"34\" r=\"7\" fill=\"#ef5a78\"/><path d=\"M50 41v23M50 48l-18 -16M50 48l18 -16M50 64l-14 14M50 64l14 14\"/><path d=\"M14 40V20l12-4v20M78 36V16l12-4v20\" fill=\"none\"/><circle cx=\"10\" cy=\"40\" r=\"5\" fill=\"#2d2a5a\"/><circle cx=\"22\" cy=\"36\" r=\"5\" fill=\"#2d2a5a\"/><circle cx=\"74\" cy=\"36\" r=\"5\" fill=\"#2d2a5a\"/><circle cx=\"86\" cy=\"32\" r=\"5\" fill=\"#2d2a5a\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "MORE DESCRIBING",
+   "title": "Synonyms: more describing",
+   "title_th": "คำเหมือน: คำบอกลักษณะเพิ่มเติม",
+   "words": [
+    {
+     "word": "wealthy",
+     "head": "rich",
+     "th": "ร่ำรวย",
+     "alts": [
+      "affluent"
+     ],
+     "en": "The wealthy man gave money to the hospital.",
+     "en_th": "เศรษฐีคนนั้นบริจาคเงินให้โรงพยาบาล",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M36 30c-22 14-26 60 14 60s36-46 14-60z\" fill=\"#ffc928\"/><path d=\"M36 30l-8-16h44l-8 16zM32 30h36\" fill=\"#ffc928\"/><path d=\"M50 44v32M58 50c-4-6-18-4-16 4s18 4 16 12-14 8-18 2\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "inexpensive",
+     "head": "cheap",
+     "th": "ราคาถูก",
+     "alts": [
+      "affordable"
+     ],
+     "en": "This shop sells inexpensive shoes.",
+     "en_th": "ร้านนี้ขายรองเท้าราคาถูก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 46L46 12h40v40L52 86z\" fill=\"#23915a\"/><circle cx=\"72\" cy=\"28\" r=\"6\" fill=\"#ffffff\"/><path d=\"M34 52l20 16M46 40l20 16\" fill=\"none\" stroke=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "uncommon",
+     "head": "rare",
+     "th": "หายาก",
+     "alts": [
+      "scarce"
+     ],
+     "en": "It is uncommon to see snow in Thailand.",
+     "en_th": "การเห็นหิมะในเมืองไทยเป็นเรื่องหายาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"46\" r=\"26\" fill=\"#3fa7f5\"/><circle cx=\"42\" cy=\"40\" r=\"5\"/><circle cx=\"58\" cy=\"54\" r=\"4\"/><path d=\"M14 16l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM84 74l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"/></svg>"
+    },
+    {
+     "word": "needed",
+     "head": "necessary",
+     "th": "จำเป็น",
+     "alts": [
+      "required"
+     ],
+     "en": "Warm clothes are needed in winter.",
+     "en_th": "เสื้อผ้าอุ่น ๆ จำเป็นในหน้าหนาว",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"10\" width=\"60\" height=\"80\" rx=\"3\" fill=\"#ffffff\"/><path d=\"\" fill=\"none\"/><path d=\"M24 32l6 6 12-12\" stroke=\"#23915a\"/><path d=\"M24 54l6 6 12-12\" stroke=\"#23915a\"/><path d=\"M24 76l6 6 12-12\" stroke=\"#23915a\"/><path d=\"M50 32h14M50 54h14M50 76h14\" fill=\"none\"/><path d=\"M88 20v34M88 66v1\" fill=\"none\" stroke=\"#e23b3b\" stroke-width=\"7\"/></svg>"
+    },
+    {
+     "word": "grave",
+     "head": "serious",
+     "th": "ร้ายแรง, จริงจัง",
+     "alts": [
+      "solemn"
+     ],
+     "en": "The patient is in a grave condition.",
+     "en_th": "คนไข้อยู่ในอาการร้ายแรง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"20\" width=\"80\" height=\"54\" rx=\"6\" fill=\"#2d2a5a\"/><path d=\"M16 48h18l6-16 10 30 8-20 4 6h22\" fill=\"none\" stroke=\"#e23b3b\"/><path d=\"M50 74v12M32 88h36\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "accessible",
+     "head": "available",
+     "th": "ใช้ได้, เข้าถึงได้",
+     "alts": [
+      "obtainable"
+     ],
+     "en": "The library is accessible to everyone.",
+     "en_th": "ทุกคนเข้าใช้ห้องสมุดได้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"30\" width=\"80\" height=\"56\" rx=\"3\" fill=\"#ffc928\"/><path d=\"M4 30L50 6l46 24z\" fill=\"#f2683a\"/><rect x=\"40\" y=\"52\" width=\"20\" height=\"34\" rx=\"3\" fill=\"#b07a4a\"/><rect x=\"18\" y=\"46\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#3fa7f5\"/><rect x=\"68\" y=\"46\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#3fa7f5\"/><path d=\"M42 22h16\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "adaptable",
+     "head": "flexible",
+     "th": "ยืดหยุ่น, ปรับตัวได้",
+     "en": "She is adaptable and learns quickly.",
+     "en_th": "เธอปรับตัวได้ดีและเรียนรู้เร็ว",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 78c-12-20 12-28 16-8 2 12-10 12-8-4 4-24 28-24 28-4 0 14-14 14-10-4 6-26 30-24 28-2-2 14-14 10-10-6 6-22 22-26 26-26\" fill=\"none\" stroke=\"#5b4fc4\" stroke-width=\"6\"/><path d=\"M14 90h20\" fill=\"none\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "short-term",
+     "head": "temporary",
+     "th": "ชั่วคราว",
+     "alts": [
+      "short-lived"
+     ],
+     "en": "He has a short-term job this summer.",
+     "en_th": "เขาทำงานชั่วคราวในหน้าร้อนนี้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 10h52M24 90h52\" fill=\"none\" stroke-width=\"6\"/><path d=\"M30 10c0 24 16 28 16 40S30 66 30 90h40c0-24-16-28-16-40s16-16 16-40z\" fill=\"#ffffff\"/><path d=\"M36 26h28c-2 10-10 14-14 20-4-6-12-10-14-20zM34 86c2-10 10-12 16-16 6 4 14 6 16 16z\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "twisting",
+     "head": "winding",
+     "th": "คดเคี้ยว",
+     "alts": [
+      "zigzag"
+     ],
+     "en": "The twisting road goes up the mountain.",
+     "en_th": "ถนนคดเคี้ยวทอดขึ้นไปบนภูเขา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 92l44-78 46 78z\" fill=\"#23915a\"/><path d=\"M30 92c40-8 40-18 14-24s-6-14 12-18-4-10-6-16\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\"/></svg>"
+    },
+    {
+     "word": "normal",
+     "head": "ordinary",
+     "th": "ธรรมดา, ปกติ",
+     "alts": [
+      "usual",
+      "common"
+     ],
+     "en": "It was just a normal day at school.",
+     "en_th": "วันนั้นก็เป็นแค่วันธรรมดาที่โรงเรียน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"18\" width=\"72\" height=\"70\" rx=\"3\" fill=\"#ffffff\"/><path d=\"M14 36h72M32 10v16M68 10v16M26 50h8M46 50h8M66 50h8M26 68h8M46 68h8M66 68h8\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "helpful",
+     "head": "useful",
+     "th": "มีประโยชน์",
+     "alts": [
+      "handy",
+      "beneficial"
+     ],
+     "en": "This map is very helpful for tourists.",
+     "en_th": "แผนที่นี้มีประโยชน์กับนักท่องเที่ยวมาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 24l28-8 28 8 28-8v60l-28 8-28-8-28 8z\" fill=\"#ffc928\"/><path d=\"M36 16v60M64 24v60\" fill=\"none\"/><path d=\"M50 60c-10-12-14-18-14-24a14 14 0 0 1 28 0c0 6-4 12-14 24z\" fill=\"#e23b3b\"/><circle cx=\"50\" cy=\"36\" r=\"4\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "close to",
+     "head": "near",
+     "th": "ใกล้",
+     "alts": [
+      "nearby"
+     ],
+     "en": "My house is close to the school.",
+     "en_th": "บ้านของฉันอยู่ใกล้โรงเรียน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 60l20-16 20 16v26H4z\" fill=\"#ffc928\"/><path d=\"M19 86v-12h10v12\" fill=\"none\"/><path d=\"M56 60l20-16 20 16v26H56z\" fill=\"#3fa7f5\"/><path d=\"M71 86v-12h10v12\" fill=\"none\"/><path d=\"M36 22h28M42 16l-6 6 6 6M58 16l6 6-6 6\" fill=\"none\"/><path d=\"M2 88h96\" fill=\"none\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "CHALLENGE",
+   "title": "Synonyms: challenge",
+   "title_th": "คำเหมือน: คำยากท้าทาย",
+   "words": [
+    {
+     "word": "zest",
+     "head": "enthusiasm",
+     "th": "ความกระตือรือร้น",
+     "alts": [
+      "passion"
+     ],
+     "en": "She sings with great zest.",
+     "en_th": "เธอร้องเพลงอย่างกระตือรือร้นเต็มที่",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path transform=\"translate(50 88) scale(1.7)\" d=\"M0 0c-14 0-18-14-10-24 0 8 6 8 6 2 0-10 6-14 10-20 0 10 12 14 12 26 0 10-8 16-18 16z\" fill=\"#f2683a\"/><path transform=\"translate(50 88) scale(1.7)\" d=\"M2 0c-6 0-8-6-4-10 2 4 4 2 4-2 4 4 6 6 6 8 0 2-2 4-6 4z\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "zephyr",
+     "head": "breeze",
+     "th": "ลมอ่อน ๆ",
+     "alts": [
+      "gentle wind"
+     ],
+     "en": "A soft zephyr moved the leaves.",
+     "en_th": "ลมอ่อน ๆ พัดใบไม้ให้ไหว",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 36h46c14 0 14-20 0-20-6 0-10 4-10 8M8 52h66c16 0 16 22 0 22-6 0-10-4-10-8M8 68h34c10 0 10 16 0 16\" fill=\"none\" stroke=\"#3fa7f5\" stroke-width=\"5\"/><path d=\"M80 24c8-8 12-8 14-8 0 6-4 14-14 8z\" fill=\"#23915a\"/></svg>"
+    },
+    {
+     "word": "jealousy",
+     "head": "envy",
+     "th": "ความอิจฉา",
+     "en": "He was full of jealousy when I won.",
+     "en_th": "เขาเต็มไปด้วยความอิจฉาตอนที่ฉันชนะ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"58\" r=\"24\" fill=\"#23915a\"/><circle cx=\"23.36\" cy=\"52.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"40.64\" cy=\"52.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M18.36 44.72l9 4M45.64 44.72l-9 4M22.4 70.0q9.600000000000001 -6.720000000000001 19.200000000000003 0\"/><path d=\"M64 34h24v12a12 12 0 0 1-24 0zM76 58v12M66 78h20l-3-8H69z\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "adolescence",
+     "head": "youth",
+     "th": "วัยรุ่น, วัยเยาว์",
+     "en": "Many things change during adolescence.",
+     "en_th": "หลายสิ่งเปลี่ยนไปในช่วงวัยรุ่น",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"14\" cy=\"58\" r=\"7\" fill=\"#ffffff\"/><path d=\"M14 65v20M14 72l-5 8M14 72l5 8M14 88l-4 6M14 88l4 6\"/><circle cx=\"44\" cy=\"40\" r=\"7\" fill=\"#ffc928\"/><path d=\"M44 47v23M44 54l-8 12M44 54l8 12M44 70l-7 20M44 70l7 20\"/><circle cx=\"78\" cy=\"24\" r=\"7\"/><path d=\"M78 31v23M78 38l-10 14M78 38l10 14M78 54l-9 36M78 54l9 36\"/><path d=\"M4 92h92\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "equilibrium",
+     "head": "balance",
+     "th": "ความสมดุล",
+     "alts": [
+      "stability"
+     ],
+     "en": "The dancer kept her equilibrium on one foot.",
+     "en_th": "นักเต้นรักษาสมดุลบนขาข้างเดียว",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 60l18 30H32z\" fill=\"#ffc928\"/><path d=\"M8 60h84\" fill=\"none\" stroke-width=\"6\"/><rect x=\"14\" y=\"38\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#e23b3b\"/><circle cx=\"76\" cy=\"48\" r=\"10\" fill=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "compose",
+     "head": "write",
+     "th": "เขียน, แต่ง",
+     "alts": [
+      "jot down"
+     ],
+     "en": "She likes to compose poems.",
+     "en_th": "เธอชอบแต่งกลอน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"20\" width=\"58\" height=\"68\" rx=\"3\" fill=\"#ffffff\"/><path d=\"M18 34h42M18 45h42M18 56h42M18 67h42\" fill=\"none\"/><path d=\"M88 10L58 52l-4 14 12-8 30-42z\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "encounter",
+     "head": "experience",
+     "th": "ประสบ, พบเจอ",
+     "alts": [
+      "go through"
+     ],
+     "en": "You may encounter some problems on the way.",
+     "en_th": "เธออาจพบเจอปัญหาระหว่างทาง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 88l28-46 18 24 12-16 30 38z\" fill=\"#23915a\"/><circle cx=\"34\" cy=\"6\" r=\"7\" fill=\"#ffc928\"/><path d=\"M34 13v18M34 20l12 8M34 20l-8 8M34 31l-5 10M34 31l7 8\"/><path d=\"M46 24v20\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "get ready",
+     "head": "prepare",
+     "th": "เตรียมตัว",
+     "alts": [
+      "make ready"
+     ],
+     "en": "We must get ready for the exam.",
+     "en_th": "พวกเราต้องเตรียมตัวสอบ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M28 30c0-26 44-26 44 0v52c0 6-2 8-8 8H36c-6 0-8-2-8-8z\" fill=\"#3fa7f5\"/><rect x=\"36\" y=\"54\" width=\"28\" height=\"22\" rx=\"3\" fill=\"#ffc928\"/><path d=\"M42 12c0-8 16-8 16 0M36 38h28M28 50h-8v26h8M72 50h8v26h-8\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "till",
+     "head": "until",
+     "th": "จนกระทั่ง",
+     "alts": [
+      "up to"
+     ],
+     "en": "Wait here till I come back.",
+     "en_th": "รออยู่ตรงนี้จนกว่าฉันจะกลับมา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"30\" cy=\"38\" r=\"24\" fill=\"#ffffff\"/><path d=\"M30 23.6V38l10.8 7.199999999999999\"/><path d=\"M8 80h62M60 70l10 10-10 10\" fill=\"none\"/><path d=\"M82 92V66\" fill=\"none\" stroke-width=\"5\"/><path d=\"M82 66h14l-4 6 4 6H82\" fill=\"#e23b3b\"/></svg>"
+    },
+    {
+     "word": "zero",
+     "head": "nothing",
+     "th": "ไม่มีเลย, ศูนย์",
+     "alts": [
+      "nil"
+     ],
+     "en": "We have zero sugar left in the jar.",
+     "en_th": "น้ำตาลในโถไม่เหลือเลย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 8c20 0 28 20 28 42s-8 42-28 42-28-20-28-42S30 8 50 8zM50 28c-8 0-10 12-10 22s2 22 10 22 10-12 10-22-2-22-10-22z\" fill=\"#e23b3b\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "IDEAS & THINGS",
+   "title": "Synonyms: ideas & things",
+   "title_th": "คำเหมือน: คำนาม: ความคิดและสิ่งต่าง ๆ",
+   "words": [
+    {
+     "word": "concept",
+     "head": "idea",
+     "th": "ความคิด, แนวคิด",
+     "alts": [
+      "thought",
+      "notion"
+     ],
+     "en": "The concept of the game is easy to follow.",
+     "en_th": "แนวคิดของเกมนี้เข้าใจง่าย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M26 40a24 24 0 1 1 48 0c0 12-12 16-12 28H38c0-12-12-16-12-28z\" fill=\"#ffc928\"/><path d=\"M38 78h24M42 88h16\" fill=\"none\"/><path d=\"M40 44l6 8 4-10 4 10 6-8\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "emotion",
+     "head": "feeling",
+     "th": "ความรู้สึก",
+     "alts": [
+      "mood"
+     ],
+     "en": "Love is a strong emotion.",
+     "en_th": "ความรักเป็นความรู้สึกที่รุนแรง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"28\" cy=\"34\" r=\"20\" fill=\"#ffc928\"/><circle cx=\"20.8\" cy=\"29.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"35.2\" cy=\"29.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M20.0 39.0q8.0 8.0 16.0 0\"/><circle cx=\"70\" cy=\"34\" r=\"20\" fill=\"#3fa7f5\"/><circle cx=\"62.8\" cy=\"29.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"77.2\" cy=\"29.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M62.0 44.0q8.0 -8.0 16.0 0\"/><circle cx=\"50\" cy=\"74\" r=\"20\" fill=\"#e23b3b\"/><circle cx=\"42.8\" cy=\"69.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"57.2\" cy=\"69.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M37.8 61.599999999999994l9 4M62.2 61.599999999999994l-9 4M42.0 84.0q8.0 -5.6 16.0 0\"/></svg>"
+    },
+    {
+     "word": "terror",
+     "head": "fear",
+     "th": "ความหวาดกลัว",
+     "alts": [
+      "dread"
+     ],
+     "en": "He ran away in terror.",
+     "en_th": "เขาวิ่งหนีด้วยความหวาดกลัว",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 8c-24 0-32 18-32 36v46l11-10 10 10 11-10 11 10 10-10 11 10V44C82 26 74 8 50 8z\" fill=\"#ffffff\"/><circle cx=\"38\" cy=\"40\" r=\"4\" fill=\"#2d2a5a\"/><circle cx=\"62\" cy=\"40\" r=\"4\" fill=\"#2d2a5a\"/><ellipse cx=\"50\" cy=\"60\" rx=\"7\" ry=\"9\" fill=\"#2d2a5a\"/></svg>"
+    },
+    {
+     "word": "proof",
+     "head": "evidence",
+     "th": "หลักฐาน",
+     "en": "The police have proof that he was there.",
+     "en_th": "ตำรวจมีหลักฐานว่าเขาอยู่ที่นั่น",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"42\" cy=\"42\" r=\"30\" fill=\"#ffffff\"/><path d=\"M63.0 63.0l16 16\" fill=\"none\" stroke-width=\"7\"/><path d=\"M26 42c0-22 32-22 32 0M33 50c-2-18 20-20 18 0M42 40v18\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "surroundings",
+     "head": "environment",
+     "th": "สิ่งแวดล้อม, สภาพรอบตัว",
+     "en": "Animals need clean surroundings to live in.",
+     "en_th": "สัตว์ต้องการสภาพแวดล้อมที่สะอาดในการใช้ชีวิต",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"46\" r=\"32\" fill=\"#3fa7f5\"/><path d=\"M30 30c10-4 14 4 8 12s4 12-4 18M54 18c-6 12 10 10 14 6M60 74c2-14 10-16 18-18\" fill=\"none\" stroke=\"#23915a\" stroke-width=\"7\"/><path d=\"M12 62c4 22 24 32 38 32s34-10 38-32\" fill=\"none\" stroke=\"#23915a\"/></svg>"
+    },
+    {
+     "word": "site",
+     "head": "location",
+     "th": "ที่ตั้ง, ตำแหน่ง",
+     "alts": [
+      "position"
+     ],
+     "en": "This is a perfect site for a new school.",
+     "en_th": "ที่นี่เป็นที่ตั้งที่เหมาะมากสำหรับโรงเรียนใหม่",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 60l28-10 32 10 28-10v34l-28 10-32-10-28 10z\" fill=\"#23915a\"/><path d=\"M50 6c14 0 22 10 22 22 0 16-22 40-22 40S28 44 28 28C28 16 36 6 50 6z\" fill=\"#e23b3b\"/><circle cx=\"50\" cy=\"28\" r=\"8\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "guidance",
+     "head": "advice",
+     "th": "คำแนะนำ",
+     "alts": [
+      "tips"
+     ],
+     "en": "My teacher gave me good guidance.",
+     "en_th": "ครูให้คำแนะนำที่ดีกับฉัน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 94V10\" fill=\"none\" stroke-width=\"6\"/><path d=\"M50 16h28l12 10-12 10H50z\" fill=\"#ffc928\"/><path d=\"M50 44H22L10 54l12 10h28z\" fill=\"#3fa7f5\"/><path d=\"M34 94h32\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "advantage",
+     "head": "benefit",
+     "th": "ประโยชน์, ข้อดี",
+     "alts": [
+      "plus"
+     ],
+     "en": "One advantage of living here is the fresh air.",
+     "en_th": "ข้อดีอย่างหนึ่งของการอยู่ที่นี่คืออากาศบริสุทธิ์",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#23915a\"/><path d=\"M50 28v44M28 50h44\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"10\"/></svg>"
+    },
+    {
+     "word": "mob",
+     "head": "crowd",
+     "th": "ฝูงชน",
+     "alts": [
+      "throng"
+     ],
+     "en": "An angry mob stood outside the building.",
+     "en_th": "ฝูงชนที่โกรธแค้นยืนอยู่หน้าตึก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"22\" cy=\"30\" r=\"9\" fill=\"#b8b5c9\"/><path d=\"M9 58c0-22 26-22 26 0\" fill=\"#b8b5c9\"/><circle cx=\"50\" cy=\"24\" r=\"9\" fill=\"#b8b5c9\"/><path d=\"M37 52c0-22 26-22 26 0\" fill=\"#b8b5c9\"/><circle cx=\"78\" cy=\"30\" r=\"9\" fill=\"#b8b5c9\"/><path d=\"M65 58c0-22 26-22 26 0\" fill=\"#b8b5c9\"/><circle cx=\"34\" cy=\"52\" r=\"9\" fill=\"#3fa7f5\"/><path d=\"M21 80c0-22 26-22 26 0\" fill=\"#3fa7f5\"/><circle cx=\"66\" cy=\"52\" r=\"9\" fill=\"#f2683a\"/><path d=\"M53 80c0-22 26-22 26 0\" fill=\"#f2683a\"/><circle cx=\"16\" cy=\"64\" r=\"9\" fill=\"#ffc928\"/><path d=\"M3 92c0-22 26-22 26 0\" fill=\"#ffc928\"/><circle cx=\"50\" cy=\"66\" r=\"9\" fill=\"#ef5a78\"/><path d=\"M37 94c0-22 26-22 26 0\" fill=\"#ef5a78\"/><circle cx=\"84\" cy=\"64\" r=\"9\" fill=\"#23915a\"/><path d=\"M71 92c0-22 26-22 26 0\" fill=\"#23915a\"/></svg>"
+    },
+    {
+     "word": "command",
+     "head": "order",
+     "th": "คำสั่ง",
+     "alts": [
+      "instruction"
+     ],
+     "en": "The soldiers followed the command at once.",
+     "en_th": "ทหารทำตามคำสั่งทันที",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 40h14l34-20v60L32 60H18z\" fill=\"#e23b3b\"/><path d=\"M32 60l6 22h10l-4-20\" fill=\"none\"/><path d=\"M76 34l12-6M78 50h14M76 66l12 6\" fill=\"none\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "POWER & SUCCESS",
+   "title": "Synonyms: power & success",
+   "title_th": "คำเหมือน: พลังและความสำเร็จ",
+   "words": [
+    {
+     "word": "power",
+     "head": "strength",
+     "th": "พละกำลัง",
+     "alts": [
+      "force",
+      "might"
+     ],
+     "en": "The wind has the power to break trees.",
+     "en_th": "ลมมีพลังหักต้นไม้ได้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 78c0-20 6-40 18-56l16 4-2 14-10 2c-2 10-2 16 0 20 14-14 40-12 46 6 4 16-10 24-28 24-20 0-40-2-40-14z\" fill=\"#ffc928\"/><path d=\"M78 20l6-8M86 32l10-2\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "achievement",
+     "head": "success",
+     "th": "ความสำเร็จ",
+     "alts": [
+      "accomplishment"
+     ],
+     "en": "Winning the prize was a great achievement.",
+     "en_th": "การได้รางวัลเป็นความสำเร็จที่ยิ่งใหญ่",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 90l46-64 46 64z\" fill=\"#b8b5c9\"/><path d=\"M50 26V6h20l-6 6 6 6H50\" fill=\"#e23b3b\"/><path d=\"M38 44l12-18 12 18-8-3-4 6-5-6z\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+     "word": "self-assured",
+     "head": "confident",
+     "th": "มั่นใจ",
+     "alts": [
+      "self-confident"
+     ],
+     "en": "She looked self-assured on the stage.",
+     "en_th": "เธอดูมั่นใจบนเวที",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"20\" r=\"7\" fill=\"#ffc928\"/><path d=\"M50 27v23M50 34l-16 6M50 34l16 6M50 50l-12 20M50 50l12 20\"/><path d=\"M34 40l12 8M66 40l-12 8\" fill=\"none\"/><path transform=\"translate(16 20) scale(0.5)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path transform=\"translate(84 20) scale(0.5)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path d=\"M20 90h60\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "expert",
+     "head": "skilful",
+     "th": "ชำนาญ, มีทักษะ",
+     "alts": [
+      "skilled",
+      "talented"
+     ],
+     "en": "He is an expert cook.",
+     "en_th": "เขาเป็นพ่อครัวที่ชำนาญ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 44c-20-4-14-30 6-26 6-16 28-14 30 0 20-2 22 22 4 26v30H30z\" fill=\"#ffffff\"/><path d=\"M30 64h40\" fill=\"none\"/><path d=\"M80 62l8 26M88 60c-2 6-8 6-8 2\" fill=\"none\" stroke-width=\"5\"/></svg>"
+    },
+    {
+     "word": "well-liked",
+     "head": "popular",
+     "th": "เป็นที่นิยม",
+     "alts": [
+      "trendy"
+     ],
+     "en": "He is a well-liked student in our class.",
+     "en_th": "เขาเป็นนักเรียนที่ใคร ๆ ก็ชอบในห้อง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"58\" r=\"24\" fill=\"#ffc928\"/><circle cx=\"41.36\" cy=\"52.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"58.64\" cy=\"52.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M40.4 64.0q9.600000000000001 9.600000000000001 19.200000000000003 0\"/><path transform=\"translate(16 28) scale(0.6)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/><path transform=\"translate(50 16) scale(0.6)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/><path transform=\"translate(84 28) scale(0.6)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/><path transform=\"translate(12 66) scale(0.45)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/><path transform=\"translate(88 66) scale(0.45)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/></svg>"
+    },
+    {
+     "word": "lucky",
+     "head": "fortunate",
+     "th": "โชคดี",
+     "en": "I was lucky to find my lost key.",
+     "en_th": "ฉันโชคดีที่เจอกุญแจที่หาย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(0 50 42)\"><path d=\"M50 42c-22-8-16-32 0-24 16-8 22 16 0 24z\" fill=\"#23915a\"/></g><g transform=\"rotate(90 50 42)\"><path d=\"M50 42c-22-8-16-32 0-24 16-8 22 16 0 24z\" fill=\"#23915a\"/></g><g transform=\"rotate(180 50 42)\"><path d=\"M50 42c-22-8-16-32 0-24 16-8 22 16 0 24z\" fill=\"#23915a\"/></g><g transform=\"rotate(270 50 42)\"><path d=\"M50 42c-22-8-16-32 0-24 16-8 22 16 0 24z\" fill=\"#23915a\"/></g><path d=\"M52 46c4 20 10 34 22 44\" fill=\"none\" stroke=\"#23915a\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "needy",
+     "head": "poor",
+     "th": "ยากจน",
+     "alts": [
+      "penniless"
+     ],
+     "en": "The school gives free books to needy children.",
+     "en_th": "โรงเรียนแจกหนังสือฟรีให้เด็กยากจน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 40h72v44H14z\" fill=\"#b07a4a\"/><path d=\"M14 40l10-16h52l10 16\" fill=\"none\"/><path d=\"M50 54v14M44 60h12\" fill=\"none\" stroke=\"#b07a4a\"/><path d=\"M30 58h40\" fill=\"none\" stroke=\"#ffffff\"/><path d=\"M80 8l6 8M66 6l2 10\" fill=\"none\"/><circle cx=\"26\" cy=\"14\" r=\"5\" fill=\"#b8b5c9\"/></svg>"
+    },
+    {
+     "word": "respect",
+     "head": "admire",
+     "th": "ชื่นชม, นับถือ",
+     "alts": [
+      "look up to"
+     ],
+     "en": "I respect my parents very much.",
+     "en_th": "ฉันนับถือพ่อแม่มาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"26\" cy=\"46\" r=\"7\"/><path d=\"M26 53v23M26 60l10 -10M26 60l-8 10M26 76l-8 14M26 76l8 14\"/><circle cx=\"72\" cy=\"18\" r=\"7\" fill=\"#ffc928\"/><path d=\"M72 25v23M72 32l-12 10M72 32l12 10M72 48l-9 22M72 48l9 22\"/><path transform=\"translate(72 -2) scale(0.01)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/><path transform=\"translate(46 22) scale(0.6)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/><rect x=\"54\" y=\"72\" width=\"36\" height=\"18\" rx=\"2\" fill=\"#b8b5c9\"/></svg>"
+    },
+    {
+     "word": "progress",
+     "head": "advance",
+     "th": "ก้าวหน้า, คืบหน้า",
+     "alts": [
+      "move forward"
+     ],
+     "en": "Our project will progress quickly with your help.",
+     "en_th": "โครงการของเราจะคืบหน้าเร็วถ้าเธอช่วย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 78h20V60h20V42h20V24h24v66H8z\" fill=\"#23915a\"/><path d=\"M8 50l40-40M34 8h16v16\" fill=\"none\" stroke=\"#e23b3b\"/></svg>"
+    },
+    {
+     "word": "guide",
+     "head": "lead",
+     "th": "นำทาง, นำ",
+     "alts": [
+      "head up"
+     ],
+     "en": "She will guide us through the forest.",
+     "en_th": "เธอจะนำทางพวกเราผ่านป่า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"74\" cy=\"24\" r=\"7\" fill=\"#ffc928\"/><path d=\"M74 31v23M74 38l14 -10M74 38l-10 10M74 54l-10 18M74 54l12 18\"/><circle cx=\"44\" cy=\"34\" r=\"7\"/><path d=\"M44 41v23M44 48l-8 10M44 48l10 8M44 64l-9 16M44 64l9 16\"/><circle cx=\"18\" cy=\"40\" r=\"7\"/><path d=\"M18 47v23M18 54l-8 10M18 54l10 8M18 70l-8 14M18 70l8 14\"/><path d=\"M88 28V8h12v10H88\" fill=\"#e23b3b\"/><path d=\"M4 92h92\" fill=\"none\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "ACTIONS",
+   "title": "Synonyms: actions",
+   "title_th": "คำเหมือน: การกระทำเพิ่มเติม",
+   "words": [
+    {
+     "word": "come in",
+     "head": "enter",
+     "th": "เข้าไป, เข้ามา",
+     "alts": [
+      "go in"
+     ],
+     "en": "You can come in through the back door.",
+     "en_th": "เธอเข้ามาทางประตูหลังได้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"50\" y=\"10\" width=\"40\" height=\"80\" fill=\"#ffc928\"/><path d=\"M50 10l-20 10v78l20-8z\" fill=\"#ffffff\"/><path d=\"M6 56h34M32 48l8 8-8 8\"/></svg>"
+    },
+    {
+     "word": "remain",
+     "head": "stay",
+     "th": "อยู่ต่อ, คงอยู่",
+     "en": "Please remain in your seats.",
+     "en_th": "กรุณานั่งอยู่กับที่",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M28 10v44M28 54h42M34 54v36M66 54v36\" fill=\"none\" stroke-width=\"6\"/><circle cx=\"48\" cy=\"20\" r=\"9\" fill=\"#ffc928\"/><path d=\"M48 29v24h20v20\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "halt",
+     "head": "stop",
+     "th": "หยุด",
+     "alts": [
+      "quit"
+     ],
+     "en": "The cars had to halt at the red light.",
+     "en_th": "รถต้องหยุดเมื่อเจอไฟแดง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"32\" y=\"6\" width=\"36\" height=\"80\" rx=\"10\" fill=\"#2d2a5a\"/><circle cx=\"50\" cy=\"24\" r=\"10\" fill=\"#e23b3b\"/><circle cx=\"50\" cy=\"46\" r=\"9\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"68\" r=\"9\" fill=\"#ffffff\"/><path d=\"M50 86v10\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "dispatch",
+     "head": "send",
+     "th": "ส่ง",
+     "alts": [
+      "mail",
+      "post"
+     ],
+     "en": "The shop will dispatch your order today.",
+     "en_th": "ร้านจะส่งของให้วันนี้",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 48L94 10 70 88 46 60z\" fill=\"#ffffff\"/><path d=\"M94 10L46 60v26l14-14\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "distribute",
+     "head": "share",
+     "th": "แบ่งปัน, แจกจ่าย",
+     "alts": [
+      "hand out"
+     ],
+     "en": "They distribute food to people in need.",
+     "en_th": "พวกเขาแจกจ่ายอาหารให้คนที่ลำบาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"34\" r=\"24\" fill=\"#ffc928\"/><path d=\"M50 34V10M50 34l20 14M50 34L30 48\" fill=\"none\"/><path d=\"M22 62l-10 22M50 66v22M78 62l10 22M8 76l4 8 8-4M44 82l6 6 6-6M80 80l8 4 4-8\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "capture",
+     "head": "catch",
+     "th": "จับ",
+     "alts": [
+      "grab"
+     ],
+     "en": "The police want to capture the thief.",
+     "en_th": "ตำรวจต้องการจับขโมย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 92L44 50\" fill=\"none\" stroke=\"#b07a4a\" stroke-width=\"7\"/><path d=\"M36 34a24 20 0 1 1 40 26c-4 14-20 16-30 6S28 50 36 34z\" fill=\"#ffffff\"/><path d=\"M44 34l26 28M40 48l20 16M58 26l18 20M70 32L46 62\" fill=\"none\"/><path d=\"M80 14c4-8 14-2 8 4 8 4 0 14-6 8-6 6-14-4-6-8-6-6 2-12 4-4z\" fill=\"#ef5a78\"/></svg>"
+    },
+    {
+     "word": "link",
+     "head": "connect",
+     "th": "เชื่อมต่อ",
+     "alts": [
+      "attach"
+     ],
+     "en": "A new road will link the two towns.",
+     "en_th": "ถนนสายใหม่จะเชื่อมสองเมือง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(-40 50 50)\"><rect x=\"6\" y=\"36\" width=\"48\" height=\"28\" rx=\"14\" fill=\"none\"/><rect x=\"46\" y=\"36\" width=\"48\" height=\"28\" rx=\"14\" fill=\"none\"/></g></svg>"
+    },
+    {
+     "word": "contain",
+     "head": "include",
+     "th": "รวม, ประกอบด้วย",
+     "alts": [
+      "involve"
+     ],
+     "en": "These cookies contain nuts.",
+     "en_th": "คุกกี้พวกนี้มีถั่วอยู่ด้วย",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 46h72l-8 42H22z\" fill=\"#3fa7f5\"/><circle cx=\"32\" cy=\"34\" r=\"10\" fill=\"#e23b3b\"/><circle cx=\"54\" cy=\"28\" r=\"10\" fill=\"#ffc928\"/><path d=\"M68 40l8-20 10 20z\" fill=\"#23915a\"/><path d=\"M14 46h72\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "extend",
+     "head": "expand",
+     "th": "ขยาย",
+     "alts": [
+      "enlarge"
+     ],
+     "en": "They plan to extend the playground.",
+     "en_th": "พวกเขาวางแผนขยายสนามเด็กเล่น",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"36\" y=\"36\" width=\"28\" height=\"28\" rx=\"3\" fill=\"#ffc928\"/><path d=\"M32 32L10 10M10 24V10h14M68 32l22-22M76 10h14v14M32 68L10 90M10 76v14h14M68 68l22 22M90 76v14H76\" fill=\"none\" stroke=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "study",
+     "head": "learn",
+     "th": "เรียนรู้",
+     "alts": [
+      "master"
+     ],
+     "en": "I want to study Chinese next year.",
+     "en_th": "ปีหน้าฉันอยากเรียนภาษาจีน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"30\" r=\"20\" fill=\"#ffc928\"/><circle cx=\"42.8\" cy=\"25.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"57.2\" cy=\"25.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M42.0 35.0q8.0 8.0 16.0 0\"/><path d=\"M16 54c12-6 24-6 34 2v44c-10-8-22-8-34-2zM84 54c-12-6-24-6-34 2v44c10-8 22-8 34-2z\" fill=\"#3fa7f5\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "MIND & WORDS",
+   "title": "Synonyms: mind & words",
+   "title_th": "คำเหมือน: ความคิดและคำพูด",
+   "words": [
+    {
+     "word": "convince",
+     "head": "persuade",
+     "th": "โน้มน้าว, ชักจูง",
+     "alts": [
+      "talk into"
+     ],
+     "en": "I tried to convince Dad to buy a dog.",
+     "en_th": "ฉันพยายามโน้มน้าวให้พ่อซื้อหมา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"26\" cy=\"60\" r=\"20\" fill=\"#ffc928\"/><circle cx=\"18.8\" cy=\"55.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"33.2\" cy=\"55.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M18.0 65.0q8.0 8.0 16.0 0\"/><circle cx=\"76\" cy=\"62\" r=\"18\" fill=\"#3fa7f5\"/><circle cx=\"69.52\" cy=\"58.04\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"82.48\" cy=\"58.04\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M68.8 69.2h14.4\"/><path d=\"M36 6h32a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H48l-8 8v-8h-4a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z\" fill=\"#ffffff\"/><path transform=\"translate(52 18) scale(0.6)\" d=\"M0 12L-14-2a8 8 0 0 1 14-10 8 8 0 0 1 14 10z\" fill=\"#ef5a78\"/></svg>"
+    },
+    {
+     "word": "debate",
+     "head": "argue",
+     "th": "โต้เถียง",
+     "alts": [
+      "quarrel"
+     ],
+     "en": "They debate about sports all the time.",
+     "en_th": "พวกเขาโต้เถียงเรื่องกีฬาตลอดเวลา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"64\" r=\"20\" fill=\"#e23b3b\"/><circle cx=\"16.8\" cy=\"59.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"31.2\" cy=\"59.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M11.8 51.6l9 4M36.2 51.6l-9 4M16.0 74.0q8.0 -5.6 16.0 0\"/><circle cx=\"76\" cy=\"64\" r=\"20\" fill=\"#f2683a\"/><circle cx=\"68.8\" cy=\"59.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"83.2\" cy=\"59.6\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M63.8 51.6l9 4M88.2 51.6l-9 4M68.0 74.0q8.0 -5.6 16.0 0\"/><path d=\"M10 8h26a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H22l-8 8v-8h-4a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z\" fill=\"#ffffff\"/><path d=\"M62 8h26a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H74l-8 8v-8h-4a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z\" fill=\"#ffffff\"/><path d=\"M16 20h14M68 20h14\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "intend",
+     "head": "mean",
+     "th": "ตั้งใจ, หมายความ",
+     "en": "I did not intend to hurt you.",
+     "en_th": "ฉันไม่ได้ตั้งใจทำให้เธอเจ็บ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"62\" r=\"24\" fill=\"#ffc928\"/><circle cx=\"23.36\" cy=\"56.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"40.64\" cy=\"56.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M22.4 71.6h19.200000000000003\"/><rect x=\"50\" y=\"8\" width=\"44\" height=\"36\" rx=\"18.0\" fill=\"#ffffff\"/><circle cx=\"58\" cy=\"50\" r=\"3\"/><circle cx=\"52\" cy=\"58\" r=\"2\"/><path d=\"M60 26h18M72 18l8 8-8 8\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "design",
+     "head": "plan",
+     "th": "แผน, วางแผน",
+     "alts": [
+      "scheme"
+     ],
+     "en": "She will design a garden for the school.",
+     "en_th": "เธอจะออกแบบสวนให้โรงเรียน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"18\" width=\"74\" height=\"62\" rx=\"3\" fill=\"#3fa7f5\"/><path d=\"M18 66V42l18-12 18 12v24zM32 66V52h8v14M62 30h10M62 42h10\" fill=\"none\" stroke=\"#ffffff\"/><path d=\"M94 34L66 78l-4 12 10-8 24-40z\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "adjust",
+     "head": "adapt",
+     "th": "ปรับตัว",
+     "en": "It takes time to adjust to a new school.",
+     "en_th": "การปรับตัวเข้ากับโรงเรียนใหม่ต้องใช้เวลา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 26h80M10 50h80M10 74h80\" fill=\"none\"/><circle cx=\"34\" cy=\"26\" r=\"9\" fill=\"#e23b3b\"/><circle cx=\"66\" cy=\"50\" r=\"9\" fill=\"#ffc928\"/><circle cx=\"26\" cy=\"74\" r=\"9\" fill=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "fascinate",
+     "head": "interest",
+     "th": "ทำให้สนใจ",
+     "alts": [
+      "intrigue"
+     ],
+     "en": "Dinosaurs fascinate my little brother.",
+     "en_th": "ไดโนเสาร์ทำให้น้องชายของฉันหลงใหล",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"30\" cy=\"64\" r=\"24\" fill=\"#ffc928\"/><circle cx=\"21.36\" cy=\"58.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"38.64\" cy=\"58.72\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><ellipse cx=\"30\" cy=\"74.08\" rx=\"4.32\" ry=\"5.76\"/><path d=\"M56 44c0-14 12-20 20-20V12h12c6 0 6 10 0 12l-2 20-6 6v14h-8V54h-6v10h-8V50z\" fill=\"#23915a\"/><path transform=\"translate(56 14) scale(0.5)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "scare",
+     "head": "frighten",
+     "th": "ทำให้ตกใจกลัว",
+     "en": "Loud noises scare my cat.",
+     "en_th": "เสียงดังทำให้แมวของฉันตกใจ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 90V52L16 28l16 10h20l16-10-8 24v38z\" fill=\"#b8b5c9\"/><circle cx=\"34\" cy=\"54\" r=\"3\" fill=\"#2d2a5a\"/><circle cx=\"50\" cy=\"54\" r=\"3\" fill=\"#2d2a5a\"/><ellipse cx=\"42\" cy=\"68\" rx=\"4\" ry=\"6\" fill=\"#2d2a5a\"/><path d=\"M82 8L70 34h12l-8 22\" fill=\"none\" stroke=\"#ffc928\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "weep",
+     "head": "cry",
+     "th": "ร้องไห้",
+     "alts": [
+      "sob"
+     ],
+     "en": "Sad films always make her weep.",
+     "en_th": "หนังเศร้าทำให้เธอร้องไห้ทุกที",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"46\" r=\"32\" fill=\"#ffc928\"/><circle cx=\"38.480000000000004\" cy=\"38.96\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"61.519999999999996\" cy=\"38.96\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M37.2 62.0q12.8 -12.8 25.6 0\"/><path d=\"M36 48c-6 12-6 20 0 20s6-8 0-20zM66 48c-6 12-6 20 0 20s6-8 0-20z\" fill=\"#3fa7f5\"/><path d=\"M20 90h60\" fill=\"none\" stroke=\"#3fa7f5\"/></svg>"
+    },
+    {
+     "word": "count on",
+     "head": "depend on",
+     "th": "พึ่งพา",
+     "alts": [
+      "lean on"
+     ],
+     "en": "You can count on me to help.",
+     "en_th": "เธอพึ่งพาฉันได้เสมอ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"26\" cy=\"30\" r=\"14\" fill=\"#ffc928\"/><path d=\"M26 6v4M6 30h4M46 30h-4\"/><path d=\"M48 42a10 10 0 0 1 2-20 14 14 0 0 1 26-4 11 11 0 0 1 14 14 6 6 0 0 1-2 10z\" fill=\"#3fa7f5\"/><path d=\"M58 62l-4 8M74 62l-4 8\"/><path d=\"M30 72c0-8 12-8 12 0 0 6-6 6-6 12M36 92v1\"/></svg>"
+    },
+    {
+     "word": "sure",
+     "head": "certain",
+     "th": "แน่ใจ",
+     "alts": [
+      "positive"
+     ],
+     "en": "Are you sure about the answer?",
+     "en_th": "เธอแน่ใจกับคำตอบหรือเปล่า",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"38\" cy=\"56\" r=\"28\" fill=\"#ffc928\"/><circle cx=\"27.92\" cy=\"49.84\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"48.08\" cy=\"49.84\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M26.799999999999997 63.0q11.200000000000001 11.200000000000001 22.400000000000002 0\"/><path d=\"M66 70c8-4 8-20 12-20 6 0 4 10 2 14h10c4 0 4 6 2 10l-4 10c-2 4-4 4-8 4H66z\" fill=\"#ffc928\"/><path d=\"M66 22l6 6 12-12\" stroke=\"#23915a\"/></svg>"
+    }
+   ]
+  },
+  {
+   "replace": true,
+   "verb": "HOW & WHEN",
+   "title": "Synonyms: how & when",
+   "title_th": "คำเหมือน: คำขยายและเวลา",
+   "words": [
+    {
+     "word": "frequently",
+     "head": "often",
+     "th": "บ่อย ๆ",
+     "alts": [
+      "regularly"
+     ],
+     "en": "We frequently eat lunch together.",
+     "en_th": "พวกเรากินข้าวกลางวันด้วยกันบ่อย ๆ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"16\" width=\"76\" height=\"72\" rx=\"3\" fill=\"#ffffff\"/><path d=\"M12 34h76M32 8v16M68 8v16\" fill=\"none\"/><path d=\"M20 46l6 6 12-12\" stroke=\"#23915a\"/><path d=\"M44 46l6 6 12-12\" stroke=\"#23915a\"/><path d=\"M66 46l6 6 12-12\" stroke=\"#23915a\"/><path d=\"M20 68l6 6 12-12\" stroke=\"#23915a\"/><path d=\"M44 68l6 6 12-12\" stroke=\"#23915a\"/></svg>"
+    },
+    {
+     "word": "constantly",
+     "head": "always",
+     "th": "ตลอดเวลา, เสมอ",
+     "alts": [
+      "all the time"
+     ],
+     "en": "My little sister is constantly asking questions.",
+     "en_th": "น้องสาวของฉันถามคำถามตลอดเวลา",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 50c-10-16-18-20-26-20a20 20 0 0 0 0 40c8 0 16-4 26-20s18-20 26-20a20 20 0 0 1 0 40c-8 0-16-4-26-20z\" fill=\"none\" stroke=\"#5b4fc4\" stroke-width=\"8\"/></svg>"
+    },
+    {
+     "word": "nearly",
+     "head": "almost",
+     "th": "เกือบ",
+     "alts": [
+      "just about"
+     ],
+     "en": "It is nearly time for bed.",
+     "en_th": "เกือบถึงเวลานอนแล้ว",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"38\" width=\"84\" height=\"24\" rx=\"12\" fill=\"#ffffff\"/><path d=\"M20 38h54v24H20a12 12 0 0 1 0-24z\" fill=\"#23915a\"/><path d=\"M8 80h84M92 74v12M74 74v12\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "last",
+     "head": "final",
+     "th": "สุดท้าย",
+     "alts": [
+      "ultimate"
+     ],
+     "en": "This is the last page of the book.",
+     "en_th": "นี่คือหน้าสุดท้ายของหนังสือ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 84V10\" fill=\"none\" stroke-width=\"5\"/><path d=\"M10 12h50v32H10z\" fill=\"#e23b3b\"/><circle cx=\"76\" cy=\"42\" r=\"7\" fill=\"#ffc928\"/><path d=\"M76 49v23M76 56l-14 -8M76 56l12 8M76 72l-10 14M76 72l10 14\"/><path d=\"M4 92h92\" fill=\"none\"/></svg>"
+    },
+    {
+     "word": "whole",
+     "head": "entire",
+     "th": "ทั้งหมด",
+     "alts": [
+      "total",
+      "full"
+     ],
+     "en": "He ate the whole cake by himself.",
+     "en_th": "เขากินเค้กทั้งก้อนคนเดียว",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"50\" cy=\"40\" rx=\"38\" ry=\"16\" fill=\"#ffffff\"/><path d=\"M12 40v32c0 20 76 20 76 0V40\" fill=\"#ef5a78\"/><path d=\"M12 40c0 12 8 6 10 16s8 2 12 6 8 12 14 4 8 0 12 2 8-10 14-8 8-12 14-20\" fill=\"none\" stroke=\"#ffffff\"/><circle cx=\"50\" cy=\"30\" r=\"6\" fill=\"#e23b3b\"/></svg>"
+    },
+    {
+     "word": "far",
+     "head": "distant",
+     "th": "ห่างไกล",
+     "alts": [
+      "faraway",
+      "remote"
+     ],
+     "en": "The moon is far from the earth.",
+     "en_th": "ดวงจันทร์อยู่ไกลจากโลก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"16\" cy=\"76\" r=\"12\" fill=\"#3fa7f5\"/><circle cx=\"82\" cy=\"20\" r=\"8\" fill=\"#b8b5c9\"/><path d=\"M30 66l40-36\" fill=\"none\" stroke=\"#2d2a5a\" stroke-dasharray=\"3 8\"/></svg>"
+    },
+    {
+     "word": "profound",
+     "head": "deep",
+     "th": "ลึก, ลึกซึ้ง",
+     "en": "She has a profound love of music.",
+     "en_th": "เธอมีความรักในดนตรีอย่างลึกซึ้ง",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 22c8-6 14 6 22 0s14 6 22 0 14 6 22 0 14 6 26 0v72H4z\" fill=\"#3fa7f5\"/><path d=\"M50 34v46M42 72l8 8 8-8\" fill=\"none\" stroke=\"#ffffff\"/><path d=\"M4 94c12-10 30-4 40-6s30 8 52-2\" fill=\"none\" stroke=\"#b07a4a\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "alike",
+     "head": "similar",
+     "th": "คล้ายกัน",
+     "alts": [
+      "comparable"
+     ],
+     "en": "The two sisters look alike.",
+     "en_th": "พี่น้องสองคนหน้าตาคล้ายกัน",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"28\" cy=\"50\" r=\"22\" fill=\"#ffc928\"/><circle cx=\"20.08\" cy=\"45.16\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"35.92\" cy=\"45.16\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M19.2 55.5q8.8 8.8 17.6 0\"/><circle cx=\"72\" cy=\"50\" r=\"22\" fill=\"#ffc928\"/><circle cx=\"64.08\" cy=\"45.16\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><circle cx=\"79.92\" cy=\"45.16\" r=\"2.6\" fill=\"#2d2a5a\" stroke=\"none\"/><path d=\"M63.2 55.5q8.8 8.8 17.6 0\"/><path d=\"M42 86h16M42 92h16\" fill=\"none\"/><path d=\"M10 34c4-14 32-14 36 0M54 34c4-14 32-14 36 0\" fill=\"none\" stroke=\"#b07a4a\" stroke-width=\"6\"/></svg>"
+    },
+    {
+     "word": "varied",
+     "head": "diverse",
+     "th": "หลากหลาย",
+     "alts": [
+      "assorted"
+     ],
+     "en": "Thai food is very varied.",
+     "en_th": "อาหารไทยหลากหลายมาก",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"28\" r=\"14\" fill=\"#e23b3b\"/><rect x=\"56\" y=\"14\" width=\"28\" height=\"28\" rx=\"3\" fill=\"#3fa7f5\"/><path d=\"M24 56l16 30H8z\" fill=\"#23915a\"/><path transform=\"translate(70 72) scale(1.2)\" d=\"M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z\" fill=\"#ffc928\"/></svg>"
+    },
+    {
+     "word": "relaxed",
+     "head": "easy-going",
+     "th": "สบาย ๆ, ไม่เครียด",
+     "alts": [
+      "laid-back"
+     ],
+     "en": "My uncle is a relaxed person who never gets angry.",
+     "en_th": "ลุงของฉันเป็นคนสบาย ๆ ไม่เคยโกรธ",
+     "pic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"#2d2a5a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 14v76M88 14v76\" fill=\"none\" stroke=\"#b07a4a\" stroke-width=\"6\"/><path d=\"M12 36c16 40 60 40 76 0-8 50-68 50-76 0z\" fill=\"#f2683a\"/><circle cx=\"34\" cy=\"46\" r=\"8\" fill=\"#ffc928\"/><path d=\"M42 52c10 6 20 6 30-2\" fill=\"none\"/></svg>"
+    }
+   ]
+  }
+ ]
+}
