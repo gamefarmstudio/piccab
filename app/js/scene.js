@@ -288,7 +288,7 @@ function updateTag(){
   const wb=wordEl(it); txt.append(wb);
   { const c=S.lang==='en' && cefrKey(it.cefr); if(c) wb.append(el('span',{class:'cefrb','data-noi18n':'',text:CEFR_NAME[c],title:'ระดับคำศัพท์ CEFR'})); }
   if(mean(it)) txt.append(el('small',{text:mean(it)}));
-  { const sy=synOf(it); if(sy && sy.all.length>1) txt.append(el('small',{class:'syn'}, el('span',{text:sy.anti ? 'ตอบได้อีก' : 'คำเหมือนอื่น'}), ': ', el('span',{'data-noi18n':'',text:sy.all.slice(1).join(', ')}))); }
+  { const sy=synOf(it); if(sy && sy.all.length>1) txt.append(el('small',{class:'syn'}, el('span',{text:sy.anti || sy.suf ? 'ตอบได้อีก' : 'คำเหมือนอื่น'}), ': ', el('span',{'data-noi18n':'',text:sy.all.slice(1).join(', ')}))); }
   const kept=isKept(scene().id,id);
   const redraw = isList(scene()) && !isStudent() && S.mode==='learn' && (it.pic || scene().meta.picRetry || Object.values(scene().items).some(x=>x && x.pic))
     ? (it.pic ? el('button',{class:'say','aria-label':'วาดรูปนี้ใหม่',title:'วาดรูปนี้ใหม่ (ฟรี 3 ครั้งต่อชีท)',text:'🔄',onclick:e=>{ e.stopPropagation(); redrawPic(id); }})

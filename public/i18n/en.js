@@ -591,6 +591,8 @@ const D={
   "ฉากนี้ยังไม่มีประโยค": "This scene has no sentences yet",
   "ด่าน": "Level",
   "ตอบได้อีก": "Also right",
+  "เปลี่ยนคำนี้โดยเติมคำลงท้าย": "Change this word by adding an ending",
+  "นี่คือคำตั้งต้น ลองเติมคำลงท้าย เช่น -ness, -ful, -ly": "That's the word you start from. Add an ending, e.g. -ness, -ful, -ly",
   "พิมพ์คำที่ความหมายตรงข้าม": "Type a word that means the opposite",
   "นี่คือคำที่โจทย์ให้มา ลองพิมพ์คำที่ความหมายตรงข้าม": "That's the word on the card. Type a word that means the opposite",
   "คำเหมือนอื่น": "Other synonyms",

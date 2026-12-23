@@ -154,5 +154,13 @@ async def main():
     out['ant']=(len(nj), sum(len(m['items']) for m in nj), sum(len(m['sentences']) for m in nj), len(set(pairs)), len({w['head'] for w in w7}), len({w['word'] for w in w7}), sorted({(m['category'], m['stage'], m['cefr']) for m in nj}))
     out['ant_bad']=[w['head'] for w in w7 if len(w.get('alts',[]))>4 or not w.get('pic','').startswith('<svg') or w['word'].lower() not in w['en'].lower()] + [i['word'] for m in nj for i in m['items'] if ' ↔ ' not in i['th']]
     check(out['ant']==(13, 132, 132, 132, 132, 132, [('antonyms','p56','A2')]) and not out['ant_bad'], 'Antonyms: 13 scenes, 132 pairs, none twice', (out['ant'], out['ant_bad']))
+    # 🧱 Suffixes: 20 scenes, 158 cards, none twice; importing them again updates them
+    d8=tempfile.mkdtemp()
+    subprocess.run([sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/suffixes.json'), d8], check=True, capture_output=True)
+    fj=[json.load(open(f)) for f in sorted(glob.glob(d8+'/*.json'))]
+    w8=[w for g in json.load(open(os.path.join(ROOT,'tools/list-scenes/suffixes.json')))['groups'] for w in g['words']]
+    out['suf']=(len(fj), sum(len(m['items']) for m in fj), sum(len(m['sentences']) for m in fj), len({w['word'] for w in w8}), sorted({(m['category'], m['stage'], m['cefr']) for m in fj}))
+    out['suf_bad']=[w['word'] for w in w8 if len(w.get('alts',[]))>4 or not w.get('pic','').startswith('<svg') or w['word'].lower() not in w['en'].lower() or (w.get('head') and w['sign']!='→')]
+    check(out['suf']==(20, 158, 158, 158, [('suffixes','m13','B1')]) and not out['suf_bad'] and all(m.get('replace') for m in fj), 'Suffixes: 20 scenes, 158 cards, none twice', (out['suf'], out['suf_bad']))
     finish('picture library: word lists', out, errs)
 asyncio.run(main())
