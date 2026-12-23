@@ -1,5 +1,5 @@
 // Piccab — The scene screen: auto-play, drawing the picture and boxes, switching views, edit-mode selection, the sub bar, tapping words, modes, the modal dialog.
-import { G, $, anchor, box, chips, clampX, el, ids, isMobile, itemIn, items, itemsOf, labelOf, langOk, LANGS, mean, NS, overlay, pk, progress, S, scene, shuffle, speak, store, sub, svg, tag, tally, toast, tx, UI, wrap } from './core.js';
+import { G, $, anchor, box, chips, clampX, el, ids, isMobile, itemIn, items, itemsOf, labelOf, langOk, LANGS, mean, NS, overlay, pk, progress, S, scene, shuffle, speak, store, sub, svg, synOf, tag, tally, toast, tx, UI, wrap } from './core.js';
 import { prog, saveScenes } from './progress.js';
 import { allWords, lastMode, LIB, markActive, recent, renderGallery, renderLibrary, streakPill, wordEl } from './home.js';
 import { isKept, listCards, openDeckPicker, sceneWord } from './decks.js';
@@ -288,6 +288,7 @@ function updateTag(){
   const wb=wordEl(it); txt.append(wb);
   { const c=S.lang==='en' && cefrKey(it.cefr); if(c) wb.append(el('span',{class:'cefrb','data-noi18n':'',text:CEFR_NAME[c],title:'ระดับคำศัพท์ CEFR'})); }
   if(mean(it)) txt.append(el('small',{text:mean(it)}));
+  { const sy=synOf(it); if(sy && sy.all.length>1) txt.append(el('small',{class:'syn'}, el('span',{text:'คำเหมือนอื่น'}), ': ', el('span',{'data-noi18n':'',text:sy.all.slice(1).join(', ')}))); }
   const kept=isKept(scene().id,id);
   const redraw = isList(scene()) && !isStudent() && S.mode==='learn' && (it.pic || scene().meta.picRetry || Object.values(scene().items).some(x=>x && x.pic))
     ? (it.pic ? el('button',{class:'say','aria-label':'วาดรูปนี้ใหม่',title:'วาดรูปนี้ใหม่ (ฟรี 3 ครั้งต่อชีท)',text:'🔄',onclick:e=>{ e.stopPropagation(); redrawPic(id); }})

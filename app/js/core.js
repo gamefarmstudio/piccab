@@ -180,6 +180,12 @@ function itemIn(it, lang){
 }
 // The meaning shown under a word, in the user's own language (none when an English speaker practises English)
 const mean=it=> !it ? '' : UI==='en' ? (it.lang ? (it.en||'') : '') : (it.th||'');
+// Synonym cards: the meaning is "happy = มีความสุข" and the word is one that means the same (joyful); alts are the others.
+// → { head:'happy', all:['joyful','cheerful',…] }, or null for any other word
+function synOf(it){
+  const m=it && !it.lang && /^([a-z][a-z' -]*) = .*[\u0E00-\u0E7F]/i.exec(String(it.th||''));
+  return m ? { head:m[1], all:[it.word].concat(it.alts||[]) } : null;
+}
 function itemsOf(sc, lang){
   lang=lang||S.lang; const src=(sc&&sc.items)||{};
   if(lang==='en') return src;
@@ -296,4 +302,4 @@ function anchor(id){
 }
 function clampX(elm, x, W){ const half=elm.offsetWidth/2+4; return Math.max(half, Math.min(W-half, x)); }
 
-export { $, anchor, artNote, box, BUILTIN, check, chips, clampX, cleanLang, countOpen, el, errPage, foldDe, HL, ic, ids, isMobile, itemIn, items, itemsOf, labelOf, langMap, langOk, LANGS, lev, LOC, mean, MQ, norm, normFor, NS, overlay, pk, progress, qcard, S, scene, scenes, shuffle, speak, store, sub, svg, tag, tally, thaiToday, toast, tx, UI, usageFlush, wrap };
+export { $, anchor, artNote, box, BUILTIN, check, chips, clampX, cleanLang, countOpen, el, errPage, foldDe, HL, ic, ids, isMobile, itemIn, items, itemsOf, labelOf, langMap, langOk, LANGS, lev, LOC, mean, MQ, norm, normFor, NS, overlay, pk, progress, qcard, S, scene, scenes, shuffle, speak, store, sub, svg, synOf, tag, tally, thaiToday, toast, tx, UI, usageFlush, wrap };

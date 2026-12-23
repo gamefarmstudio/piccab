@@ -1719,3 +1719,7 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .mgstep ul{margin:6px 0 0;padding-left:20px;color:#4a4458;font-size:14px;line-height:1.5}
 .mgbtn{margin-top:8px}
 .mgwhen{display:inline-block;margin-top:8px;font-size:13px;color:var(--muted)}
+
+.tag small.syn{color:#5b4fc4;white-space:normal;max-width:260px}
+.synq{font-size:14px;color:var(--muted);line-height:1.4}
+.synq b{font-family:'Fredoka',sans-serif;font-size:19px;color:var(--ink)}

@@ -1,5 +1,5 @@
 // Piccab — Practice games: quiz (typing), find (listen & tap), speaking.
-import { G, $, artNote, box, check, el, foldDe, ids, items, LANGS, lev, mean, normFor, pk, progress, qcard, S, scene, shuffle, speak, store, tally, toast } from './core.js';
+import { G, $, artNote, box, check, el, foldDe, ids, items, LANGS, lev, mean, normFor, pk, progress, qcard, S, scene, shuffle, speak, store, synOf, tally, toast } from './core.js';
 import { prog, progRaw, saveProg, srsAnswer } from './progress.js';
 import { accentKey, ask, closeModal, doFlash, openModal, refresh, renderChips, renderSub, sayOf, setHL, updateOverlay } from './scene.js';
 import { markActive, wordEl } from './home.js';
@@ -32,12 +32,15 @@ function positionQ(){
 function pattern(word,n){ let k=0; return [...word].map(c=>/[\p{L}\p{N}]/u.test(c)?(k++<n?c:'_'):(c===' '?' ':c)).join(' '); }
 function renderClue(){
   const c=$('#qclue'); c.innerHTML='';
-  const it=items()[G.quizId], lvl=G.help[G.quizId]||0;
-  if(lvl<1){ c.hidden=true; return; }
+  const it=items()[G.quizId], lvl=G.help[G.quizId]||0, sy=synOf(it);
+  if(lvl<1 && !sy){ c.hidden=true; return; }
   c.hidden=false;
+  if(sy) c.append(el('div',{class:'synq'}, el('b',{'data-noi18n':'',text:sy.head+' = ?'}), ' ', el('span',{text:'พิมพ์คำที่ความหมายเหมือนกัน'})));   // which word to answer for
+  if(lvl<1) return;
   if(mean(it)) c.append(el('div',{class:'th',text:'ความหมาย: '+mean(it)}));
   c.append(el('div',{class:'pat',text:pattern(it.word, lvl-1)}));
 }
+const synLine=it=>{ const y=synOf(it); return y.head+' = '+y.all.join(', '); };   // happy = joyful, cheerful, …
 function setMsg(kind,text){ const m=$('#qmsg'); m.className='msg'+(kind?' '+kind:''); m.textContent=text; }
 function shakeCard(){ qcard.classList.remove('shake'); void qcard.offsetWidth; qcard.classList.add('shake'); }
 $('#qform').addEventListener('submit', e=>{
@@ -51,13 +54,14 @@ $('#qform').addEventListener('submit', e=>{
     if(RD.key!==roundKey('quiz')) roundStart('quiz');
     if(!clean) roundMiss(id);
     srsAnswer(rp, scene().id, key, clean); if(clean) rp.star[key]=true; saveProg(); markActive(1); fxGood(id, xp);
-    setMsg('ok', (clean?'ถูกต้อง! เก่งมาก ★ ':'ถูกต้อง! ✓ ')+it.word+artNote(res)+(clean || rp.star[key] ? '' : ' · รอบหน้าพิมพ์เองโดยไม่ใช้ตัวช่วยจะได้ ★'));
+    setMsg('ok', (clean?'ถูกต้อง! เก่งมาก ★ ':'ถูกต้อง! ✓ ')+(synOf(it) ? synLine(it) : it.word)+artNote(res)+(clean || rp.star[key] ? '' : ' · รอบหน้าพิมพ์เองโดยไม่ใช้ตัวช่วยจะได้ ★'));
     speak(sayOf(id));
     updateOverlay(); renderSub();
     setTimeout(()=>{ if(G.quizId===id){ closeQuiz(); } const pp=prog();
-      if(!allBefore && ids().every(i=>pp.done[i])) roundEnd({ game:'quiz', right:ids().filter(i=>pp.star[i]).length, total:ids().length, title:'🎉 ทบทวนครบทุกคำแล้ว!', boss:true }); }, clean || rp.star[key] ? 1100 : 2400);
+      if(!allBefore && ids().every(i=>pp.done[i])) roundEnd({ game:'quiz', right:ids().filter(i=>pp.star[i]).length, total:ids().length, title:'🎉 ทบทวนครบทุกคำแล้ว!', boss:true }); }, synOf(it) ? 2400 : clean || rp.star[key] ? 1100 : 2400);
     return;
   }
+  if(synOf(it) && normFor(v,it)===normFor(synOf(it).head,it)){ setMsg('info','นี่คือคำที่โจทย์ให้มา ลองพิมพ์คำอื่นที่ความหมายเหมือนกัน'); shakeCard(); return; }   // not a miss
   G.qMiss[id]=true; fxBad(null);
   if(res.art==='wrong'){ setMsg('bad',`คำถูกแล้ว แต่ไม่ใช่ “${res.said}” — ลองเปลี่ยน der/die/das หรือพิมพ์แค่คำนาม`); shakeCard(); return; }
   const other=ids().find(o=>o!==id && check(v,items()[o]).ok);
