@@ -42,10 +42,31 @@ async def main():
         await A.set_input_files('.galfiles', files); await A.wait_for_selector('#mbox h3:has-text("นำเข้าคลังภาพ")', timeout=90000)
         out['result']=await A.inner_text('#mbox'); await A.click('#mbox button.primary'); await A.wait_for_timeout(1500)
         gs=fake('/rest/v1/gallery_scenes')
+        # tick all the drafts but one and publish them together
+        out['ticks']=[await A.locator('.galtick').count(), await A.is_disabled('.galgo')]
+        await A.check('.galall'); out['go_all']=await A.inner_text('.galgo')
+        keep=await A.locator('.galtick').first.get_attribute('data-id'); await A.locator('.galtick').first.uncheck()
+        out['go_some']=await A.inner_text('.galgo'); out['half']=await A.evaluate("document.querySelector('.galall').indeterminate")
+        await A.locator('.galpick').scroll_into_view_if_needed(); await A.screenshot(path=shot('gal_pick.png'))
+        await A.click('.galgo')
+        for _ in range(120):
+            await A.wait_for_timeout(500)
+            if await A.locator('.galtick').count()==1: break
+        out['left']=[g['id'] for g in fake('/rest/v1/gallery_scenes') if not g['published']]==[keep]
+        # the next import publishes straight away
+        out['pub_off']=not await A.is_checked('.galpub'); await A.check('.galpub')
+        await A.locator('.galimp').scroll_into_view_if_needed(); await A.screenshot(path=shot('gal_import.png'))
         await A.set_input_files('.galfiles', files2); await A.wait_for_selector('#mbox h3:has-text("นำเข้าคลังภาพ")', timeout=180000)
         out['result2']=await A.inner_text('#mbox'); await A.click('#mbox button.primary'); await A.wait_for_timeout(500)
         await b.close()
     src=v1
+    names={json.load(open(f))['title'] for f in files2 if f.endswith('.json')}
+    after=fake('/rest/v1/gallery_scenes'); out['drafts_after']=sorted(g['title'] for g in after if not g['published'])
+    keep_title=[g['title'] for g in after if g['id']==keep][0]
+    check(out['ticks']==[10, True] and out['go_all']=='เผยแพร่ที่เลือก (10)' and out['go_some']=='เผยแพร่ที่เลือก (9)' and out['half'], 'drafts: choose all, take one off', (out['ticks'], out['go_all'], out['go_some'], out['half']))
+    check(out['left'], 'the chosen drafts are published, the other stays a draft')
+    check(out['pub_off'] and out['drafts_after']==([] if keep_title in names else [keep_title]), 'import with "publish straight away" ticked: no new drafts', (out['pub_off'], out['drafts_after']))
+    check('เผยแพร่แล้ว' in out['result2'] and 'ยังเป็นฉบับร่าง' not in out['result2'], 'the import result says they are published', out['result2'][-300:])
     gs2=fake('/rest/v1/gallery_scenes')
     out['scenes']=sorted((g['category'], g['title'], g['word_count'], g.get('stage'), g.get('cefr'), g['level']) for g in gs)
     give=[g for g in gs if g['title']=='Phrasal verbs: give'][0]

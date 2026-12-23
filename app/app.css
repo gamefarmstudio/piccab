@@ -946,6 +946,9 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .galimp .galcatrow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}
 .galrow .galcatrow{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
 .galimp .chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.galpick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:8px;z-index:5}
+.galpick .chk{display:flex;gap:10px;align-items:center;margin:0;font-size:15px;font-weight:600}
+.galpick input,.galrow .galtick{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ink);cursor:pointer}
 .aitable tr.tot td{font-weight:700}
 @media (max-width:620px){ .galrow{flex-direction:column} .galrow .galthumb{width:100%} }
 .fbstrip{display:flex;align-items:center;justify-content:center;gap:7px;margin:22px auto 0;padding:8px 14px;border:none;border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
