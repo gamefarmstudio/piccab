@@ -94,7 +94,7 @@ function renderPicLib(){
 function galCard(g){
   const mine=galMine(g.id);
   return el('button',{class:'card lcard galcard',onclick:()=>openGalleryScene(g),'aria-label':'ดูฉาก '+g.title},
-    el('div',{class:'thumb'}, el('img',{alt:'',loading:'lazy',src:galImg(g,true)}),
+    el('div',{class:'thumb'+(g.cards?' sheet':'')}, el('img',{alt:'',loading:'lazy',src:galImg(g,true)}),
       mine ? el('span',{class:'own mine',title:'เก็บแล้ว'}, ic('check_circle-fill')) : null,
       el('span',{class:'cnts'},
         g.sentence_count ? el('span',{class:'cnt sent',title:`${g.sentence_count} ประโยค · เล่นเกมแต่งประโยคได้`}, '💬 ', String(g.sentence_count)) : null,
