@@ -10,6 +10,7 @@ import './js/testsheet.js';
 import './js/classtests.js';
 import './js/match.js';
 import './js/games.js';
+import './js/hear.js';
 import './js/sentence.js';
 import './js/editor.js';
 import './js/sheets.js';

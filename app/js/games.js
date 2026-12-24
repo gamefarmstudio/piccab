@@ -191,6 +191,12 @@ function spkCheck(alts, it){
   return best || {ok:false, said:alts[0]||''};
 }
 function spkLang(){ return S.lang==='en' ? (store.get(accentKey(), 'en-GB')||'en-GB') : (LANGS[S.lang].voices[0][0]); }
+// what to say when the microphone or the browser's speech recognition doesn't work
+function micErr(code){
+  return { 'not-allowed':'อนุญาตให้ใช้ไมโครโฟนก่อน (กดที่ไอคอนข้างช่องที่อยู่เว็บ)', 'service-not-allowed':'อนุญาตให้ใช้ไมโครโฟนก่อน (กดที่ไอคอนข้างช่องที่อยู่เว็บ)',
+      'no-speech':'ไม่ได้ยินเสียง ลองพูดใกล้ไมค์อีกครั้ง', 'audio-capture':'ไม่พบไมโครโฟนในเครื่องนี้', 'network':'ต้องต่ออินเทอร์เน็ตเพื่อฟังเสียง',
+      'language-not-supported':`เบราว์เซอร์นี้ยังฟังภาษา${LANGS[S.lang].name}ไม่ได้` }[code];
+}
 function spkListen(){
   if(!SR || !spk.target) return;
   if(spk.state==='listening'){ try{ spk.rec && spk.rec.stop(); }catch(e){} return; }
@@ -208,9 +214,7 @@ function spkListen(){
   };
   rec.onerror=e=>{
     spk.rec=null; spk.state='idle';
-    const msg={ 'not-allowed':'อนุญาตให้ใช้ไมโครโฟนก่อน (กดที่ไอคอนข้างช่องที่อยู่เว็บ)', 'service-not-allowed':'อนุญาตให้ใช้ไมโครโฟนก่อน (กดที่ไอคอนข้างช่องที่อยู่เว็บ)',
-      'no-speech':'ไม่ได้ยินเสียง ลองพูดใกล้ไมค์อีกครั้ง', 'audio-capture':'ไม่พบไมโครโฟนในเครื่องนี้', 'network':'ต้องต่ออินเทอร์เน็ตเพื่อฟังเสียง',
-      'language-not-supported':`เบราว์เซอร์นี้ยังฟังภาษา${LANGS[S.lang].name}ไม่ได้` }[e.error];
+    const msg=micErr(e.error);
     if(msg) toast(msg, 4000);
     renderSub();
   };
@@ -253,14 +257,14 @@ function spkSave(id, it, r){
   const pp=prog(); if(ids().every(i=>pp.done[i])) setTimeout(()=>toast('🎉 ผ่านครบทุกคำในฉากนี้แล้ว!'), 900);
   return clean;
 }
-function spkIntro(){
+function spkIntro(go, what){
   openModal(m=>{
     m.append(el('h3',{text:'🎤 ฝึกพูด'}),
-      el('p',{text:'แตะ 🎤 แล้วพูดชื่อของสิ่งที่ไฮไลต์'}),
+      el('p',{text:what||'แตะ 🎤 แล้วพูดชื่อของสิ่งที่ไฮไลต์'}),
       el('p',{class:'note'}, 'เสียงถูกแปลงเป็นข้อความโดยเบราว์เซอร์ (เช่น Google หรือ Apple) · Piccab ไม่เก็บเสียง', ' · ', el('a',{href:'/privacy#speak',target:'_blank',rel:'noopener',text:'อ่านเพิ่ม'})),
       el('p',{class:'note small',text:'ครั้งแรกเบราว์เซอร์จะถามสิทธิ์ใช้ไมโครโฟน ให้กด “อนุญาต”'}),
       el('div',{class:'row'}, el('span',{class:'sp'}), el('button',{text:'ยกเลิก',onclick:closeModal}),
-        el('button',{class:'primary',text:'🎤 เริ่มพูด',onclick:()=>{ store.set('pv-mic-ok',true); closeModal(); spkListen(); }})));
+        el('button',{class:'primary',text:'🎤 เริ่มพูด',onclick:()=>{ store.set('pv-mic-ok',true); closeModal(); (go||spkListen)(); }})));
   });
 }
 function renderSpeakSub(put){
@@ -295,4 +299,4 @@ function renderSpeakSub(put){
     el('span',{class:'pill',text:`ถูก ${spk.score} • เหลือ ${spk.queue.length+1}/${spk.total}`}));
 }
 
-export { closeQuiz, findReveal, findTap, lockNext, openQuiz, pattern, positionQ, renderSpeakSub, resetQuiz, spk, spkPick, spkStop, spkTarget, SR, startFind, startSpeak };
+export { closeQuiz, findReveal, findTap, lockNext, micErr, openQuiz, pattern, positionQ, renderSpeakSub, resetQuiz, spk, spkIntro, spkLang, spkPick, spkStop, spkTarget, SR, startFind, startSpeak };

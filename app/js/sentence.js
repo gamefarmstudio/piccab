@@ -7,6 +7,8 @@ import { G, el, ids, items, S, scene, shuffle, speak, store, tally, toast, UI } 
 import { saveScenes } from './progress.js';
 import { ask, doFlash, refresh, renderSub, setHL } from './scene.js';
 import { markActive } from './home.js';
+import { micErr, spkIntro, spkLang, SR } from './games.js';
+import { hearWords } from './hear.js';
 import { aiErr, aiNotice, aiWait } from './editor.js';
 import { aiAuth, isList } from './sheets.js';
 import { galAdded } from './gallery.js';
@@ -72,7 +74,7 @@ async function loadSentences(sc){
 
 // ---------- the round ----------
 const sentWords=en=>String(en).trim().split(/\s+/).filter(Boolean);
-function sentReset(){ sg=null; }
+function sentReset(){ sentMicStop(); sg=null; }
 // Level 2: where the scene's words are in a sentence (the word, an other name for it, or a plural) → [{id, i, n}]
 function sentSpots(s){
   const toks=sentWords(s.en), bare=t=>t.toLowerCase().replace(/[^a-z'-]/g,''), its=items(), want=new Set((s.words||[]).map(w=>String(w).toLowerCase()));
@@ -108,7 +110,7 @@ function sentNew(){
   const words=sentWords(s.en);
   let pool=shuffle(words.map((t,k)=>({ t, k })));
   if(words.length>1 && pool.every((x,j)=>x.t===words[j])) pool.push(pool.shift());   // never already in order
-  sg.cur={ s, words, pool, line:[], tries:0, state:'' };
+  sMic.heard=''; sg.cur={ s, words, pool, line:[], tries:0, state:'' };
 }
 // The boxes in the picture the sentence is about (its scene words), lit up as a hint.
 function sentIds(){
@@ -118,9 +120,51 @@ function sentIds(){
   const its=items();
   return ids().filter(id=>want.has(String(its[id].word||'').toLowerCase()));
 }
-function sentSay(){ if(sg && sg.cur) speak(sg.cur.s.en); }
+function sentSay(){ if(!sg || !sg.cur) return; const on=!!sMic.rec; sentMicStop(); sg.cur.listened=true; if(on) renderSub(); speak(sg.cur.s.en); }
+// ---------- 🎤 saying the sentence (level 1): the words said right, in order, move into the line ----------
+var sMic={ rec:null, heard:'' };
+function sentMicStop(){ const r=sMic.rec; sMic.rec=null; if(r){ try{ r.onresult=r.onerror=r.onend=null; r.abort(); }catch(e){} } }
+// the words of the line that are right from the start (the same word twice in a sentence: either tile will do)
+function sentRight(c){ let j=0; while(j<c.line.length && c.line[j].t===c.words[j]) j++; return j; }
+// put the first n words in place; true when that is more than before
+function sentPlace(c, n){
+  const have=sentRight(c); if(n<=have) return false;
+  c.pool.push(...c.line.splice(have));
+  for(let j=have; j<n; j++) c.line.push(...c.pool.splice(c.pool.findIndex(x=>x.t===c.words[j]),1));
+  c.said=true; return true;
+}
+function sentListen(){
+  const c=sg && sg.cur; if(!SR || !c || c.lv===2 || c.state) return;
+  if(sMic.rec){ try{ sMic.rec.stop(); }catch(e){} return; }                           // tapped again: that's all
+  if(!store.get('pv-mic-ok',false)){ spkIntro(sentListen, 'ดูความหมายกับคำที่สลับไว้ แล้วพูดทั้งประโยค คำที่พูดถูกจะเรียงให้เอง'); return; }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  const rec=new SR(), had=sentRight(c); let gotAny=false; sMic={ rec, heard:'' };
+  if(c.line.length>had) c.pool.push(...c.line.splice(had));                            // go on from the right start
+  rec.lang=spkLang(); rec.interimResults=true; rec.maxAlternatives=5; rec.continuous=false;
+  const mine=()=>sMic.rec===rec && sg && sg.cur===c && !c.state;
+  rec.onresult=e=>{
+    if(!mine()) return;
+    const rs=[...e.results], last=rs[rs.length-1], pre=rs.slice(0,-1).map(r=>r[0].transcript).join(' ');
+    gotAny=true; sMic.heard=(pre+' '+last[0].transcript).trim();
+    sentPlace(c, hearWords(c.words, had, [...last].map(x=>pre+' '+x.transcript)));
+    if(!c.pool.length){ sentMicStop(); c.note=''; tally('sent_speak'); sentCheck(); return; }
+    renderSub();
+  };
+  rec.onerror=e=>{ if(sMic.rec!==rec) return; const m=micErr(e.error); if(m) toast(m, 4000); sMic.rec=null; renderSub(); };
+  rec.onend=()=>{
+    if(!mine()) return;
+    sMic.rec=null; const n=sentRight(c);
+    c.stuck=n>had ? 0 : (c.stuck||0)+(gotAny ? 1 : 0);
+    c.note=!gotAny ? 'ไม่ได้ยินเสียง ลองพูดใกล้ไมค์อีกครั้ง' : n>had ? `ได้ ${n}/${c.words.length} คำแล้ว พูดต่อหรือแตะคำต่อไปได้เลย`
+      : c.stuck>1 ? 'ติดคำนี้อยู่ใช่ไหม แตะคำต่อไปเองก่อน แล้วค่อยพูดต่อได้' : 'ยังไม่ตรง ลองพูดอีกครั้งช้า ๆ หรือแตะคำเรียงเอง';
+    renderSub();
+  };
+  c.note=''; renderSub();
+  try{ rec.start(); }catch(e){ sMic.rec=null; renderSub(); }
+}
 function sentMove(from, to, k){
   const c=sg.cur; if(!c || c.state) return;
+  sentMicStop(); c.note='';
   const j=from.findIndex(x=>x.k===k); if(j<0) return;
   to.push(from.splice(j,1)[0]);
   if(!c.pool.length) sentCheck(); else renderSub();
@@ -128,8 +172,9 @@ function sentMove(from, to, k){
 function sentCheck(){
   const c=sg.cur;
   if(c.line.map(x=>x.t).join(' ')===c.words.join(' ')){
-    c.state='good'; if(!c.tries) sg.stars++;
-    renderSub(); speak(c.s.en); markActive(0,'sent'); if(!c.tries) fxGood(document.querySelector('#sub .sline'), 15); else fxSoft(15);
+    const star=c.star=!c.tries && !(c.said && c.listened);      // said after listening to it: right, but no ★
+    c.state='good'; if(star) sg.stars++;
+    renderSub(); speak(c.s.en); markActive(0,'sent'); if(star) fxGood(document.querySelector('#sub .sline'), 15); else fxSoft(15);
     setTimeout(()=>{ if(sg && sg.cur===c) sentNext(); }, 2200);
     return;
   }
@@ -142,6 +187,7 @@ function sentCheck(){
   }, 1000);
 }
 function sentNext(){
+  sentMicStop();
   sg.i++;
   if(sg.i<sg.order.length) sentNew();
   else {
@@ -151,7 +197,7 @@ function sentNext(){
   }
   renderSub(); setHL();
 }
-function sentSkip(){ const c=sg && sg.cur; if(!c || c.state==='good') return; if(c.lv!==2){ c.line=c.words.map((t,k)=>({ t, k })); c.pool=[]; } c.state='shown'; renderSub(); setHL(); speak(c.s.en); }
+function sentSkip(){ const c=sg && sg.cur; if(!c || c.state==='good') return; sentMicStop(); if(c.lv!==2){ c.line=c.words.map((t,k)=>({ t, k })); c.pool=[]; } c.state='shown'; renderSub(); setHL(); speak(c.s.en); }
 // Level 2: an answer, from the choices or a tap on the picture. Two wrong tries, then the answer shows.
 function sentAnswer(w, id){
   const c=sg && sg.cur; if(!c || c.lv!==2 || c.state) return false;
@@ -169,7 +215,7 @@ function sentAnswer(w, id){
 }
 // a tap on the picture while playing level 2
 function sentTap(id){ const it=items()[id]; return !!(it && sg && sg.cur && sg.cur.lv===2 && sentAnswer(it.word, id)); }
-function sentSetLv(lv){ if(lv===sentLv && sg && sg.lv===lv) return; sentLv=lv; store.set('pv-sentlv', lv); sentInit(); renderSub(); setHL(); }
+function sentSetLv(lv){ if(lv===sentLv && sg && sg.lv===lv) return; sentMicStop(); sentLv=lv; store.set('pv-sentlv', lv); sentInit(); renderSub(); setHL(); }
 
 // ---------- what shows under the picture ----------
 function sentLevels(){
@@ -198,7 +244,7 @@ function renderSentSub(put){
     onpointerdown:e=>sentDragStart(e, x, where), onclick:e=>{ if(e.currentTarget===sentDragged) return; sentMove(from, to, x.k); }});
   const line=el('div',{class:'sline'+(c.state?' '+c.state:'')},
     ...(c.line.length ? c.line.map(x=>tile(x, c.line, c.pool, 'line')) : [el('span',{class:'sph',text:'แตะหรือลากคำด้านล่าง มาเรียงเป็นประโยค'})]));
-  const th=UI==='en' ? '' : (c.s.th||'');
+  const th=UI==='en' ? '' : (c.s.th||''), mic=!!sMic.rec;
   put(el('div',{class:'sentgame'}, sentLevels(),
     el('div',{class:'shead'},
       el('button',{class:'say',text:'🔊','aria-label':'ฟังประโยค',title:'ฟังประโยค',onclick:sentSay}),
@@ -207,13 +253,15 @@ function renderSentSub(put){
       el('span',{class:'pill',text:`${sg.i+1}/${n} · ★ ${sg.stars}`})),
     line,
     el('div',{class:'spool'}, ...c.pool.map(x=>tile(x, c.pool, c.line, 'pool'))),
+    sMic.heard && !c.state && (mic || c.note) ? el('div',{class:'sheard'}, el('span',{text:'ได้ยิน: '}), el('span',{'data-noi18n':'',text:'“'+sMic.heard+'”'})) : null,
     el('div',{class:'srow'},
-      el('span',{class:'note small smsg',text: c.state==='good' ? (c.tries ? '✓ ถูกต้อง' : '✓ ถูกต้อง ได้ ★') : c.state==='bad' ? '✗ ยังไม่ถูก ลองอีกครั้ง' :
-        c.state==='shown' ? 'ประโยคที่ถูกคือแบบนี้' : c.tries ? 'คำที่อยู่ถูกที่แล้วจะอยู่ต่อ' : ''}),
+      el('span',{class:'note small smsg',role:'status',text: c.state==='good' ? (c.star ? '✓ ถูกต้อง ได้ ★' : '✓ ถูกต้อง') : c.state==='bad' ? '✗ ยังไม่ถูก ลองอีกครั้ง' :
+        c.state==='shown' ? 'ประโยคที่ถูกคือแบบนี้' : mic ? 'กำลังฟัง… พูดได้เลย' : c.note ? c.note : c.tries ? 'คำที่อยู่ถูกที่แล้วจะอยู่ต่อ' : ''}),
       el('span',{class:'grow'}),
       ownSentences() ? el('button',{class:'sflag',text:'🚩','aria-label':'ประโยคนี้แปลกหรือผิด เอาออก',title:'ประโยคนี้แปลกหรือผิด เอาออก',onclick:sentDrop}) : null,
       c.state==='shown' ? el('button',{class:'primary',text:'ต่อไป ›',onclick:sentNext})
-        : el('button',{text:'ข้าม ⏭',disabled:c.state?'':null,onclick:sentSkip})),
+        : SR && !c.state ? el('button',{type:'button',class:'smic'+(mic?' on':''),'aria-pressed':String(mic),onclick:sentListen}, el('span',{'aria-hidden':'true',text:mic?'⏹ ':'🎤 '}), el('span',{text:mic?'กำลังฟัง…':'พูดประโยค'})) : null,
+      c.state==='shown' ? null : el('button',{text:'ข้าม ⏭',disabled:c.state?'':null,onclick:sentSkip})),
     sentSource()));
 }
 
@@ -370,4 +418,4 @@ function sentTakeCefr(sc, its){
   if(n) saveScenes();
 }
 
-export { loadSentences, reloadSentBest, renderSentSub, sceneWordsIn, SENT, sentIds, sentModeShown, sentReset, sentTap };
+export { loadSentences, reloadSentBest, renderSentSub, sceneWordsIn, SENT, sentIds, sentMicStop, sentModeShown, sentReset, sentTap };

@@ -4,7 +4,7 @@ import { prog, saveScenes } from './progress.js';
 import { allWords, lastMode, LIB, markActive, recent, renderGallery, renderLibrary, streakPill, wordEl } from './home.js';
 import { isKept, listCards, openDeckPicker, sceneWord } from './decks.js';
 import { closeQuiz, findReveal, findTap, lockNext, openQuiz, positionQ, renderSpeakSub, resetQuiz, spk, spkPick, spkStop, spkTarget, startFind, startSpeak } from './games.js';
-import { loadSentences, renderSentSub, sentIds, sentModeShown, sentReset, sentTap } from './sentence.js';
+import { loadSentences, renderSentSub, sentIds, sentMicStop, sentModeShown, sentReset, sentTap } from './sentence.js';
 import { aiCtl, autoLangState, autoTranslate, drag, dragMove, drawing, drewAt, missingIn, openAI, openItemForm, orderHs, setDrawMode, TLfail, toSvg, translateAll, translateScene, translating, updDraft } from './editor.js';
 import { deleteScene, isList, openImport, openSheetMaker, redrawPic } from './sheets.js';
 import { openLogin } from './account.js';
@@ -147,7 +147,7 @@ function goHome(view){
   apReset();
   if(S.editing){ S.editing=false; G.selId=null; saveScenes(); }
   if(aiCtl) aiCtl.abort();
-  closeQuiz(true); spkStop(); G.pinnedId=G.hoverId=null; G.flash=null; fxReset();
+  closeQuiz(true); spkStop(); sentMicStop(); G.pinnedId=G.hoverId=null; G.flash=null; fxReset();
   try{ speechSynthesis.cancel(); }catch(e){}
   if(view==='path' || view==='journey' || view==='manuals') tally(view);
   S.view=(view==='library'||view==='words'||view==='class'||view==='admin'||view==='path'||view==='journey'||view==='manuals')?view:'home'; refresh(); renderGallery(); window.scrollTo(0,0);
@@ -591,7 +591,7 @@ svg.addEventListener('click', e=>{
 
 // ---------- modes / buttons ----------
 document.querySelectorAll('#modes button[data-mode]').forEach(b=>b.addEventListener('click',()=>{
-  apReset(); spkStop(); S.mode=b.dataset.mode; G.pinnedId=G.hoverId=null; G.flash=null; fxReset(); closeQuiz(true); tally('mode:'+S.mode); if(S.mode==='learn') markActive(0,'learn');
+  apReset(); spkStop(); sentMicStop(); S.mode=b.dataset.mode; G.pinnedId=G.hoverId=null; G.flash=null; fxReset(); closeQuiz(true); tally('mode:'+S.mode); if(S.mode==='learn') markActive(0,'learn');
   try{ speechSynthesis.cancel(); }catch(e){}
   if(isList(scene())) renderScene();   // a word sheet shows the English words only while learning
   if(S.mode==='sent') sentReset();

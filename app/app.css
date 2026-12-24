@@ -1765,3 +1765,12 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .mbox .remoff{display:block;margin:12px auto 0;font-size:14px}
 .remmsg:empty{display:none}
 .remmsg{color:var(--ink);font-weight:600}
+
+/* 🎤 say the sentence */
+.sentgame .smic{font-weight:700;border-color:#d9cff2;background:var(--lav)}
+.sentgame .smic.on{background:var(--pink);border-color:var(--pink);color:#fff;animation:smic 1.2s ease-in-out infinite}
+@keyframes smic{ 50%{box-shadow:0 0 0 7px rgba(254,94,122,.18)} }
+@media (prefers-reduced-motion:reduce){ .sentgame .smic.on{animation:none} }
+.sentgame .sheard{color:var(--muted);font-size:14.5px;margin-top:2px}
+.sentgame .srow button{white-space:nowrap}
+@media (max-width:640px){ .sentgame .srow{flex-wrap:wrap} .sentgame .srow .smsg{flex:1 1 100%} .sentgame .srow .smsg:empty{display:none} }
