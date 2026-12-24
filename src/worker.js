@@ -37,6 +37,7 @@
 // endpoint cannot be used as a general-purpose proxy to an AI API.
 
 import { pageHeaders } from './csp.js';
+import { pushRoutes, sendReminders } from './push.js';
 const DEFAULT_MODEL = 'claude-haiku-5-5';
 
 // Supabase project (public values: the publishable key is meant for browsers; data is protected by RLS).
@@ -90,6 +91,10 @@ const LEVELS = {
 export default {
   // 📧 the weekly summary to parents (cron in wrangler.jsonc)
   async scheduled(event, env, ctx) {
+    if (event.cron === '*/10 * * * *') {      // 🔔 daily reminders, each account at its own time
+      ctx.waitUntil(sendReminders(env, q).then(r => { if (r.accounts || r.why) console.log('reminders', JSON.stringify(r)); }).catch(e => console.log('reminders failed', e && e.message)));
+      return;
+    }
     ctx.waitUntil(weeklyDigest(env).then(r => console.log('weekly digest', JSON.stringify(r))).catch(e => console.log('weekly digest failed', e && e.message)));
     ctx.waitUntil(cleanTestPhotos(env).then(r => console.log('test photos', JSON.stringify(r))));   // 📷 past their keep date
   },
@@ -120,6 +125,7 @@ export default {
       return translate(request, env);
     }
     if (url.pathname.startsWith('/api/img/')) return image(request, env, url);
+    if (url.pathname === '/api/push' || url.pathname.startsWith('/api/push/')) return pushRoutes(request, env, url, { q, json, error, userInfo });
     if (url.pathname === '/api/account') return deleteAccount(request, env);
     if (url.pathname === '/api/shares') return listShares(request, env);
     if (url.pathname === '/api/classes' || url.pathname.startsWith('/api/classes/')) return classes(request, env, url, ctx);
@@ -1957,7 +1963,7 @@ async function clientError(request, env) {
 // Usage counts: only names from this list, small numbers, no ids.
 export const USAGE_EVENTS = ['open', 'open_signed', 'update_reload', 'mail_on', 'mail_off', 'mail_preview', 'new_device', 'age:0', 'age:1-6', 'age:7-29', 'age:30+', 'ui:en', 'lang:de', 'installed',
   'mode:learn', 'mode:quiz', 'mode:find', 'mode:speak', 'mode:sent', 'review', 'mock', 'scene_new', 'ai_scene', 'sheet_new', 'share', 'class_join', 'family_new', 'report_view', 'report_share', 'feedback', 'gallery_add',
-  'sent_round', 'sent_ai', 'path', 'stage:p12', 'stage:p34', 'stage:p56', 'stage:m13', 'stage:m46', 'stage:adult', 'print_cards', 'journey', 'badge', 'find_reveal', 'combo', 'round_end', 'round_3stars', 'chest_c', 'chest_r', 'chest_l', 'quest', 'quest_all', 'challenge_normal', 'challenge_time', 'challenge_hearts', 'hearts_out', 'boss', 'boss_win', 'sheet_pics', 'sheet_pics_retry', 'sheet_pic_redraw', 'match', 'test_sheet', 'focus'];
+  'sent_round', 'sent_ai', 'path', 'stage:p12', 'stage:p34', 'stage:p56', 'stage:m13', 'stage:m46', 'stage:adult', 'print_cards', 'journey', 'badge', 'find_reveal', 'combo', 'round_end', 'round_3stars', 'chest_c', 'chest_r', 'chest_l', 'quest', 'quest_all', 'challenge_normal', 'challenge_time', 'challenge_hearts', 'hearts_out', 'boss', 'boss_win', 'sheet_pics', 'sheet_pics_retry', 'sheet_pic_redraw', 'match', 'test_sheet', 'focus', 'push_on', 'push_off', 'push_open'];
 export function cleanUsage(b) {
   const out = {};
   const ev = (b && typeof b.events === 'object' && b.events) || {};
