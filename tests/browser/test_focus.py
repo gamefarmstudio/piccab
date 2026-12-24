@@ -86,8 +86,8 @@ async def main():
             if g['id'] in ('idiomuaa', 'idiomwaa'): g['sentence_count'] = 2; g['sentences'] = [{'en': f'My idiom {g["id"][5]}{c} works.', 'th': 'ก', 'words': [f'idiom {g["id"][5]}{c}']} for c in 'ab']
         q = await page(w=1200, h=900, seed={**SEED, 'pv-focus': {'ids': ['cat:idioms'], 'at': 1}, 'pv-sentbest': {'sU': {'stars': 1, 'n': 2}}}); await q.click('.fgo'); await q.wait_for_timeout(1200)
         await q.click('#modes button[data-mode="sent"]'); await q.wait_for_timeout(300); out['s1'] = ' '.join((await q.inner_text('#catbar')).split())
-        for w in ('My', 'idiom', 'w', 'works'):
-            t = q.locator('.spool .stile'); n = [i for i, x in enumerate(await t.all_inner_texts()) if x.strip(' .').lower().startswith(w.lower())]; await t.nth(n[0]).click(); await q.wait_for_timeout(60)
+        for w in (('my',), ('idiom',), ('wa', 'wb'), ('works',)):      # the tiles are shuffled
+            t = q.locator('.spool .stile'); n = [i for i, x in enumerate(await t.all_inner_texts()) if x.strip(' .').lower() in w]; await t.nth(n[0]).click(); await q.wait_for_timeout(60)
         if await q.locator('.sentgame .primary:not(.smic)').count(): await q.click('.sentgame .primary:not(.smic)')
         await q.wait_for_timeout(1900); out['s2'] = ' '.join((await q.inner_text('#catbar')).split()); out['half'] = await q.evaluate("document.body.innerText.includes('มาครึ่งทางแล้ว')"); await q.screenshot(path=shot('catbar_sent.png'))
         await b.close()
