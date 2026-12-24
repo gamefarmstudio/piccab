@@ -9,8 +9,11 @@ async def fwd(r):
     resp = await r.fetch(url=r.request.url.replace('https://oftzpfyydnmahkntucnj.supabase.co', FAKE)); await r.fulfill(response=resp)
 
 def fake(path): return json.load(urllib.request.urlopen(urllib.request.Request(FAKE + path, headers={'apikey': 'sb_secret_test'})))
-# headless Chrome has no push service to subscribe with: a stand-in with real keys
+# headless Chrome has no push service to subscribe with: a stand-in with real keys. Playwright's own Chromium (headless
+# shell, as on CI) always says notifications are blocked: the page is told they are allowed, and only a browser that
+# really allows them shows the push.
 STUB = """(()=>{ const b=x=>btoa(String.fromCharCode(...new Uint8Array(x))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,''); let cur=null;
+  window.__real=Notification.permission; window.__perm='granted'; Object.defineProperty(Notification,'permission',{ get:()=>window.__perm });
   Notification.requestPermission=async()=>window.__deny ? 'default' : 'granted';
   PushManager.prototype.getSubscription=async()=>cur;
   PushManager.prototype.subscribe=async o=>{ const k=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']), p=b(await crypto.subtle.exportKey('raw',k.publicKey)), a=b(crypto.getRandomValues(new Uint8Array(16)));
@@ -43,10 +46,13 @@ async def main():
         await pg.evaluate("localStorage.setItem('pv-focus', JSON.stringify({ids:['cat:idioms','mine'],at:Date.now()}))"); await pg.reload(); await pg.wait_for_timeout(9000)
         out['names'] = fake('/rest/v1/push_prefs')[0]['plan']['names']; out['home'] = await pg.inner_text('.fremind')
         # a push arrives
+        out['real'] = await pg.evaluate('window.__real')
         cdp = await ctx.new_cdp_session(pg); regs = []; cdp.on('ServiceWorker.workerRegistrationUpdated', lambda e: regs.extend(e['registrations'])); await cdp.send('ServiceWorker.enable'); await pg.wait_for_timeout(500)
         rid = [r['registrationId'] for r in regs if not r['isDeleted']][0]
         await cdp.send('ServiceWorker.deliverPushMessage', {'origin': SITE, 'registrationId': rid, 'data': json.dumps({'title': '🔁 ถึงเวลาทบทวนคำศัพท์', 'body': 'วันนี้มีคำถึงรอบ 4 คำ', 'url': '/app?from=push'})}); await pg.wait_for_timeout(1200)
         out['shown'] = await pg.evaluate("navigator.serviceWorker.getRegistration('/').then(r=>r.getNotifications()).then(l=>l.map(n=>[n.title,n.body,n.tag,n.data.url]))")
+        # blocked in the browser: how to allow it
+        await pg.evaluate("window.__perm='denied'; document.querySelector('#remindLink').click()"); await pg.wait_for_timeout(300); out['blocked'] = await pg.inner_text('#mbox'); await pg.click('#mbox button >> nth=0'); await pg.evaluate("window.__perm='granted'")
         # off, on again, and off by signing out
         await pg.evaluate("document.querySelector('#remindLink').click()"); await pg.wait_for_selector('#remAt'); out['again'] = await pg.input_value('#remAt')
         if not await pg.locator('.remoff').count(): out['off'] = 'no button'
@@ -64,9 +70,10 @@ async def main():
     check('18:30' in out['on'] and out['opts'] == [True, 65], 'on at the chosen time', (out['on'], out['opts']))
     check(out['saved'] == [1, 'https://fcm.googleapis.com/fcm/send/', 1110, 'Asia/Bangkok', True, [1, 1], 15, []] and not out['key_private'], 'the device, the time and the words due are saved', out['saved'])
     check(out['names'] == ['idioms', 'ฉากของฉัน'] and '18:30' in out['home'], 'the groups being practised go into the reminder; home shows the time', (out['names'], out['home']))
-    check(out['shown'] == [['🔁 ถึงเวลาทบทวนคำศัพท์', 'วันนี้มีคำถึงรอบ 4 คำ', 'piccab-daily', '/app?from=push']], 'a push is shown', out['shown'])
+    check(out['real'] != 'granted' or out['shown'] == [['🔁 ถึงเวลาทบทวนคำศัพท์', 'วันนี้มีคำถึงรอบ 4 คำ', 'piccab-daily', '/app?from=push']], 'a push is shown', out['shown'])
     check(out['again'] == '1110' and out['off'][:2] == [0, False] and out['on2'] == 1, 'off and on again', (out['again'], out['off'], out['on2']))
     check('18:30' in out['acct'] and out['signed_out'] == 0, 'in the account menu; signing out stops it on this device', (out['acct'][:200], out['signed_out']))
+    check('ถูกปิดไว้' in out['blocked'] and 'อนุญาต' in out['blocked'], 'blocked: says how to allow it', out['blocked'])
     check('Chrome' in out['line'] and 'หน้าจอโฮม' in out['ios'], 'LINE and iPhone: what to do instead', (out['line'], out['ios']))
     finish('🔔 daily reminder', out, errs)
 asyncio.run(main())
