@@ -1600,3 +1600,4 @@ import { weeklyDigest, digestMail, weekSummary, unsubLink } from '../src/worker.
   globalThis.fetch = saved;
   console.log('weekly e-mail tests passed');
 }
+await import('./push.test.mjs');   // 🔔 daily reminders

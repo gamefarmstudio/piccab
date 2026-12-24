@@ -8,6 +8,7 @@ import { FR, loadFriends, renderFriends, setSocialBadge } from './friends.js';
 import { ADM, checkAdmin } from './admin.js';
 import { openMyShares } from './share.js';
 import { accessToken, SYNC, syncNow, syncSignedOut, syncText } from './sync.js';
+import { openRemind, remindLabel, remindSignOut, remindStart } from './remind.js';
 
 // ---------- account (Supabase Auth: email one-time code) ----------
 const SB_URL='https://oftzpfyydnmahkntucnj.supabase.co';
@@ -221,13 +222,14 @@ function openAccount(){
       aiCredits ? el('p',{class:'note',id:'creditNote',text:creditText()}) : null,
       el('div',{class:'row'},
         el('button',{text:'🔗 ลิงก์ที่แชร์',onclick:openMyShares}),
+        el('button',{text:remindLabel(),onclick:()=>{ closeModal(); openRemind(); }}),
         ADM.ok ? el('button',{text:'🛡️ ดูแลระบบ',onclick:()=>{ closeModal(); goHome('admin'); }}) : null,
         el('button',{text:'🔄 ซิงค์ตอนนี้',onclick:async e=>{ e.target.disabled=true; await syncNow(true); const n=$('#syncNote'); if(n) n.textContent=syncText(); e.target.disabled=false; }}),
         el('button',{class:'danger',text:'ออกจากระบบ',onclick:async e=>{
           e.target.disabled=true; e.target.textContent='กำลังบันทึก…';
           await syncNow(false);
           if(SYNC.state==='error' && !(await ask('ยังซิงค์ข้อมูลล่าสุดขึ้นบัญชีไม่สำเร็จ ถ้าออกจากระบบตอนนี้ การเปลี่ยนแปลงล่าสุดในเครื่องนี้อาจหาย ออกจากระบบเลยไหม?','ออกจากระบบ'))) return;
-          await sb.auth.signOut(); closeModal(); toast('ออกจากระบบแล้ว'); }}),
+          await remindSignOut(); await sb.auth.signOut(); closeModal(); toast('ออกจากระบบแล้ว'); }}),
         el('span',{class:'sp'}), el('button',{class:'primary',text:'ปิด',onclick:closeModal})),
       el('div',{class:'acctlinks'},
         el('button',{type:'button',class:'linkbtn small',text:'💬 ส่งความเห็น',onclick:()=>{ closeModal(); openFeedback(); }}), ' · ',
@@ -295,6 +297,7 @@ function initSb(){
     if(location.href.endsWith('#') || /[#&](access_token|refresh_token)=/.test(location.hash)){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
     if(user && user.id!==before){ setTimeout(()=>syncNow(true),0); if(aiCredits && !isStudent()) loadCredits(); setTimeout(reportClassProgress, 4000); if(store.get('pv-friends-on',false)) setTimeout(()=>loadFriends().then(()=>{ if(S.view==='class' && FR.tab==='friends') renderFriends(); }), 2500); }
     if(!user && before){ FR.data=null; setSocialBadge(0); ADM.ok=false; }
+    if(user && user.id!==before) setTimeout(remindStart, 7000);   // 🔔 after the first sync
     if(user && user.id!==before && !isStudent()) checkAdmin();   // signed in (or first load with a session)
     if(user && store.get('pv-usage-signed','')!==thaiToday()){ store.set('pv-usage-signed',thaiToday()); tally('open_signed'); }
     if(!user && before){ G.aiLeft=null; CL.list=null; setTimeout(()=>syncSignedOut(),0); }
