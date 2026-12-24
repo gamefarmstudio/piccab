@@ -111,6 +111,24 @@ async function assetFromCache(req, e) {
   return net;
 }
 
+// 🔔 The daily reminder (src/push.js): show it; a tap opens the app (or brings it to the front).
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data.json() || {}; } catch (x) {}
+  e.waitUntil(self.registration.showNotification(String(d.title || 'Piccab'), {
+    body: String(d.body || ''), icon: '/icon-192.png', badge: '/icon-maskable-192.png', tag: 'piccab-daily', renotify: true, data: { url: d.url } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  let to = new URL('/app', self.location.origin);
+  try { const u = new URL((e.notification.data || {}).url || '/app', self.location.origin); if (u.origin === to.origin) to = u; } catch (x) {}
+  e.waitUntil((async () => {
+    const open = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).find(c => new URL(c.url).pathname === '/app');
+    if (open) { try { return await open.focus(); } catch (x) {} }
+    return self.clients.openWindow(to.href);
+  })());
+});
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;

@@ -6,6 +6,7 @@ import { reportFriendStatsSoon } from './friends.js';
 import { achCheckSoon } from './journey.js';
 import { sendReportSoon } from './report.js';
 import { syncSoon } from './sync.js';
+import { remindSoon } from './remind.js';
 
 // ---------- spaced repetition ----------
 // A passed word is due again after 1, 3, 7, 14, 30, 60, 120 days. Typing it right with no help moves it up a step;
@@ -62,6 +63,7 @@ function saveProg(){
   if(typeof reportFriendStatsSoon==='function') reportFriendStatsSoon();
   if(typeof sendReportSoon==='function') sendReportSoon();
   if(typeof achCheckSoon==='function') achCheckSoon();
+  if(typeof remindSoon==='function') remindSoon();
 }
 Object.values(progress).forEach(p=>{ if(p) Object.defineProperty(p,'_sig',{value:JSON.stringify([p.done||{},p.star||{}]),writable:true,configurable:true,enumerable:false}); });
 // ---------- local persistence ----------

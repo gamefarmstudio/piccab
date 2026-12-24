@@ -1757,3 +1757,11 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .fopt small{color:var(--muted)}
 .mfocus{margin:0 0 12px;padding:8px 16px;border-radius:999px;font-weight:600}
 .mfocus.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* 🔔 daily reminder */
+.fremind{display:block;margin:2px 0 0 4px;font-size:14px}
+.mbox .remrow{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--ink)}
+.mbox .remrow select{width:auto;font-size:18px;font-weight:700;padding:8px 12px}
+.mbox .remoff{display:block;margin:12px auto 0;font-size:14px}
+.remmsg:empty{display:none}
+.remmsg{color:var(--ink);font-weight:600}

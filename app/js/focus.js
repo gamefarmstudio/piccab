@@ -9,10 +9,11 @@ import { allWords, lastMode, recent, renderGallery } from './home.js';
 import { startDueReview } from './decks.js';
 import { catName, GAL, loadGallery } from './gallery.js';
 import { MAN, manualProg, manuals, nextChapter, practise, TIERS } from './manuals.js';
+import { remindButton, remindSoon } from './remind.js';
 
 const FOCUS_MINE='mine';
 function focusIds(){ const v=store.get('pv-focus',null); return v && Array.isArray(v.ids) ? v.ids.filter(x=>x===FOCUS_MINE || /^cat:[a-z][a-z0-9-]*$/.test(x)) : []; }
-function setFocus(ids){ store.set('pv-focus',{ ids:[...new Set(ids)], at:Date.now() }); }
+function setFocus(ids){ store.set('pv-focus',{ ids:[...new Set(ids)], at:Date.now() }); remindSoon(); }
 function toggleFocus(id){ const ids=focusIds(), on=!ids.includes(id); setFocus(on ? [...ids,id] : ids.filter(x=>x!==id)); return on; }
 
 // library scene → its category, and the categories' names: kept on the device too, so this works offline
@@ -90,7 +91,7 @@ function focusSection(all){
   return el('div',{class:'focus'},
     el('div',{class:'hsec'}, el('h3',{}, el('span',{'aria-hidden':'true',text:'🎯'}), 'กำลังฝึก'),
       el('button',{type:'button',class:'linkbtn fchange',onclick:openFocusPicker,text:'เปลี่ยน'})),
-    ...ids.map(id=>focusRow(id, due[id]||0)));
+    ...ids.map(id=>focusRow(id, due[id]||0)), remindButton('linkbtn fremind'));
 }
 // words due in the groups not chosen
 function otherDue(all){
@@ -126,4 +127,4 @@ async function openFocusPicker(){
   });
 }
 
-export { focusIds, focusSection, inFocus, otherDue, scopeWords, toggleFocus };
+export { FOCUS_MINE, focusIds, focusSection, groupName, inFocus, otherDue, scopeWords, toggleFocus };

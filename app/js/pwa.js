@@ -80,4 +80,4 @@ setInterval(()=>{ if(!document.hidden) updCheck(false); }, 30*60*1000);
 if(oauthErr) setTimeout(()=>toast(/access_denied|cancel/i.test(oauthErr.code+' '+oauthErr.desc) ? 'ยกเลิกการเข้าสู่ระบบด้วย Google แล้ว' : 'เข้าสู่ระบบด้วย Google ไม่สำเร็จ: '+oauthErr.desc, 5000), 400);
 { const f=store.get('pv-flash',null); if(f){ try{ localStorage.removeItem('pv-flash'); }catch(e){} setTimeout(()=>toast(f,4000),300); } }
 
-export { installApp, installAvailable, installUi, openInstallHelp };
+export { installApp, installAvailable, installUi, isIOS, isStandalone, openInstallHelp };

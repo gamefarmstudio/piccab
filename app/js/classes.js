@@ -12,6 +12,7 @@ import { titleSendSoon, titleTag } from './manuals.js';
 import { openMemberReport, proBadge, proLocked, renderReport, reportLine, setReportOn } from './report.js';
 import { copyLink, importShare, myShares, openImported, picturesUploaded, shareApi, shareErr, shareKey, shareLinkNative, sharePayload } from './share.js';
 import { accessToken, syncText } from './sync.js';
+import { remindSignOut } from './remind.js';
 
 // ---------- 🎓 classrooms ----------
 // Teachers (accounts with an e-mail) make a class and assign scenes / word decks (share links).
@@ -658,7 +659,7 @@ function openStudentAccount(){
     el('div',{class:'acctlinks'},
       el('button',{class:'linkbtn small',text:'ออกจากระบบ',onclick:async()=>{
         if(!(await ask('ออกจากบัญชีนักเรียน? จะกลับมาใช้บัญชีนี้ไม่ได้อีก ความคืบหน้าในห้องเรียนจะหายจากเครื่องนี้','ออกจากระบบ'))) return;
-        await sb.auth.signOut(); toast('ออกจากระบบแล้ว'); }}), ' · ',
+        await remindSignOut(); await sb.auth.signOut(); toast('ออกจากระบบแล้ว'); }}), ' · ',
       el('a',{href:'/privacy',target:'_blank',text:'นโยบายความเป็นส่วนตัว'}), ' · ',
       el('button',{class:'linkbtn small danger-link',text:'ลบบัญชีและข้อมูล',onclick:openDeleteAccount}))));
 }
