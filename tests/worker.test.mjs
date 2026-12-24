@@ -1601,3 +1601,4 @@ import { weeklyDigest, digestMail, weekSummary, unsubLink } from '../src/worker.
   console.log('weekly e-mail tests passed');
 }
 await import('./push.test.mjs');   // 🔔 daily reminders
+await import('./hear.test.mjs');   // 🎤 saying a sentence
