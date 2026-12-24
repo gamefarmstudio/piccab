@@ -6,6 +6,7 @@ import { LIB, renderGallery, renderHome } from './home.js';
 import { SENT } from './sentence.js';
 import { ADM, adminApi } from './admin.js';
 import { renderPath, stageLabel } from './path.js';
+import { levelBadge, setLevel } from './level.js';
 import { renderCatBar } from './catbar.js';
 import { blobToDataUrl } from './share.js';
 import { saveSyncMem, SYNC, syncDeleted } from './sync.js';
@@ -132,7 +133,7 @@ function renderPicLib(){
     vis.length ? el('div',{class:'libgrid galgrid'}, ...vis.map(galCard)) : el('p',{class:'libempty',text:'ไม่พบฉากในคลังภาพที่ตรงกับคำค้น'}));
 }
 function galCard(g){
-  const mine=galMine(g.id);
+  const mine=galMine(g.id), own=mine && scenes().find(x=>x.id===mine), L=own ? setLevel(own,'en') : null;
   return el('button',{class:'card lcard galcard',onclick:()=>openGalleryScene(g),'aria-label':'ดูฉาก '+g.title},
     el('div',{class:'thumb'+(g.cards?' sheet':'')}, el('img',{alt:'',loading:'lazy',src:galImg(g,true)}),
       mine ? el('span',{class:'own mine',title:'เก็บแล้ว'}, ic('check_circle-fill')) : null,
@@ -140,7 +141,8 @@ function galCard(g){
         g.sentence_count ? el('span',{class:'cnt sent',title:`${g.sentence_count} ประโยค · เล่นเกมแต่งประโยคได้`}, '💬 ', String(g.sentence_count)) : null,
         el('span',{class:'cnt',title:`${g.word_count} คำ`}, ic('sell-fill'), String(g.word_count)))),
     el('div',{class:'cbody'}, el('b',{text:g.title}),
-      el('div',{class:'meta2'}, UI==='en' ? null : el('span',{'data-noi18n':'',text:g.title_th||''}), el('span',{class:'lv','data-noi18n':'',text:stageLabel(g)}))));
+      el('div',{class:'meta2'}, UI==='en' ? null : el('span',{'data-noi18n':'',text:g.title_th||''}), el('span',{class:'lv','data-noi18n':'',text:stageLabel(g)})),
+      own && L.passed ? el('div',{class:'glv'}, levelBadge(L.lv), el('span',{class:'mpct','data-noi18n':'',text:L.pct+'%'})) : null));
 }
 function openGalleryScene(g){
   const mine=galMine(g.id), cat=((GAL.data&&GAL.data.categories)||[]).find(c=>c.id===g.category);

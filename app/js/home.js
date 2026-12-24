@@ -12,6 +12,7 @@ import { renderAdmin } from './admin.js';
 import { renderPicLib } from './gallery.js';
 import { pathTile, renderPath } from './path.js';
 import { achCheckSoon, journeyTile, renderJourney } from './journey.js';
+import { levelBadge, setLevel } from './level.js';
 import { manualTile, renderManuals } from './manuals.js';
 import { focusIds, focusSection, inFocus, otherDue, scopeWords } from './focus.js';
 import { sceneStars, starsEl } from './rounds.js';
@@ -104,7 +105,7 @@ function labeledImg(sc, ar){
   return sv;
 }
 function sceneCard(sc, lib){   // lib: {hit} in the library — adds who made it, when it was opened and a search hit
-  const {n,d}=progOf(sc), full=n&&d===n, own=sc.builtin?'ตัวอย่าง':'ของฉัน';
+  const {n,d}=progOf(sc), full=n&&d===n, L=setLevel(sc), own=sc.builtin?'ตัวอย่าง':'ของฉัน';
   return el('button',{class:'card'+(lib?' lcard':''),onclick:()=>openPreview(sc.id),'aria-label':'ดูตัวอย่างฉาก '+sc.name},
     el('div',{class:'thumb'+(cardLike(sc.items)?' sheet':'')}, el('img',{alt:'',loading:'lazy',src:sceneImg(sc)}),
       lib ? el('span',{class:'own '+(sc.builtin?'smp':'mine'),title:own}, ic(sc.builtin?'auto_stories':'person')) : null,
@@ -112,7 +113,7 @@ function sceneCard(sc, lib){   // lib: {hit} in the library — adds who made it
       n?el('span',{class:'cnt'+(full?' full':''),title:`${n} คำ`}, ic(full?'check_circle-fill':'sell-fill'), String(n)):null),
     el('div',{class:'cbody'},
       el('b',{text:sc.name}),
-      n ? el('div',{class:'meta2'+(full?' okt':'')}, el('span',{text:`${d}/${n}`}), full ? ic('check_circle') : el('span',{text:Math.round(d/n*100)+'%'}))
+      n ? el('div',{class:'meta2'}, el('span',{text:`${d}/${n}`}), levelBadge(L.lv))
         : el('div',{class:'meta2'}, el('span',{text:'ยังไม่มีคำศัพท์'})),
       progBar(n,d),
       lib ? el('span',{class:'ago'}, ic('schedule'), ago(recent[sc.id] || (sc.builtin?0:sceneTime(sc)))) : null,
