@@ -6,7 +6,7 @@
 import { $, el, ic, progress, S, scenes, store, tally, toast, UI } from './core.js';
 import { dayNo, srsOf } from './progress.js';
 import { goHome, openScene } from './scene.js';
-import { renderGallery } from './home.js';
+import { recent, renderGallery } from './home.js';
 import { startDueReview } from './decks.js';
 import { user } from './account.js';
 import { classApi } from './classes.js';
@@ -14,6 +14,7 @@ import { reportFriendStatsSoon } from './friends.js';
 import { addGalleryScene, catName, GAL, galMine, loadGallery } from './gallery.js';
 import { stageLabel } from './path.js';
 import { ACH, showAchPop } from './journey.js';
+import { focusIds, toggleFocus } from './focus.js';
 
 var MAN={ open:null, sent:null, t:null };
 var TIERS=[
@@ -48,6 +49,12 @@ function manualProg(m){
   let tier=0;
   if(s.n && ch.every(c=>c.sid)) for(const T of TIERS){ if(s[T.k]>=s.n) tier=T.t; else break; }
   return { ...s, tier, ch };
+}
+// where to go on: the chapter practised last that isn't through this step yet, then any started one, then the first new one
+function nextChapter(P, goal){
+  if(!goal) return null;
+  const left=P.ch.filter(c=>!c.sid || c[goal.k]<c.n), mine=left.filter(c=>c.sid);
+  return mine.sort((a,b)=>(recent[b.sid]||0)-(recent[a.sid]||0))[0] || left[0] || null;
 }
 const plainName=c=>UI==='en' ? c.name_en : String(c.name_th||'').replace(/\s*\([^)]*\)\s*$/,'');
 function titleName(code){
@@ -124,7 +131,7 @@ function guideBox(m, P, goal){
     { T:TIERS[1], lines:['แท็บ ⌨️ ทบทวน: พิมพ์ถูกเอง ไม่กด 💡 คำใบ้ 🔊 ฟัง หรือดูเฉลย และไม่ตอบผิดก่อน', 'คำที่ได้ ✓ แต่ยังไม่มี ★: แตะคำนั้นแล้วพิมพ์ใหม่ · ถ้าเพิ่งใช้ตัวช่วยกับคำนั้น ให้ออกแล้วเข้าบทอีกครั้งก่อน'],
       btn:()=>{ const c=chap('stars'); return c && c.sid ? go('⌨️ ไปเก็บดาว', c, 'quiz') : null; } },
     { T:TIERS[2], lines:['คำที่ผ่านแล้วจะนัดทบทวนหลัง 1 → 3 → 7 วัน ตอบถูกในรอบ 7 วัน = 🏯', 'ทบทวนตามวันนัดที่ปุ่ม 🔁 คำที่ต้องทบทวนวันนี้ (หน้าแรก) · ตอบก่อนวันนัดไม่นับ · ตอบผิดถอย 1 ขั้น'],
-      btn:()=>D.due ? (()=>{ const b=el('button',{class:'mgbtn'}, `🔁 ทบทวนคำที่ถึงรอบ (${D.due} คำ)`); b.addEventListener('click',()=>startDueReview()); return b; })()
+      btn:()=>D.due ? (()=>{ const b=el('button',{class:'mgbtn'}, `🔁 ทบทวนคำที่ถึงรอบ (${D.due} คำ)`); b.addEventListener('click',()=>startDueReview('cat:'+m.cat.id)); return b; })()
         : D.next!=null ? el('span',{class:'mgwhen',text: D.next===1 ? 'รอบทบทวนถัดไป: พรุ่งนี้' : `รอบทบทวนถัดไป: อีก ${D.next} วัน`}) : null }];
   const body=el('div',{class:'mguide'},
     el('p',{class:'note small',text:'เก็บทีละขั้น ครบทุกคำทุกบทในตำรา ถึงจะได้ฉายาขั้นนั้น'}),
@@ -195,7 +202,7 @@ function renderManuals(){
       const P=manualProg(x), T=P.tier ? TIERS[P.tier-1] : null;
       return el('button',{type:'button',class:'mcard'+(P.tier===3?' done':''),onclick:()=>{ MAN.open=x.cat.id; renderManuals(); window.scrollTo(0,0); }},
         el('span',{class:'mce','aria-hidden':'true',text:x.cat.emoji||'📘'}),
-        el('b',{'data-noi18n':'',text:catName(x.cat)}),
+        el('b',{'data-noi18n':'',text:(focusIds().includes('cat:'+x.cat.id) ? '🎯 ' : '')+catName(x.cat)}),
         el('small',{text:`${x.chapters.length} บท · ${P.n} คำ`}),
         (()=>{ const I=manualInfo(x); return el('span',{class:'msample','data-noi18n':'',text:[I.levels[0], I.sample.slice(0,3).join(', ')].filter(Boolean).join(' · ')}); })(),
         el('span',{class:'mstep'+(T?' got':'')}, T ? el('span',{'data-noi18n':'',text:titleName(x.cat.id+':'+P.tier)}) : el('span',{text:P.passed ? `ฝึกแล้ว ${P.passed}/${P.n} คำ` : 'ยังไม่เริ่ม'})),
@@ -204,10 +211,13 @@ function renderManuals(){
 }
 function manualDetail(v, m){
   const P=manualProg(m), goal=TIERS[P.tier] || null;      // the next step (null: all three done)
-  const next=goal ? P.ch.find(c=>!c.sid || c[goal.k]<c.n) : null;
+  const next=nextChapter(P, goal);
   v.append(el('button',{type:'button',class:'linkbtn mback',onclick:()=>{ MAN.open=null; renderManuals(); }}, '← ', el('span',{text:'ตำราทั้งหมด'})),
     el('div',{class:'mhead'}, el('span',{class:'mce','aria-hidden':'true',text:m.cat.emoji||'📘'}),
       el('div',{class:'grow'}, el('h3',{'data-noi18n':'',text:catName(m.cat)}), el('small',{text:`${m.chapters.length} บท · ${P.n} คำ`}))));
+  const fid='cat:'+m.cat.id, fb=el('button',{type:'button',class:'mfocus'}), paintF=()=>{ const on=focusIds().includes(fid); fb.classList.toggle('on',on); fb.setAttribute('aria-pressed',String(on)); fb.textContent=on ? '🎯 กำลังฝึกเล่มนี้ ✓' : '🎯 เลือกฝึกเล่มนี้'; };
+  fb.addEventListener('click',()=>{ const on=toggleFocus(fid); paintF(); toast(on ? 'หน้าแรกและการทบทวนจะเหลือเฉพาะที่เลือก' : 'เอาออกจากที่กำลังฝึกแล้ว'); });
+  paintF(); v.append(fb);
   const started=P.ch.some(c=>c.sid);
   v.append(started ? el('details',{class:'mabwrap'}, el('summary',{text:'ℹ️ เกี่ยวกับตำรานี้'}), aboutBox(m)) : aboutBox(m));
   // the three steps
@@ -224,9 +234,9 @@ function manualDetail(v, m){
     go.addEventListener('click',async()=>{ go.disabled=true; await practise(next.g, next.sid ? goal.mode : 'learn'); go.disabled=false; });
     v.append(el('div',{class:'row mnext'}, go));
   } else v.append(el('p',{class:'mdone',text:'🏯 สำเร็จวิชาครบทั้ง 3 ขั้นแล้ว!'}));
-  // chapters
-  v.append(el('h3',{class:'psub',text:'บทในตำรา'}),
-    el('div',{class:'mchapters'}, ...P.ch.map((c,i)=>{
+  // chapters: the ones begun and not through this step first (practised last on top), then the rest in order
+  const list=P.ch.map((c,i)=>({ c, i })), open=goal ? list.filter(x=>x.c.sid && x.c[goal.k]<x.c.n).sort((a,b)=>(recent[b.c.sid]||0)-(recent[a.c.sid]||0)) : [];
+  const rowOf=({ c, i })=>{
       const b=el('button',{class:'mch'+(c.sid?'':' new')}, c.sid ? '▶ ฝึก' : '➕ เริ่ม');
       b.addEventListener('click',async()=>{ b.disabled=true; await practise(c.g, c.sid ? 'quiz' : 'learn'); b.disabled=false; });
       return el('div',{class:'mrow'+(c.sid && c.n && c.kept>=c.n ? ' full' : '')},
@@ -234,7 +244,10 @@ function manualDetail(v, m){
         el('div',{class:'grow'}, el('b',{'data-noi18n':'',text:c.g.title}),
           el('small',{text: c.sid ? `✓ ผ่าน ${c.passed}/${c.n} · ★ ดาว ${c.stars}/${c.n} · 🏯 จำได้ ${c.kept}/${c.n}` : `${c.n} คำ · ยังไม่เริ่ม`})),
         b);
-    })));
+  };
+  const split=open.length>0 && open.length<list.length && list.length>5;   // a short manual stays one list
+  if(split) v.append(el('h3',{class:'psub',text:`ฝึกค้างไว้ (${open.length})`}), el('div',{class:'mchapters mopen'}, ...open.map(rowOf)));
+  v.append(el('h3',{class:'psub',text:'บทในตำรา'}), el('div',{class:'mchapters'}, ...(split ? list.filter(x=>!open.includes(x)) : list).map(rowOf)));
 }
 
-export { manualTile, renderManuals, titleCheckSoon, titleName, titleSendSoon, titleShown, titleTag };
+export { MAN, manualProg, manuals, manualTile, nextChapter, practise, renderManuals, TIERS, titleCheckSoon, titleName, titleSendSoon, titleShown, titleTag };

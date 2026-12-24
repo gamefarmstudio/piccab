@@ -13,6 +13,7 @@ import { renderPicLib } from './gallery.js';
 import { pathTile, renderPath } from './path.js';
 import { achCheckSoon, journeyTile, renderJourney } from './journey.js';
 import { manualTile, renderManuals } from './manuals.js';
+import { focusIds, focusSection, inFocus, otherDue, scopeWords } from './focus.js';
 import { sceneStars, starsEl } from './rounds.js';
 import { questTile } from './rewards.js';
 import { sendReportSoon } from './report.js';
@@ -118,8 +119,8 @@ function sceneCard(sc, lib){   // lib: {hit} in the library — adds who made it
       lib && lib.hit ? el('span',{class:'hit'}, ic('search'), lib.hit) : null));
 }
 
-function reviewTile(){
-  const all=allWords(), learned=all.filter(w=>w.st!=='todo').length;
+function reviewTile(words){   // words: of what is being practised (🎯)
+  const all=words, learned=all.filter(w=>w.st!=='todo').length;
   if(!learned) return el('div',{class:'tile srs idle'},
     el('span',{class:'ic'},ic('autorenew')),
     el('span',{class:'tt'}, el('b',{text:'ทบทวนตามรอบ'}), el('small',{text:'คำจะกลับมาตอนใกล้ลืม'})));
@@ -133,7 +134,7 @@ function reviewTile(){
         el('small',{text: nn ? (nd===1?`พรุ่งนี้มี ${nn} คำ`:`อีก ${nd} วันมี ${nn} คำ`) : `จำได้แล้ว ${learned} คำ`})));
   }
   const keep=!days[dkey(new Date())] && streak()>0;
-  return el('button',{class:'tile srs due',onclick:startDueReview,'aria-label':`คำที่ต้องทบทวนวันนี้ ${due} คำ`},
+  return el('button',{class:'tile srs due',onclick:()=>startDueReview(),'aria-label':`คำที่ต้องทบทวนวันนี้ ${due} คำ`},
     el('span',{class:'ic'},ic('bolt-fill')),
     el('span',{class:'tt'}, el('b',{}, 'ทบทวนด่วน', el('span',{class:'num',text:String(due)})),
       el('small',{text: keep ? `รักษา 🔥 ${streak()} วันติดกัน` : 'คำที่ใกล้ลืม · ครั้งละ 10 คำ'})),
@@ -199,13 +200,15 @@ function renderHome(){
       el('button',{class:'x','aria-label':'ไม่ต้องแสดงอีก',title:'ไม่ต้องแสดงอีก',text:'✕',onclick:()=>{ store.set('pv-install-hide',true); renderHome(); }})));
   }
   h.append(el('div',{class:'hubs'}, pathTile(), journeyTile(), manualTile(), questTile()));   // path · journey · 📜 manuals · quests, side by side
+  const focused=focusIds().length>0, fsec=focusSection(words), fwords=scopeWords('focus',words);
+  if(fsec) h.append(fsec);
   // first visit: nothing of their own yet → invite them to make a scene from a photo
   const firstRun=!all.some(sc=>!sc.builtin) && !store.get('pv-welcome-hide',false);
   if(firstRun) h.append(welcomeCard());
   // continue
   const started=all.filter(sc=>recent[sc.id]).sort(byRecent);
   const cur=started[0]||all.find(sc=>Object.keys(sc.items).length)||all[0];
-  if(cur){
+  if(cur && !focused){   // 🎯 with a choice made, its rows above say where to go on
     const {n,d}=progOf(cur), md=lastMode[cur.id]||'learn', full=n&&d===n;
     h.append(el('div',{class:'hsec'}, el('h3',{}, ic('play_circle'), started.length?'เรียนต่อ':firstRun?'ลองฉากตัวอย่าง':'เริ่มเรียน'),
       n ? el('span',{class:'hcount'+(full?' full':''),title:`ทบทวนแล้ว ${d}/${n} คำ`}, el('i',{class:'dot'}), `${d}/${n}`) : null));
@@ -223,17 +226,18 @@ function renderHome(){
           el('button',{class:'icbtn',title:'เลือกโหมด','aria-label':'เลือกโหมด',onclick:()=> n ? modeSheet(cur) : openPreview(cur.id)}, ic('tune'))))));
   }
   // what to practise
-  const pend=all.map(sc=>{ const {n,d}=progOf(sc); return {sc, left:n-d, started:!!recent[sc.id]}; }).filter(x=>x.left>0);
+  const pend=all.filter(inFocus).map(sc=>{ const {n,d}=progOf(sc); return {sc, left:n-d, started:!!recent[sc.id]}; }).filter(x=>x.left>0);
   const totalLeft=pend.reduce((a,x)=>a+x.left,0), nScenes=pend.length;
   const exams=all.filter(sc=>{ const d=examIn(sc); return d!==null && d>=0; }).sort((a,b)=>examIn(a)-examIn(b)).slice(0,2);
   if(exams.length) h.append(el('div',{class:'tiles exams'}, exams.map(examTile)));
-  h.append(el('div',{class:'tiles'}, reviewTile(),
+  h.append(el('div',{class:'tiles'}, reviewTile(fwords),
     totalLeft
-      ? el('button',{class:'tile fresh',onclick:()=>startReview(allWords()),'aria-label':`ฝึกคำใหม่ ${totalLeft} คำ`},
+      ? el('button',{class:'tile fresh',onclick:()=>startReview(scopeWords('focus')),'aria-label':`ฝึกคำใหม่ ${totalLeft} คำ`},
           el('span',{class:'ic'},ic('edit_note')),
           el('span',{class:'tt'}, el('b',{}, 'คำใหม่', el('span',{class:'num',text:String(totalLeft)})), el('small',{text:`จาก ${nScenes} ฉาก · ครั้งละ ${Math.min(10,totalLeft)} คำ`})),
           el('span',{class:'arrow'},ic('arrow_forward')))
       : el('div',{class:'tile fresh'}, el('span',{class:'ic'},ic('celebration')), el('span',{class:'tt'}, el('b',{text:'ผ่านครบทุกคำแล้ว'}), el('small',{text:'ลองสร้างฉากใหม่จากรูปรอบตัว'})))));
+  const other=otherDue(words); if(other) h.append(other);
   if(firstRun){ h.append(feedbackStrip()); return; }   // the welcome card already has the photo buttons, and there are no other scenes yet
   // add a scene
   h.append(el('div',{class:'createrow'},
@@ -242,11 +246,11 @@ function renderHome(){
     ));
   h.append(el('p',{class:'capt',id:'homeCredit',text:homeCredit()}));
   // recent
-  const list=all.filter(sc=>sc!==cur).sort(byRecent).slice(0,4);
+  const list=all.filter(sc=>focused ? inFocus(sc) && recent[sc.id] : sc!==cur).sort(byRecent).slice(0,4);
   h.append(el('div',{class:'hsec'}, el('h3',{}, ic('grid_view'), 'ฉากล่าสุด'),
     el('button',{class:'linkbtn more','aria-label':`ดูทั้งหมด ${all.length} ฉาก`,title:`ดูทั้งหมด ${all.length} ฉาก`,onclick:()=>goHome('library')}, String(all.length), ic('arrow_forward'))));
   if(list.length){ const grid=el('div',{class:'grid two'}); list.forEach(sc=>grid.append(sceneCard(sc))); h.append(grid); }
-  else h.append(el('p',{class:'empty',text:'ยังไม่มีฉากอื่น — ลองถ่ายรูปดูสิ'}));
+  else h.append(el('p',{class:'empty',text: focused ? 'ยังไม่ได้เริ่มฉากในกลุ่มที่เลือก' : 'ยังไม่มีฉากอื่น — ลองถ่ายรูปดูสิ'}));
   h.append(feedbackStrip());
 }
 // 📚 word sets live in 🎓 Classes
