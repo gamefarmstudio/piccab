@@ -45,7 +45,7 @@ const J = (x, s = 200) => new Response(s === 204 ? null : JSON.stringify(x), { s
 globalThis.fetch = async (url, init = {}) => {
   const U = new URL(url), h = new Headers(init.headers);
   if (!U.hostname.endsWith('supabase.co')) { sent.push({ url, h, body: new Uint8Array(init.body) }); return new Response(null, { status: gone && url.endsWith('/b') ? 410 : 201 }); }
-  if (U.pathname === '/auth/v1/user') return h.get('authorization') === 'Bearer good' ? J({ id: UID, email: 'a@b.c' }) : J({}, 401);
+  if (U.pathname === '/auth/v1/user') return h.get('authorization') === 'Bearer push-user' ? J({ id: UID, email: 'a@b.c' }) : J({}, 401);
   if (noTable) return J({ code: 'PGRST205' }, 404);
   assert.equal(h.get('apikey'), 'sb_secret_x');
   if (U.pathname.endsWith('/rpc/push_take')) return J(due);
@@ -58,7 +58,7 @@ globalThis.fetch = async (url, init = {}) => {
   return J(db[t].filter(hit).sort((x, y) => String(y.created_at).localeCompare(String(x.created_at))));
 };
 const env = { ASSETS: {}, SUPABASE_SECRET_KEY: 'sb_secret_x' };
-const call = (path, body, tok = 'good') => worker.fetch(new Request('https://piccab.com/api/push' + path, { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: body && JSON.stringify(body) }), env, { waitUntil() {} });
+const call = (path, body, tok = 'push-user') => worker.fetch(new Request('https://piccab.com/api/push' + path, { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: body && JSON.stringify(body) }), env, { waitUntil() {} });
 assert.equal((await call('', null, 'bad')).status, 401);
 noTable = true; assert.deepEqual([(await call('')).status, (await (await call('')).json()).error], [503, 'needs_update']); noTable = false;
 const g0 = await (await call('')).json(); assert.equal(u(g0.key).length, 65); assert.deepEqual([g0.on, g0.at, g0.devices, db.push_keys.length], [false, 1140, 0, 1]);
