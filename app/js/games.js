@@ -267,6 +267,22 @@ function spkIntro(go, what){
         el('button',{class:'primary',text:'🎤 เริ่มพูด',onclick:()=>{ store.set('pv-mic-ok',true); closeModal(); (go||spkListen)(); }})));
   });
 }
+// Space = the 🎤 button (🎤 Speak, and saying the sentence). A button reached with Tab keeps Space for itself.
+const spaceKey=()=>el('kbd',{class:'kspace','aria-hidden':'true','data-noi18n':'',text:'Space'});
+var micTabbed=false;
+document.addEventListener('pointerdown',()=>{ micTabbed=false; },true);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Tab'){ micTabbed=true; return; }
+  if(e.code!=='Space' || e.ctrlKey || e.altKey || e.metaKey || e.isComposing || !SR || S.view!=='play' || S.editing || !$('#modal').hidden) return;
+  const t=e.target, a=document.activeElement;
+  if(t && t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
+  if(S.mode!=='speak' && S.mode!=='sent') return;
+  const b=$(S.mode==='speak' ? '#sub .mic' : '#sub .smic'); if(!b) return;
+  if(micTabbed && a && a!==b && a.matches('button,a,[role=button]')) return;
+  e.preventDefault(); if(e.repeat || b.disabled) return;       // held down: once; and the page must not scroll
+  if(a && a!==document.body) a.blur();                          // else the button clicked last (a tab, a word) would be pressed too
+  b.click();
+});
 function renderSpeakSub(put){
   if(!SR){
     put(el('span',{class:'hint',text:'🎤 เบราว์เซอร์นี้ฟังเสียงไม่ได้ — ลองใช้ Chrome หรือ Safari'}));
@@ -279,7 +295,7 @@ function renderSpeakSub(put){
     return;
   }
   const it=items()[spk.target], listening=spk.state==='listening';
-  const mic=el('button',{class:'primary big mic'+(listening?' on':''),text:listening?'🔴 กำลังฟัง… (แตะเพื่อหยุด)':'🎤 พูด',onclick:spkListen,disabled:spk.state==='done'?'':null});
+  const mic=el('button',{class:'primary big mic'+(listening?' on':''),text:listening?'🔴 กำลังฟัง… (แตะเพื่อหยุด)':'🎤 พูด','aria-keyshortcuts':'Space',onclick:spkListen,disabled:spk.state==='done'?'':null}); mic.append(spaceKey());
   const word = spk.showWord ? el('span',{class:'target'}, wordEl(it)) : el('span',{class:'target hidden',text:'?'});
   let msg=null;
   if(listening) msg=el('span',{class:'spkheard',text: spk.heard ? `“${spk.heard}”` : 'พูดได้เลย…'});
@@ -299,4 +315,4 @@ function renderSpeakSub(put){
     el('span',{class:'pill',text:`ถูก ${spk.score} • เหลือ ${spk.queue.length+1}/${spk.total}`}));
 }
 
-export { closeQuiz, findReveal, findTap, lockNext, micErr, openQuiz, pattern, positionQ, renderSpeakSub, resetQuiz, spk, spkIntro, spkLang, spkPick, spkStop, spkTarget, SR, startFind, startSpeak };
+export { closeQuiz, findReveal, findTap, lockNext, micErr, openQuiz, pattern, positionQ, renderSpeakSub, resetQuiz, spaceKey, spk, spkIntro, spkLang, spkPick, spkStop, spkTarget, SR, startFind, startSpeak };

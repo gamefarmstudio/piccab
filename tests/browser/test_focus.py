@@ -58,6 +58,7 @@ async def main():
         out['seen'] = sorted(seen); out['end'] = await pg.inner_text('.rv-end'); await pg.click('.rv-end button >> nth=0'); await pg.wait_for_timeout(400); await pg.click('.fother'); await pg.wait_for_selector('#rvIn'); out['others_n'] = await pg.inner_text('.rv-n'); await pg.click('.rv-top .x'); await pg.wait_for_timeout(300)
         # continue: the chapter practised last (part w), not the first one not finished (part u)
         await pg.click('.fgo'); await pg.wait_for_timeout(1000); out['go'] = [await pg.inner_text('#curName'), await pg.evaluate("document.querySelector('#modes button.on').dataset.mode")]
+        out['cat'] = ' '.join((await pg.inner_text('#catbar')).split()); await pg.screenshot(path=shot('catbar.png'))
         await home(pg); await pg.wait_for_timeout(400)
         # the manual: chosen, and what is in progress first
         await pg.click('.frow .fname'); await pg.wait_for_timeout(500)
@@ -76,6 +77,19 @@ async def main():
         pg = await page('en', seed={**SEED, 'pv-focus': {'ids': ['cat:idioms', 'mine'], 'at': 1}}); left = set(await pg.evaluate(THAI_LEFT)); await pg.click('.fchange'); await pg.wait_for_selector('.fpickbox'); left |= set(await pg.evaluate(THAI_LEFT))
         out['en_left'] = sorted(left); await pg.context.close()
         pg = await page(w=1200, h=900, seed={**SEED, 'pv-focus': {'ids': ['cat:idioms', 'cat:synonyms'], 'at': 1}}); await pg.screenshot(path=shot('focus_desktop.png')); await pg.context.close()
+        # one more word right: the category's % moves
+        q = await page(seed={**SEED, 'pv-focus': {'ids': ['cat:idioms'], 'at': 1}}); await q.click('.fgo'); await q.wait_for_timeout(1000)
+        await q.click('#modes button[data-mode="quiz"]'); await q.evaluate("document.querySelector('#chips .chip:not(.done)').click()")
+        await q.fill('#qin', 'idiom wc'); await q.press('#qin', 'Enter'); await q.wait_for_timeout(600); out['cat2'] = ' '.join((await q.inner_text('#catbar')).split())
+        # the sentence game: ★ sentences of the whole category, counted as soon as one is right; half-way says so
+        for g in LIB:
+            if g['id'] in ('idiomuaa', 'idiomwaa'): g['sentence_count'] = 2; g['sentences'] = [{'en': f'My idiom {g["id"][5]}{c} works.', 'th': 'ก', 'words': [f'idiom {g["id"][5]}{c}']} for c in 'ab']
+        q = await page(w=1200, h=900, seed={**SEED, 'pv-focus': {'ids': ['cat:idioms'], 'at': 1}, 'pv-sentbest': {'sU': {'stars': 1, 'n': 2}}}); await q.click('.fgo'); await q.wait_for_timeout(1200)
+        await q.click('#modes button[data-mode="sent"]'); await q.wait_for_timeout(300); out['s1'] = ' '.join((await q.inner_text('#catbar')).split())
+        for w in ('My', 'idiom', 'w', 'works'):
+            t = q.locator('.spool .stile'); n = [i for i, x in enumerate(await t.all_inner_texts()) if x.strip(' .').lower().startswith(w.lower())]; await t.nth(n[0]).click(); await q.wait_for_timeout(60)
+        if await q.locator('.sentgame .primary:not(.smic)').count(): await q.click('.sentgame .primary:not(.smic)')
+        await q.wait_for_timeout(1900); out['s2'] = ' '.join((await q.inner_text('#catbar')).split()); out['half'] = await q.evaluate("document.body.innerText.includes('มาครึ่งทางแล้ว')"); await q.screenshot(path=shot('catbar_sent.png'))
         await b.close()
     check(out['before'] == [1, 1, '7'], 'nothing chosen: everything as before, and an offer to choose', out['before'])
     check(len(out['picker']) == 3 and 'คำเหมือน' in out['picker'][0] and 'ฝึกแล้ว 3/18 คำ' in out['picker'][1] and out['save'] == 'ฝึกที่เลือก (1)', 'the choices, practised lately first', (out['picker'], out['save']))
@@ -85,6 +99,8 @@ async def main():
     check(all('Idioms' in s for s in out['seen']) and len(out['seen']) == 3, 'the review asks only words of the group', out['seen'])
     check('ยังเหลือคำที่ถึงรอบวันนี้อีก 3 คำ' in out['end'] and out['others_n'] == '1/4', 'the end of a round counts the group; the others can be reviewed too', (out['end'], out['others_n']))
     check(out['go'] == ['Idioms: part w', 'quiz'], 'continue goes to the chapter practised last', out['go'])
+    check('สำนวน (Idioms) 16%' in out['cat'] and 'ผ่าน 3/18 คำ · เหลืออีก 15 · บทนี้ 2/3' in out['cat'] and '22%' in out['cat2'] and 'บทนี้ 3/3' in out['cat2'], 'while practising: how far the category is, moving with each word', (out['cat'], out['cat2']))
+    check('25%' in out['s1'] and 'ได้ ★ 1/4 ประโยค · เหลืออีก 3 · บทนี้ 0/2' in out['s1'] and '50%' in out['s2'] and 'บทนี้ 1/2' in out['s2'] and out['half'], 'sentence game: ★ sentences of the category, at once; half-way is told', (out['s1'], out['s2'], out['half']))
     check('✓' in out['man'][0] and out['man'][1] == ['Idioms: part w', 'Idioms: part u'] and out['man'][2] == 4 and 'part w' in out['man'][3], 'the manual: in progress first', out['man'])
     check(out['off'] == [] and out['all_again'] == [1, '7'], 'taken off: everything again', (out['off'], out['all_again']))
     check(len(out['two'][0]) == 2 and any('My kitchen · 1/2' in t for t in out['two'][0]) and out['two'][1] == '4' and out['kept'] == [2, '4'], 'my own scenes as a group; kept after a reload', (out['two'], out['kept']))

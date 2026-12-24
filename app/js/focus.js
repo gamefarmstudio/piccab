@@ -127,4 +127,4 @@ async function openFocusPicker(){
   });
 }
 
-export { FOCUS_MINE, focusIds, focusSection, groupName, inFocus, otherDue, scopeWords, toggleFocus };
+export { FOCUS_MINE, focusIds, focusSection, groupEmoji, groupName, groupOf, inFocus, otherDue, scopeWords, toggleFocus };

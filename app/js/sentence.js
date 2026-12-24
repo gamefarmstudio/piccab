@@ -7,7 +7,7 @@ import { G, el, ids, items, S, scene, shuffle, speak, store, tally, toast, UI } 
 import { saveScenes } from './progress.js';
 import { ask, doFlash, refresh, renderSub, setHL } from './scene.js';
 import { markActive } from './home.js';
-import { micErr, spkIntro, spkLang, SR } from './games.js';
+import { micErr, spaceKey, spkIntro, spkLang, SR } from './games.js';
 import { hearWords } from './hear.js';
 import { aiErr, aiNotice, aiWait } from './editor.js';
 import { aiAuth, isList } from './sheets.js';
@@ -173,7 +173,7 @@ function sentCheck(){
   const c=sg.cur;
   if(c.line.map(x=>x.t).join(' ')===c.words.join(' ')){
     const star=c.star=!c.tries && !(c.said && c.listened);      // said after listening to it: right, but no ★
-    c.state='good'; if(star) sg.stars++;
+    c.state='good'; if(star){ sg.stars++; sentSaveBest(); }
     renderSub(); speak(c.s.en); markActive(0,'sent'); if(star) fxGood(document.querySelector('#sub .sline'), 15); else fxSoft(15);
     setTimeout(()=>{ if(sg && sg.cur===c) sentNext(); }, 2200);
     return;
@@ -186,13 +186,15 @@ function sentCheck(){
     c.pool.push(...c.line.splice(j)); c.state=''; renderSub();
   }, 1000);
 }
+// the most ★ in a round of this scene: kept with each ★, so a round left half-way counts for the category too
+function sentSaveBest(){ const k=sg.sid+(sg.lv===2?':2':''), b=sentBest[k]; if(!b || sg.stars>b.stars){ sentBest[k]={ stars:sg.stars, n:sg.order.length }; store.set('pv-sentbest', sentBest); } }
 function sentNext(){
   sentMicStop();
   sg.i++;
   if(sg.i<sg.order.length) sentNew();
   else {
     sg.cur=null; tally('sent_round');                // each right sentence counts (markActive 'sent') for 🗺️ and the report
-    const k=sg.sid+(sg.lv===2?':2':''), b=sentBest[k]; if(!b || sg.stars>b.stars){ sentBest[k]={ stars:sg.stars, n:sg.order.length }; store.set('pv-sentbest', sentBest); }
+    sentSaveBest();
     if(sg.order.length) roundEnd({ game:'sent'+sg.lv, right:sg.stars, total:sg.order.length, title: sg.lv===2 ? '🎉 เติมประโยคครบแล้ว!' : '🎉 เรียงประโยคครบแล้ว!', again:()=>{ sentInit(); renderSub(); setHL(); } });
   }
   renderSub(); setHL();
@@ -202,7 +204,7 @@ function sentSkip(){ const c=sg && sg.cur; if(!c || c.state==='good') return; se
 function sentAnswer(w, id){
   const c=sg && sg.cur; if(!c || c.lv!==2 || c.state) return false;
   if(String(w).toLowerCase()===c.word.toLowerCase()){
-    c.state='good'; if(!c.tries) sg.stars++;
+    c.state='good'; if(!c.tries){ sg.stars++; sentSaveBest(); }
     renderSub(); setHL(); speak(c.s.en); markActive(0,'sent'); if(!c.tries) fxGood(id || document.querySelector('#sub .sblank'), 15); else fxSoft(15);
     setTimeout(()=>{ if(sg && sg.cur===c) sentNext(); }, 2400);
   } else {
@@ -260,7 +262,7 @@ function renderSentSub(put){
       el('span',{class:'grow'}),
       ownSentences() ? el('button',{class:'sflag',text:'🚩','aria-label':'ประโยคนี้แปลกหรือผิด เอาออก',title:'ประโยคนี้แปลกหรือผิด เอาออก',onclick:sentDrop}) : null,
       c.state==='shown' ? el('button',{class:'primary',text:'ต่อไป ›',onclick:sentNext})
-        : SR && !c.state ? el('button',{type:'button',class:'smic'+(mic?' on':''),'aria-pressed':String(mic),onclick:sentListen}, el('span',{'aria-hidden':'true',text:mic?'⏹ ':'🎤 '}), el('span',{text:mic?'กำลังฟัง…':'พูดประโยค'})) : null,
+        : SR && !c.state ? el('button',{type:'button',class:'smic'+(mic?' on':''),'aria-pressed':String(mic),'aria-keyshortcuts':'Space',onclick:sentListen}, el('span',{'aria-hidden':'true',text:mic?'⏹ ':'🎤 '}), el('span',{text:mic?'กำลังฟัง…':'พูดประโยค'}), spaceKey()) : null,
       c.state==='shown' ? null : el('button',{text:'ข้าม ⏭',disabled:c.state?'':null,onclick:sentSkip})),
     sentSource()));
 }
@@ -418,4 +420,4 @@ function sentTakeCefr(sc, its){
   if(n) saveScenes();
 }
 
-export { loadSentences, reloadSentBest, renderSentSub, sceneWordsIn, SENT, sentIds, sentMicStop, sentModeShown, sentReset, sentTap };
+export { loadSentences, reloadSentBest, renderSentSub, sceneWordsIn, SENT, sentBest, sentencesOf, sentIds, sentMicStop, sentModeShown, sentReset, sentTap };

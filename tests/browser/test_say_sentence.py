@@ -49,9 +49,14 @@ async def main():
         if await pg.is_visible('#modal'): await pg.evaluate("document.querySelector('#modal').click()"); await pg.wait_for_timeout(300)
         if await pg.locator('.sentgame.done .primary').count(): await pg.click('.sentgame.done .primary'); await pg.wait_for_timeout(300)
         # nothing heard; leaving stops the microphone
+        out['cat'] = ' '.join((await pg.inner_text('#catbar')).split())
         if await pg.locator('.smic').count():
-            await pg.evaluate("window.__next=null"); await pg.click('.smic'); await pg.wait_for_timeout(250); out['silent'] = await pg.inner_text('#toast')
-            await say(pg, 'hold'); await pg.click('.smic'); await pg.wait_for_timeout(100); n = await pg.evaluate('window.__aborts||0'); await pg.evaluate("document.querySelector('#homeBtn').click()"); await pg.wait_for_timeout(200); out['leave'] = await pg.evaluate('window.__aborts||0') - n
+            await pg.evaluate("window.__next=null"); await pg.keyboard.press('Space'); await pg.wait_for_timeout(250); out['silent'] = await pg.inner_text('#toast')
+            await say(pg, 'hold'); await pg.click('#modes button[data-mode="sent"]'); await pg.wait_for_timeout(200); k0 = await pg.inner_text('.spool')      # the tab keeps the focus: Space must not press it again
+            await pg.keyboard.press('Space'); await pg.wait_for_timeout(100); out['space'] = [await pg.get_attribute('.smic', 'aria-pressed'), await pg.inner_text('.spool') == k0, await pg.is_visible('.smic .kspace')]
+            await pg.keyboard.press('Space'); await pg.wait_for_timeout(100); out['space'].append(await pg.get_attribute('.smic', 'aria-pressed'))
+            await pg.locator('.spool .stile').first.focus(); await pg.keyboard.press('Tab'); await pg.keyboard.press('Space'); await pg.wait_for_timeout(100); out['space'].append(await pg.locator('.sline .stile').count())      # reached with Tab: Space presses that word
+            await pg.click('.smic'); await pg.wait_for_timeout(100); n = await pg.evaluate('window.__aborts||0'); await pg.evaluate("document.querySelector('#homeBtn').click()"); await pg.wait_for_timeout(200); out['leave'] = await pg.evaluate('window.__aborts||0') - n
         out['usage'] = await pg.evaluate("(JSON.parse(localStorage.getItem('pv-usage')||'{}').events||{}).sent_speak"); await ctx.close()
         ctx, pg = await game(nosr=True); out['nosr'] = [await pg.locator('.smic').count(), await pg.locator('.spool .stile').count() > 3]; await ctx.close()
         ctx, pg = await game('en'); left = set(await pg.evaluate(THAI_LEFT)); await pg.evaluate("localStorage.setItem('pv-mic-ok','true')"); await say(pg, [['banana']]); await pg.click('.smic'); await pg.wait_for_timeout(200)
@@ -65,6 +70,8 @@ async def main():
     check(out['done'][0] == S['en'] and out['done'][1] == '✓ ถูกต้อง' and '★ 0' in out['done'][2], 'complete; no ★ after listening to it', out['done'])
     check(out['star'] == '✓ ถูกต้อง ได้ ★', 'said at once: ★', out['star'])
     check('ไม่ได้ยินเสียง' in out.get('silent', '') and out.get('leave', 0) >= 1 and out['usage'] == 1, 'nothing heard; leaving turns it off', (out.get('silent'), out.get('leave'), out['usage']))
+    check('ฉากนี้' in out['cat'] and '50%' in out['cat'] and 'ได้ ★ 1/2 ประโยค · เหลืออีก 1' in out['cat'], 'how far: sentences got with ★', out['cat'])
+    check(out['space'] == ['true', True, True, 'false', 1], 'Space = 🎤, again to stop; not for a button reached with Tab', out['space'])
     check(out['nosr'] == [0, True], 'a browser that cannot listen: no button, the game as before', out['nosr'])
     check(not out['en'], 'English menus: no Thai left', out['en'])
     finish('🎤 say the sentence', out, errs)
