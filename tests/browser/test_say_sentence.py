@@ -70,7 +70,7 @@ async def main():
     check(out['done'][0] == S['en'] and out['done'][1] == '✓ ถูกต้อง' and '★ 0' in out['done'][2], 'complete; no ★ after listening to it', out['done'])
     check(out['star'] == '✓ ถูกต้อง ได้ ★', 'said at once: ★', out['star'])
     check('ไม่ได้ยินเสียง' in out.get('silent', '') and out.get('leave', 0) >= 1 and out['usage'] == 1, 'nothing heard; leaving turns it off', (out.get('silent'), out.get('leave'), out['usage']))
-    check('ฉากนี้' in out['cat'] and '50%' in out['cat'] and 'ได้ ★ 1/2 ประโยค · เหลืออีก 1' in out['cat'], 'how far: sentences got with ★', out['cat'])
+    check('ประโยคชุดนี้' in out['cat'] and '50%' in out['cat'] and 'ได้ ★ 1/2 ประโยค · เหลืออีก 1' in out['cat'], 'how far: sentences got with ★', out['cat'])
     check(out['space'] == ['true', True, True, 'false', 1], 'Space = 🎤, again to stop; not for a button reached with Tab', out['space'])
     check(out['nosr'] == [0, True], 'a browser that cannot listen: no button, the game as before', out['nosr'])
     check(not out['en'], 'English menus: no Thai left', out['en'])

@@ -62,7 +62,7 @@ async def main():
         await home(pg); await pg.wait_for_timeout(400)
         # the manual: chosen, and what is in progress first
         await pg.click('.frow .fname'); await pg.wait_for_timeout(500)
-        out['man'] = [await pg.inner_text('.mfocus'), await pg.locator('.mopen .mrow b').all_inner_texts(), await pg.locator('.mchapters:not(.mopen) .mrow').count(), await pg.inner_text('.mgo')]
+        out['man'] = [await pg.inner_text('.mfocus'), await pg.locator('.mopen .mrow .grow > b').all_inner_texts(), await pg.locator('.mchapters:not(.mopen) .mrow').count(), await pg.inner_text('.mgo')]
         await pg.screenshot(path=shot('focus_manual.png'))
         await pg.click('.mfocus'); out['off'] = await pg.evaluate("JSON.parse(localStorage.getItem('pv-focus')).ids"); await home(pg); await pg.wait_for_timeout(400)
         out['all_again'] = [await pg.locator('.fpick').count(), await due(pg)]
@@ -89,7 +89,21 @@ async def main():
         for w in (('my',), ('idiom',), ('wa', 'wb'), ('works',)):      # the tiles are shuffled
             t = q.locator('.spool .stile'); n = [i for i, x in enumerate(await t.all_inner_texts()) if x.strip(' .').lower() in w]; await t.nth(n[0]).click(); await q.wait_for_timeout(60)
         if await q.locator('.sentgame .primary:not(.smic)').count(): await q.click('.sentgame .primary:not(.smic)')
-        await q.wait_for_timeout(1900); out['s2'] = ' '.join((await q.inner_text('#catbar')).split()); out['half'] = await q.evaluate("document.body.innerText.includes('มาครึ่งทางแล้ว')"); await q.screenshot(path=shot('catbar_sent.png'))
+        await q.wait_for_timeout(1900); out['s2'] = ' '.join((await q.inner_text('#catbar')).split()); await q.screenshot(path=shot('catbar_sent.png'))
+        # 🟢 🟡 🟠 ⚪ 🏯 how well each set is known: in the manual (with a filter), as dots, on cards
+        def P(g, done, star, box=1, due=99999): return {'done': {f'{g}i{i}': {'b': box, 'd': due} for i in range(done)}, 'star': {f'{g}i{i}': True for i in range(star)}, 'updatedAt': 1}
+        LV = {**SEED, 'pv-scenes2': [copy('s' + k.upper(), G[f'idiom{k}aa']) for k in 'uvwx'], 'pv-gal': {f'idiom{k}aa': 's' + k.upper() for k in 'uvwx'}, 'pv-galv': {'s' + k: 1 for k in 'UVWX'}, 'pv-focus': {'ids': ['cat:idioms'], 'at': 1},
+              'pv-progress': {'sU': P('idiomuaa', 3, 3, 5), 'sV': P('idiomvaa', 3, 3), 'sW': P('idiomwaa', 2, 1, 1, 1), 'sX': P('idiomxaa', 3, 1)}}
+        for ui in (None, 'en'):
+            q = await page(ui=ui, seed=LV)
+            if not ui: out['cards'] = [' '.join(t.split()) for t in await q.locator('#homeView .card .lvb').all_inner_texts()]
+            await q.click('.fgo'); await q.wait_for_timeout(1200)
+            if not ui: out['dots'] = await q.evaluate("[...document.querySelectorAll('#catbar .lvdots i')].map(i=>i.className)")
+            bar = await q.inner_text('#catbar'); await q.click('.cbcat'); await q.wait_for_timeout(400)
+            if ui: out['lv_en'] = [x for x in (bar + await q.inner_text('#manualsView')).split('\n') if any('\u0e00' <= c <= '\u0e7f' for c in x)]; continue
+            rows = await q.evaluate("[...document.querySelectorAll('.mrow')].map(r=>[r.querySelector('.mno').textContent, r.querySelector('.mlv').innerText.replace(/\\s+/g,' ').replace(/^\\S+ /,'').trim()])"); out['levels'] = [t for _, t in sorted(rows)]
+            out['chips'] = [' '.join(t.split()) for t in await q.locator('.mlevels button').all_inner_texts()]
+            await q.click('.mlevels [data-lv="2"]'); await q.wait_for_timeout(200); out['only'] = await q.locator('.mrow .grow > b').all_inner_texts()
         await b.close()
     check(out['before'] == [1, 1, '7'], 'nothing chosen: everything as before, and an offer to choose', out['before'])
     check(len(out['picker']) == 3 and 'คำเหมือน' in out['picker'][0] and 'ฝึกแล้ว 3/18 คำ' in out['picker'][1] and out['save'] == 'ฝึกที่เลือก (1)', 'the choices, practised lately first', (out['picker'], out['save']))
@@ -99,8 +113,12 @@ async def main():
     check(all('Idioms' in s for s in out['seen']) and len(out['seen']) == 3, 'the review asks only words of the group', out['seen'])
     check('ยังเหลือคำที่ถึงรอบวันนี้อีก 3 คำ' in out['end'] and out['others_n'] == '1/4', 'the end of a round counts the group; the others can be reviewed too', (out['end'], out['others_n']))
     check(out['go'] == ['Idioms: part w', 'quiz'], 'continue goes to the chapter practised last', out['go'])
-    check('สำนวน (Idioms) 16%' in out['cat'] and 'ผ่าน 3/18 คำ · เหลืออีก 15 · บทนี้ 2/3' in out['cat'] and '22%' in out['cat2'] and 'บทนี้ 3/3' in out['cat2'], 'while practising: how far the category is, moving with each word', (out['cat'], out['cat2']))
-    check('25%' in out['s1'] and 'ได้ ★ 1/4 ประโยค · เหลืออีก 3 · บทนี้ 0/2' in out['s1'] and '50%' in out['s2'] and 'บทนี้ 1/2' in out['s2'] and out['half'], 'sentence game: ★ sentences of the category, at once; half-way is told', (out['s1'], out['s2'], out['half']))
+    check('ชุดนี้ 🟠 กำลังฝึก 33% ผ่าน 2/3 คำ · ★ 0/3' in out['cat'] and 'แม่นแล้ว 0/6 ชุด' in out['cat'] and '🟡 ยังไม่แม่น 66% ผ่านครบแล้ว · เหลือเก็บ ★ อีก 2 คำ' in out['cat2'], 'while practising: the level and % of this set, moving with each word', (out['cat'], out['cat2']))
+    check('ประโยคชุดนี้ 0% ได้ ★ 0/2 ประโยค · เหลืออีก 2' in out['s1'] and '50%' in out['s2'] and 'ได้ ★ 1/2 ประโยค' in out['s2'], 'sentence game: ★ sentences of this set, at once', (out['s1'], out['s2']))
+    check(out['levels'] == ['จำได้นาน 100%', 'แม่นแล้ว 100%', 'กำลังฝึก 50% 🔁 ถึงรอบ 2 คำ', 'ยังไม่แม่น 66%', 'ยังไม่เริ่ม', 'ยังไม่เริ่ม'], 'the manual: each set with its level, %, words due', out['levels'])
+    check(out['chips'] == ['ทั้งหมด 6', '🟡 ยังไม่แม่น 1', '🟠 กำลังฝึก 1', '🟢 แม่นแล้ว 1', '🏯 จำได้นาน 1', '⚪ ยังไม่เริ่ม 2'] and out['only'] == ['Idioms: part x'] and out['dots'] == ['lv4', 'lv3', 'lv1 at', 'lv2', 'lv0', 'lv0'], 'how many at each level, a tap shows only those; one dot for each set', (out['chips'], out['only'], out['dots']))
+    check('🟠 กำลังฝึก' in out['cards'], 'cards show the level', out['cards'])
+    check(not out['lv_en'], 'English menus: no Thai in the levels', out['lv_en'])
     check('✓' in out['man'][0] and out['man'][1] == ['Idioms: part w', 'Idioms: part u'] and out['man'][2] == 4 and 'part w' in out['man'][3], 'the manual: in progress first', out['man'])
     check(out['off'] == [] and out['all_again'] == [1, '7'], 'taken off: everything again', (out['off'], out['all_again']))
     check(len(out['two'][0]) == 2 and any('My kitchen · 1/2' in t for t in out['two'][0]) and out['two'][1] == '4' and out['kept'] == [2, '4'], 'my own scenes as a group; kept after a reload', (out['two'], out['kept']))

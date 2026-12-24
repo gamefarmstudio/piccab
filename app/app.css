@@ -1698,7 +1698,6 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .mdone{font-weight:700;color:#8a5300;margin:14px 2px}
 .mchapters{display:flex;flex-direction:column;gap:6px}
 .mrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #efe6da;border-radius:14px;background:#fff}
-.mrow.full{border-color:#bfe3cb;background:#f3fbf6}
 .mrow b{display:block}
 .mrow small{color:var(--muted)}
 .mno{width:28px;height:28px;border-radius:50%;background:#efeaf7;color:#5b4fc4;display:grid;place-items:center;font-weight:700;flex:none}
@@ -1775,20 +1774,40 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .sentgame .srow button{white-space:nowrap}
 @media (max-width:640px){ .sentgame .srow{flex-wrap:wrap} .sentgame .srow .smsg{flex:1 1 100%} .sentgame .srow .smsg:empty{display:none} }
 
-/* how far the whole category is, while practising */
+/* how well a set is known: one colour for each level, everywhere (js/level.js) */
+.lv0{--lc:#cfc8bd;--lb:#f3efe8;--lt:#6d675d}.lv1{--lc:#f08a3c;--lb:#fdeedd;--lt:#9a4a0c}.lv2{--lc:#efc02f;--lb:#fdf5d3;--lt:#7a5b00}
+.lv3{--lc:#2fa866;--lb:#e3f6ea;--lt:#17693d}.lv4{--lc:#6a4fc4;--lb:#ece7fb;--lt:#4a3399}
+.lvb{display:inline-flex;align-items:center;gap:4px;flex:none;padding:1px 9px;border-radius:99px;background:var(--lb);color:var(--lt);font-size:12.5px;font-weight:600;line-height:1.7;white-space:nowrap}
+.pbar[class*=" lv"]{background:var(--lb)}.pbar[class*=" lv"] i{background:var(--lc);min-width:0}
+.lvdots{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.lvdots i{width:9px;height:9px;border-radius:50%;background:var(--lc)}
+.lvdots i.at{margin:0 3px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+/* the set being practised, under the mode tabs */
 .catbar{margin:10px 0 0;padding:9px 16px;border:1px solid #efe6da;border-radius:16px;background:#fff}
 .catbar[hidden],body.fs .catbar{display:none}
-.catbar .cbtop{display:flex;align-items:center;gap:12px}
-.catbar .cbname{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.catbar .pbar{flex:1;min-width:70px;background:#eee8f7}
-.catbar .pbar i{min-width:0;transition:width .7s ease}
-.catbar .cbpct{font-size:18px;color:#534ab7;font-variant-numeric:tabular-nums}
+.catbar .cbtop{display:flex;align-items:center;gap:10px}
+.catbar .cbname{font-size:15px;white-space:nowrap}
+.catbar .pbar{flex:1;min-width:60px}
+.catbar .pbar i{transition:width .7s ease}
+.catbar .cbpct{font-size:18px;font-variant-numeric:tabular-nums}
 .catbar .cbpct.up{animation:cbup .7s ease}
 @keyframes cbup{ 40%{transform:scale(1.35);color:var(--pink)} }
 .catbar .cbnote{color:var(--muted);font-size:13px}
-.catbar.full{background:#eaf7ef}.catbar.full .pbar i{background:var(--ok)}.catbar.full .cbpct{color:var(--ok)}
+.catbar .cbcat{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;margin-top:4px;padding:4px 0;border:0;background:none;color:var(--muted);font-size:13px;font-weight:400;text-align:left}
+.catbar .cbcat:hover{color:var(--ink)}
 @media (max-width:640px){ #catbar{order:1;padding:7px 12px;margin-top:6px} .catbar .cbname{font-size:14px} .catbar .cbpct{font-size:16px} }
+@media (min-width:900px){ .catbar:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px} body.fs .catbar{display:none!important} .catbar .cbtop{flex:1 1 340px} .catbar .cbcat{margin:0} .catbar .cbcn{display:none} }
 @media (prefers-reduced-motion:reduce){ .catbar .pbar i{transition:none} .catbar .cbpct.up{animation:none} }
+/* …in the manuals, on cards and on home */
+.mrow{border-left:5px solid var(--lc,#efe6da)}
+.mlv{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:3px 0}
+.mlv .pbar{flex:1 1 40px;max-width:110px;height:7px}
+.mrow .mpct,.glv .mpct{display:inline;font-size:13px;font-weight:600}
+.mdue{color:#9a4a0c;font-size:12.5px}
+.mlevels{margin:14px 0 4px}
+.glv{display:flex;align-items:center;gap:8px;margin-top:4px}
+.mcard .lvdots{margin-top:4px}
+.fsets{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:5px}
 .kspace{display:none;margin-left:8px;padding:1px 7px;border-radius:6px;border:1px solid currentColor;border-bottom-width:2px;font-family:inherit;font-size:11.5px;font-weight:600;line-height:1.5;opacity:.65}
 @media (hover:hover) and (pointer:fine){ .kspace{display:inline-block} }
 @media (min-width:900px){ .catbar:not([hidden]){display:flex;align-items:center;gap:16px} body.fs .catbar{display:none!important} .catbar .cbtop{flex:1;min-width:0} }

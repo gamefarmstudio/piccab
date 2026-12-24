@@ -8,6 +8,7 @@ import { closeModal, goHome, openModal, openScene, progOf } from './scene.js';
 import { allWords, lastMode, recent, renderGallery } from './home.js';
 import { startDueReview } from './decks.js';
 import { catName, GAL, loadGallery } from './gallery.js';
+import { levelDots, sureCount } from './level.js';
 import { MAN, manualProg, manuals, nextChapter, practise, TIERS } from './manuals.js';
 import { remindButton, remindSoon } from './remind.js';
 
@@ -72,7 +73,8 @@ function focusRow(id, due){
     el('div',{class:'grow'},
       el('button',{type:'button',class:'fname',onclick:open}, groupLabel(id)),
       el('small',{class:'fnext'}, name ? el('span',{'data-noi18n':'',text:name}) : el('span',{text: n ? '✓ ผ่านครบแล้ว' : 'ยังไม่มีฉาก'}), sub ? el('span',{'data-noi18n':'',text:' · '+sub}) : null),
-      el('span',{class:'fbar'}, pb, el('small',{text:`ผ่าน ${d}/${n} คำ`}))),
+      el('span',{class:'fbar'}, pb, el('small',{text:`ผ่าน ${d}/${n} คำ`})),
+      m ? el('span',{class:'fsets'}, levelDots(manualProg(m).ch), el('small',{text:`แม่นแล้ว ${sureCount(manualProg(m).ch)}/${m.chapters.length} ชุด`})) : null),
     el('div',{class:'facts'}, btn,
       due ? el('button',{type:'button',class:'fdue',title:'ทบทวนเฉพาะกลุ่มนี้',onclick:()=>startDueReview(id)}, `🔁 ถึงรอบ ${due} คำ`) : null));
 }

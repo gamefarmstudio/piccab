@@ -21,6 +21,7 @@ import './js/admin.js';
 import './js/gallery.js';
 import './js/path.js';
 import './js/journey.js';
+import './js/level.js';
 import './js/manuals.js';
 import './js/focus.js';
 import './js/catbar.js';
