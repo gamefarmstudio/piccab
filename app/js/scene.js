@@ -12,6 +12,7 @@ import { isStudent } from './classes.js';
 import { galEditBar } from './gallery.js';
 import { CEFR_NAME, cefrKey } from './path.js';
 import { lvPill } from './journey.js';
+import { renderCatBar } from './catbar.js';
 import { fxReset } from './fx.js';
 import { goldPill } from './rewards.js';
 import { chStatus } from './challenge.js';
@@ -365,6 +366,7 @@ function doFlash(id, kind, ms){
 
 // ---------- sub bar ----------
 function renderSub(){
+  renderCatBar();
   sub.innerHTML='';
   const put=(...k)=>sub.append(...k.filter(x=>x!=null));
   const sc=scene(), n=ids().length;

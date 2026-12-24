@@ -4,6 +4,7 @@ import { allWords } from './home.js';
 import { reportClassProgressSoon } from './classes.js';
 import { reportFriendStatsSoon } from './friends.js';
 import { achCheckSoon } from './journey.js';
+import { renderCatBar } from './catbar.js';
 import { sendReportSoon } from './report.js';
 import { syncSoon } from './sync.js';
 import { remindSoon } from './remind.js';
@@ -64,6 +65,7 @@ function saveProg(){
   if(typeof sendReportSoon==='function') sendReportSoon();
   if(typeof achCheckSoon==='function') achCheckSoon();
   if(typeof remindSoon==='function') remindSoon();
+  if(S.view==='play') renderCatBar();
 }
 Object.values(progress).forEach(p=>{ if(p) Object.defineProperty(p,'_sig',{value:JSON.stringify([p.done||{},p.star||{}]),writable:true,configurable:true,enumerable:false}); });
 // ---------- local persistence ----------

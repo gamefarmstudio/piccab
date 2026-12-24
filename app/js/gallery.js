@@ -6,6 +6,7 @@ import { LIB, renderGallery, renderHome } from './home.js';
 import { SENT } from './sentence.js';
 import { ADM, adminApi } from './admin.js';
 import { renderPath, stageLabel } from './path.js';
+import { renderCatBar } from './catbar.js';
 import { blobToDataUrl } from './share.js';
 import { saveSyncMem, SYNC, syncDeleted } from './sync.js';
 
@@ -63,6 +64,7 @@ async function loadGallery(force){
 }
 function galViews(){
   if(S.view==='library') renderPicLib(); else if(S.view==='path') renderPath(); else if(S.view==='home') renderHome();
+  else if(S.view==='play') renderCatBar();
   else if(S.view==='manuals' || S.view==='journey' || S.view==='class') renderGallery();   // 📜 manuals, and the titles (ฉายา) shown by names
 }
 // 🔄 A library scene changed after you added it (more words, a new picture, e.g. two chapters made one): your copy takes

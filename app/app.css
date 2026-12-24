@@ -1774,3 +1774,21 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .sentgame .sheard{color:var(--muted);font-size:14.5px;margin-top:2px}
 .sentgame .srow button{white-space:nowrap}
 @media (max-width:640px){ .sentgame .srow{flex-wrap:wrap} .sentgame .srow .smsg{flex:1 1 100%} .sentgame .srow .smsg:empty{display:none} }
+
+/* how far the whole category is, while practising */
+.catbar{margin:10px 0 0;padding:9px 16px;border:1px solid #efe6da;border-radius:16px;background:#fff}
+.catbar[hidden],body.fs .catbar{display:none}
+.catbar .cbtop{display:flex;align-items:center;gap:12px}
+.catbar .cbname{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catbar .pbar{flex:1;min-width:70px;background:#eee8f7}
+.catbar .pbar i{min-width:0;transition:width .7s ease}
+.catbar .cbpct{font-size:18px;color:#534ab7;font-variant-numeric:tabular-nums}
+.catbar .cbpct.up{animation:cbup .7s ease}
+@keyframes cbup{ 40%{transform:scale(1.35);color:var(--pink)} }
+.catbar .cbnote{color:var(--muted);font-size:13px}
+.catbar.full{background:#eaf7ef}.catbar.full .pbar i{background:var(--ok)}.catbar.full .cbpct{color:var(--ok)}
+@media (max-width:640px){ #catbar{order:1;padding:7px 12px;margin-top:6px} .catbar .cbname{font-size:14px} .catbar .cbpct{font-size:16px} }
+@media (prefers-reduced-motion:reduce){ .catbar .pbar i{transition:none} .catbar .cbpct.up{animation:none} }
+.kspace{display:none;margin-left:8px;padding:1px 7px;border-radius:6px;border:1px solid currentColor;border-bottom-width:2px;font-family:inherit;font-size:11.5px;font-weight:600;line-height:1.5;opacity:.65}
+@media (hover:hover) and (pointer:fine){ .kspace{display:inline-block} }
+@media (min-width:900px){ .catbar:not([hidden]){display:flex;align-items:center;gap:16px} body.fs .catbar{display:none!important} .catbar .cbtop{flex:1;min-width:0} }
