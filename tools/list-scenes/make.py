@@ -90,7 +90,8 @@ async function draw(g, sub, plus){
       let hf=44; const q=` ${wd.sign||'='} ?`, mean=wd.head_th ? wd.head_th+'\u00a0↔ '+wd.th : wd.th, wide=()=>{ x.font=`600 ${hf}px Fredoka, sans-serif`; return x.measureText(wd.head+q).width; };
       while(wide()>room && hf>26) hf-=2;
       const hw=x.measureText(wd.head).width, all=wide(); x.textAlign='left';
-      let two=null, tf=28; for(; tf>=20 && !two; tf-=2){ x.font=`600 ${tf}px Sarabun, sans-serif`; two=lines(x, mean, room, 1, true) || lines(x, mean, room, 2, !wd.head_th) || lines(x, mean, room, 2, true); if(two) break; }
+      const atSign=()=>{ const p=wd.head_th && [wd.head_th+'\u00a0↔', wd.th]; return p && p.every(l=>x.measureText(l).width<=room) ? p : null; };   // two meanings: one on each line
+      let two=null, tf=28; for(; tf>=20 && !two; tf-=2){ x.font=`600 ${tf}px Sarabun, sans-serif`; two=lines(x, mean, room, 1, true) || atSign() || lines(x, mean, room, 2, !wd.head_th) || lines(x, mean, room, 2, true); if(two) break; }
       two=two || [mean]; const hy=by+ch/2-(two.length>1 ? 34 : 22);
       x.font=`600 ${hf}px Fredoka, sans-serif`; x.fillStyle='#2d2a5a'; x.fillText(wd.head, cx-all/2, hy); x.fillStyle='#8f84e8'; x.fillText(q, cx-all/2+hw, hy);
       x.textAlign='center'; x.fillStyle='#6b6480'; x.font=`600 ${tf}px Sarabun, sans-serif`;

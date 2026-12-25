@@ -2013,7 +2013,7 @@ export function cleanGallerySentences(list) {
   const str = (v, n) => String(v == null ? '' : v).trim().replace(/\s+/g, ' ').slice(0, n);
   const out = [], seen = new Set();
   for (const r of Array.isArray(list) ? list : []) {
-    if (out.length >= 12) break;
+    if (out.length >= 16) break;
     const en = str(r && r.en, 160); if (!en || seen.has(en.toLowerCase())) continue;
     seen.add(en.toLowerCase());
     const words = [...new Set((Array.isArray(r.words) ? r.words : []).map(w => str(w, 60).toLowerCase()).filter(Boolean))].slice(0, 8);

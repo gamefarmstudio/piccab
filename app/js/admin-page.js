@@ -394,7 +394,7 @@ function galSentences(list, items){
   const seen=new Set();
   return (Array.isArray(list)?list:[]).filter(r=>r && typeof r.en==='string' && r.en.trim()).map(r=>({ en:r.en.trim().replace(/\s+/g,' ').slice(0,160),
     th:String(r.th||'').trim().replace(/\s+/g,' ').slice(0,240), words:galSentWords(r.en, items, r.words) }))
-    .filter(r=>!seen.has(r.en.toLowerCase()) && seen.add(r.en.toLowerCase())).slice(0,12);
+    .filter(r=>!seen.has(r.en.toLowerCase()) && seen.add(r.en.toLowerCase())).slice(0,16);
 }
 // Which library scene a sentences-only JSON is for: its id, else the newest scene with that title (and category, if given).
 function galFind(meta, scs){
@@ -435,7 +435,7 @@ function galSentEdit(g){
       el('p',{class:'note small',text:'ประโยคสำหรับเกมแต่งประโยค ประโยคละ 4–10 คำ แต่ละประโยคควรมีคำจากฉากอย่างน้อย 1 คำ'}),
       list,
       el('div',{class:'row'},
-        el('button',{text:'➕ เพิ่มประโยค',onclick:()=>{ if(rows.length>=12){ toast('ได้สูงสุด 12 ประโยค'); return; } rows.push({ en:'', th:'' }); draw(); const ins=list.querySelectorAll('textarea.en'); ins[ins.length-1].focus(); }}),
+        el('button',{text:'➕ เพิ่มประโยค',onclick:()=>{ if(rows.length>=16){ toast('ได้สูงสุด 16 ประโยค'); return; } rows.push({ en:'', th:'' }); draw(); const ins=list.querySelectorAll('textarea.en'); ins[ins.length-1].focus(); }}),
         el('span',{class:'sp'}),
         el('button',{text:'ยกเลิก',onclick:closeModal}),
         el('button',{class:'primary',text:'บันทึก',onclick:async()=>{

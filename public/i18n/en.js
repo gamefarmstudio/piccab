@@ -78,7 +78,7 @@ const D={
   "ลบประโยคนี้": "Delete this sentence",
   "ประโยคสำหรับเกมแต่งประโยค ประโยคละ 4–10 คำ แต่ละประโยคควรมีคำจากฉากอย่างน้อย 1 คำ": "Sentences for the sentence game: 4–10 words each, and each should use at least one word from the scene",
   "➕ เพิ่มประโยค": "➕ Add a sentence",
-  "ได้สูงสุด 12 ประโยค": "12 sentences at most",
+  "ได้สูงสุด 16 ประโยค": "16 sentences at most",
   "ยังเก็บประโยคไม่ได้ รัน SQL ก่อน": "Sentences can't be saved yet. Run the SQL first",
   "บันทึกประโยคแล้ว ✓": "Sentences saved ✓",
   "{0}: ไม่พบฉากนี้ในคลังภาพ (ดูจาก id หรือชื่อฉาก)": "{0}: scene not found in the library (looked for its id or title)",
