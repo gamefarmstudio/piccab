@@ -83,6 +83,14 @@ async def main():
         out['merged']=sorted((g['id'][:4] if g['id'].startswith('dup') else 'kept', g['published']) for g in fake('/rest/v1/gallery_scenes') if g['title'] in ('Phrasal verbs: look','Phrasal verbs: look 2','Phrasal verbs: make'))
         out['go']=[g['published'] for g in fake('/rest/v1/gallery_scenes') if g['title'] in ('Phrasal verbs: go 1','Phrasal verbs: go 2')]
         out['was']=await A.evaluate("fetch('/api/gallery?x=1').then(r=>r.json()).then(j=>Object.fromEntries(j.scenes.filter(g=>g.was).map(g=>[g.title, g.was.filter(x=>x.startsWith('dup')).length])))")
+        # 🔑 Core 500: 28 scenes at once, 14 cards and all 14 sentences each
+        fake('/rest/v1/gallery_categories', {'id':'core-500','name_th':'ศัพท์สอบพื้นฐาน (Core 500)','name_en':'Core 500','emoji':'🔑','sort':158})   # supabase/2026-12-gallery-core-500.sql
+        d9=tempfile.mkdtemp(); await asyncio.to_thread(subprocess.run, [sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/core-500.json'), d9], check=True, capture_output=True)
+        await A.click('#adminView button[title="โหลดใหม่"]'); await A.wait_for_timeout(1500); await A.check('.galpub')
+        await A.set_input_files('.galfiles', sorted(glob.glob(d9+'/*'))); await A.wait_for_selector('#mbox h3:has-text("นำเข้าคลังภาพ")', timeout=240000)
+        out['result9']=(await A.inner_text('#mbox'))[-300:]; await A.click('#mbox button.primary')
+        core=[g for g in fake('/rest/v1/gallery_scenes') if g['category']=='core-500']
+        out['core']=(len(core), sorted({(g['word_count'], len(g['sentences']), g['published'], g['stage'], g['cefr']) for g in core}))
         await b.close()
     src=v1
     names={json.load(open(f))['title'] for f in files2 if f.endswith('.json')}
@@ -193,5 +201,11 @@ async def main():
     out['suf']=(len(fj), sum(len(m['items']) for m in fj), sum(len(m['sentences']) for m in fj), len({w['word'] for w in w8}), sorted({(m['category'], m['stage'], m['cefr']) for m in fj}))
     out['suf_bad']=[w['word'] for w in w8 if len(w.get('alts',[]))>4 or not w.get('pic','').startswith('<svg') or w['word'].lower() not in w['en'].lower() or (w.get('head') and w['sign']!='→')]
     check(out['suf']==(20, 158, 158, 158, [('suffixes','m13','B1')]) and not out['suf_bad'] and all(m.get('replace') for m in fj), 'Suffixes: 20 scenes, 158 cards, none twice', (out['suf'], out['suf_bad']))
+    # 🔑 Core 500: 196 words, each with a synonym (=) and an opposite (↔) card
+    w9=[w for g in json.load(open(os.path.join(ROOT,'tools/list-scenes/core-500.json')))['groups'] for w in g['words']]
+    out['core_cards']=(len(w9), len({w['head'] for w in w9}), sum(w.get('sign')=='↔' for w in w9), len({(w['head'], w['word']) for w in w9}))
+    out['core_bad']=[(w['head'], w['word']) for w in w9 if len(w.get('alts',[]))>4 or not w.get('pic','').startswith('<svg') or w['word'].lower() not in w['en'].lower() or w['head'] in [w['word'], *w.get('alts',[])]]
+    check(out['core_cards']==(392, 196, 196, 392) and not out['core_bad'], 'Core 500: 196 words, a synonym and an opposite each', (out['core_cards'], out['core_bad']))
+    check(out['core']==(28, [(14, 14, True, 'm46', 'B1')]), 'Core 500: imported with every card and sentence', (out['core'], out['result9']))
     finish('picture library: word lists', out, errs)
 asyncio.run(main())

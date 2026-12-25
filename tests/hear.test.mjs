@@ -24,7 +24,7 @@ assert.equal(n(R, 'hello there', 4), 4);                            // never few
 assert.equal(n(R, ['he once to break', 'he wants to break']), 4);   // the best of the guesses
 // every sentence of the sets made for the library: said as written → complete; said backwards → not
 let c = 0, back = 0;
-for (const f of ['idioms', 'phrasal-verbs', 'synonyms', 'antonyms', 'suffixes', 'exam-m1']) for (const g of JSON.parse(readFileSync(new URL(`../tools/list-scenes/${f}.json`, import.meta.url))).groups) for (const w of g.words) {
+for (const f of ['idioms', 'phrasal-verbs', 'synonyms', 'antonyms', 'suffixes', 'core-500', 'exam-m1']) for (const g of JSON.parse(readFileSync(new URL(`../tools/list-scenes/${f}.json`, import.meta.url))).groups) for (const w of g.words) {
   if (!w.en) continue; const s = w.en.trim().split(/\s+/); c++;
   assert.equal(hearWords(s, 0, [w.en.toLowerCase().replace(/[.,!?"“”]/g, '')]), s.length, w.en);
   if (s.length > 3 && hearWords(s, 0, [s.slice().reverse().join(' ')]) >= s.length) { back++; console.log('backwards counted:', w.en); }
