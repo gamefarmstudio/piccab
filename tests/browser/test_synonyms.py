@@ -47,7 +47,7 @@ async def main():
         await tap(6); out['sq'] = await pg.inner_text('#qclue'); out['shead'] = await type_('advise'); out['sok'] = await type_('adviser'); await pg.wait_for_timeout(2700)
         out['star'] = await pg.evaluate("Object.values(JSON.parse(localStorage.getItem('pv-progress'))).map(p=>Object.keys(p.star||{}).sort())")
         await b.close()
-    check('joyful' in out['tag'] and 'happy = มีความสุข' in out['tag'] and 'คำเหมือนอื่น' in out['tag'] and 'cheerful, delighted' in out['tag'], 'the label: the word, what it equals, the other synonyms', out['tag'])
+    check('joyful' in out['tag'] and 'also: cheerful, delighted' in out['tag'] and not any('\u0e00' <= c <= '\u0e7f' for c in out['tag']), 'the label: the word and the other synonyms, in English only (the card has the meaning)', out['tag'])
     check('คำเหมือน' not in out['tag_plain'] and out['plain_clue'] and 'teapot' in out['plain'] and '=' not in out['plain'], 'an ordinary word is as before', (out['tag_plain'], out['plain_clue'], out['plain']))
     check('happy = ?' in out['q'] and 'joyful' not in out['q'] and 'cheerful' not in out['q'], 'the question says which word, and gives nothing away', out['q'])
     check('คำที่โจทย์ให้มา' in out['head'], 'typing the word on the card: told to type another', out['head'])
