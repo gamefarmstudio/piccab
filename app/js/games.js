@@ -166,7 +166,7 @@ function spkPick(id){   // tap a thing in the picture: practise that one now
 function spkStop(){ const r=spk.rec; spk.rec=null; if(r){ try{ r.onresult=r.onerror=r.onend=null; r.abort(); }catch(e){} } if(spk.state==='listening') spk.state='idle'; }
 // words to compare: lower case, no punctuation, German letters folded, no leading article
 function spkNorm(t){
-  let s=String(t||'').toLowerCase().replace(/[.,!?;:"“”'’()]/g,' ').replace(/\s+/g,' ').trim();
+  let s=String(t||'').toLowerCase().replace(/[.,!?;:"“”'’()‐-]/g,' ').replace(/\s+/g,' ').trim();
   if(S.lang==='de') s=foldDe(s);
   return s;
 }
@@ -315,4 +315,4 @@ function renderSpeakSub(put){
     el('span',{class:'pill',text:`ถูก ${spk.score} • เหลือ ${spk.queue.length+1}/${spk.total}`}));
 }
 
-export { closeQuiz, findReveal, findTap, lockNext, micErr, openQuiz, pattern, positionQ, renderSpeakSub, resetQuiz, spaceKey, spk, spkIntro, spkLang, spkPick, spkStop, spkTarget, SR, startFind, startSpeak };
+export { closeQuiz, findReveal, findTap, lockNext, micErr, micTabbed, openQuiz, pattern, positionQ, renderSpeakSub, resetQuiz, spaceKey, spk, spkCheck, spkIntro, spkLang, spkPick, spkStop, spkTarget, SR, startFind, startSpeak };
