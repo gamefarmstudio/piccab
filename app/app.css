@@ -1811,3 +1811,9 @@ rect.draft{fill:rgba(255,201,40,.25);stroke:var(--gold);stroke-width:3;vector-ef
 .kspace{display:none;margin-left:8px;padding:1px 7px;border-radius:6px;border:1px solid currentColor;border-bottom-width:2px;font-family:inherit;font-size:11.5px;font-weight:600;line-height:1.5;opacity:.65}
 @media (hover:hover) and (pointer:fine){ .kspace{display:inline-block} }
 @media (min-width:900px){ .catbar:not([hidden]){display:flex;align-items:center;gap:16px} body.fs .catbar{display:none!important} .catbar .cbtop{flex:1;min-width:0} }
+/* 🎤 answering a review by voice */
+.rv-mic{display:block;width:100%;margin-top:8px;padding:10px;font-weight:700;border-color:#d9cff2;background:var(--lav)}
+.rv-mic.on{background:var(--pink);border-color:var(--pink);color:#fff;animation:smic 1.2s ease-in-out infinite}
+.rv-micinfo{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.rv-micinfo[hidden]{display:none}.rv-micinfo p{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){ .rv-mic.on{animation:none} }

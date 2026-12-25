@@ -6,7 +6,7 @@ import { allWords, markActive, renderHome, sayWord, statChip, WD, WD_IC, WD_LABE
 import { openPrintCards } from './cards.js';
 import { openTestSheet } from './testsheet.js';
 import { openMatch } from './match.js';
-import { pattern } from './games.js';
+import { micErr, micTabbed, pattern, spaceKey, spkCheck, spkLang, SR } from './games.js';
 import { addSheetPics, deleteScene, examIn, examLabel, isList, listStyle, openSheetMaker } from './sheets.js';
 import { user } from './account.js';
 import { isStudent } from './classes.js';
@@ -238,9 +238,74 @@ function startDueReview(scope){
   rvQuestion();
 }
 function rvWord(){ return RV && RV.list[RV.i]; }
+// ---------- 🎤 answering by voice ----------
+// Once the learner answers by voice, each next word listens by itself (after the word just said has been read out), until
+// they type or close. The first try that is heard wrong costs nothing: it may be the browser that heard it wrong.
+let rvRec=null, rvVoice=false;
+const rvTouch=()=>matchMedia('(hover:none), (pointer:coarse)').matches;
+function rvMicPaint(){
+  const b=$('#rvMic'); if(!b) return; const on=!!rvRec;
+  b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on));
+  b.replaceChildren(el('span',{'aria-hidden':'true',text:on?'⏹ ':'🎤 '}), el('span',{text:on?'กำลังฟัง…':'พูดคำตอบ'}), spaceKey());
+}
+function rvMicStop(){ const r=rvRec; rvRec=null; if(r){ try{ r.onresult=r.onerror=r.onend=null; r.abort(); }catch(e){} } rvMicPaint(); }
+function rvMicIntro(){
+  const box=$('#rvMicInfo'); if(!box) return; box.hidden=false;
+  box.replaceChildren(el('p',{class:'note small'}, 'เสียงถูกแปลงเป็นข้อความโดยเบราว์เซอร์ (เช่น Google หรือ Apple) · Piccab ไม่เก็บเสียง', ' · ', el('a',{href:'/privacy#speak',target:'_blank',rel:'noopener',text:'อ่านเพิ่ม'})),
+    el('p',{class:'note small',text:'ครั้งแรกเบราว์เซอร์จะถามสิทธิ์ใช้ไมโครโฟน ให้กด “อนุญาต”'}),
+    el('button',{type:'button',class:'primary',text:'🎤 เริ่มพูด',onclick:()=>{ store.set('pv-mic-ok',true); box.hidden=true; rvListen(); }}));
+}
+function rvListen(auto){
+  const w=rvWord(), run=RV; if(!SR || !w || RV.answered) return;
+  if(rvRec){ try{ rvRec.stop(); }catch(e){} return; }                 // tapped again: that's all
+  if(!store.get('pv-mic-ok',false)){ rvMicIntro(); return; }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  const inp=$('#rvIn'); if(inp){ inp.value=''; if(rvTouch()) inp.blur(); }   // the keyboard of a phone away
+  if(!RV.spoke){ RV.spoke=true; tally('rev_speak'); }
+  rvVoice=true;
+  const rec=new SR(); let fin=null, heard=''; rvRec=rec;
+  rec.lang=spkLang(); rec.interimResults=true; rec.maxAlternatives=5; rec.continuous=false;
+  const mine=()=>rvRec===rec && RV===run && rvWord()===w && !RV.answered;
+  rec.onresult=e=>{ if(!mine()) return; const r=e.results[e.results.length-1]; heard=r[0] ? r[0].transcript : heard; if(r.isFinal) fin=[...r].map(x=>x.transcript); rvMsg('info', `👂 ${heard}`); };
+  rec.onerror=e=>{
+    if(rvRec!==rec) return; rvRec=null; rvMicPaint();
+    if(e.error==='not-allowed' || e.error==='service-not-allowed') rvVoice=false;
+    const m=micErr(e.error); if(auto && !rvVoice) rvMsg('info','แตะ 🎤 เพื่อพูดคำตอบ'); else if(m) rvMsg('info', m);
+  };
+  rec.onend=()=>{ if(!mine()) return; rvRec=null; rvMicPaint();
+    const alts=fin || (heard ? [heard] : null); if(alts) rvHeard(alts); else rvMsg('info','ไม่ได้ยินเสียง ลองพูดใกล้ไมค์อีกครั้ง'); };
+  rvMsg('',''); rvMicPaint();
+  try{ rec.start(); }catch(e){ rvRec=null; rvMicPaint(); }
+}
+function rvHeard(alts){
+  const w=rvWord(), r=spkCheck(alts, w.it), art=S.lang==='de' && w.it.art ? r.art : undefined;
+  if(r.ok && art!=='wrong'){ const i=$('#rvIn'); if(i) i.value=r.said; rvPass({ ok:true, art }); return; }
+  RV.heard=(RV.heard||0)+1; if(r.ok || RV.heard>1){ RV.miss=true; fxBad(null); }
+  if(r.ok) rvMsg('bad',`คำถูกแล้ว แต่ไม่ใช่ “${r.said}” — ลองเปลี่ยน der/die/das`);
+  else rvMsg('bad', RV.heard>1 ? `ได้ยินว่า “${r.said}” ยังไม่ตรง ลองกด 🔊 ฟัง หรือพิมพ์แทนก็ได้` : `ได้ยินว่า “${r.said}” ลองพูดอีกครั้ง`);
+}
+// the next word: listen by itself, once the last word has been read out
+function rvAuto(w){
+  const t0=Date.now(), go=()=>{
+    if(!rvVoice || rvRec || rvWord()!==w || RV.answered || document.hidden || !$('#rvMic') || $('#modal').hidden || $('#rvIn').value) return;
+    if(window.speechSynthesis && speechSynthesis.speaking && Date.now()-t0<3000){ setTimeout(go,120); return; }
+    rvListen(true);
+  };
+  setTimeout(go,250);
+}
+// Space = 🎤 while the answer box is empty (an answer never starts with a space); a button reached with Tab keeps it
+document.addEventListener('keydown',e=>{
+  if(e.code!=='Space' || e.ctrlKey || e.altKey || e.metaKey || e.isComposing || !RV || $('#modal').hidden) return;
+  const b=$('#rvMic'), a=document.activeElement; if(!b) return;
+  if(a && a.matches('input,textarea,select') && (a.id!=='rvIn' || a.value)) return;
+  if(micTabbed && a && a!==b && a.matches('button,a')) return;
+  e.preventDefault(); if(e.repeat) return;
+  if(a && a.matches('button,a')) a.blur();
+  b.click();
+});
 function rvQuestion(){
   const w=rvWord(); if(!w){ rvDone(); return; }
-  RV.lvl=0; RV.used=false; RV.miss=false; RV.answered=false;
+  rvMicStop(); RV.lvl=0; RV.used=false; RV.miss=false; RV.answered=false; RV.heard=0;
   const dict=listStyle(w.sc);   // word sheet: like the teacher's dictation
   openModal(m=>{
     m.classList.add('rvbox');
@@ -249,6 +314,8 @@ function rvQuestion(){
     const inp=el('input',{id:'rvIn',autocomplete:'off',autocapitalize:'none',autocorrect:'off',spellcheck:'false',enterkeyhint:'done',placeholder:`พิมพ์เป็นภาษา${LANGS[S.lang].name}…`,'aria-label':'คำตอบ'});
     const form=el('form',{class:'rv-row',autocomplete:'off'}, inp, el('button',{class:'primary',type:'submit',text:'ตรวจ'}));
     form.addEventListener('submit',e=>{ e.preventDefault(); rvCheck(inp.value); });
+    inp.addEventListener('input',()=>{ rvVoice=false; if(rvRec){ rvMicStop(); rvMsg('',''); } });      // typing: no more voice
+    const mic=SR && !RV.mock && dict!=='listen' ? el('button',{type:'button',id:'rvMic',class:'rv-mic','aria-keyshortcuts':'Space',onclick:()=>rvListen(), ...(rvVoice && rvTouch() ? {'data-focus':''} : {})}) : null;   // not for dictation and mock tests: they are about writing
     m.append(
       el('div',{class:'rv-top'}, el('h3',{text:RV.mock?'📝 สอบจำลอง':RV.due?'🔁 ทบทวนตามรอบ':dict?'📝 เขียนตามคำบอก':'ทบทวนคำศัพท์'}), el('span',{class:'rv-n',text:`${RV.i+1}/${n}`}),
         el('button',{class:'x',type:'button','aria-label':'ปิด',text:'✕',onclick:closeModal})),
@@ -257,18 +324,20 @@ function rvQuestion(){
       dict==='listen' ? el('p',{class:'rv-q'}, el('b',{text:'ฟังแล้วเขียนคำที่ได้ยิน'}),' ',el('button',{type:'button',class:'rv-play','aria-label':'ฟังอีกครั้ง',onclick:()=>{ speak(sayWord(w.it)); $('#rvIn').focus(); }}, ic('volume_up')))
       : el('p',{class:'rv-q'}, el('b',{text:'นี่คืออะไร?'}),' ',el('span',{class:'en',text:'What is this?'})),
       el('div',{class:'clue',id:'rvClue',hidden:''}),
-      form,
+      form, mic, mic ? el('div',{id:'rvMicInfo',class:'rv-micinfo',hidden:''}) : null,
       el('div',{class:'rv-tools'},
         el('button',{type:'button',text:'💡 คำใบ้',onclick:rvHint}),
-        dict==='listen' ? null : el('button',{type:'button',text:'🔊 ฟัง',onclick:()=>{ RV.used=true; speak(sayWord(w.it)); $('#rvIn').focus(); }}),
+        dict==='listen' ? null : el('button',{type:'button',text:'🔊 ฟัง',onclick:()=>{ RV.used=true; rvMicStop(); speak(sayWord(w.it)); rvFocus(); }}),
         el('button',{type:'button',text:'ดูเฉลย',onclick:rvShow}),
         el('button',{type:'button',class:'rv-skip',text:'ข้าม ›',onclick:rvNext})),
       el('div',{class:'msg',id:'rvMsg'}),
       el('p',{class:'rv-from',text:'จากฉาก: '+w.sc.name}));
   });
+  rvMicPaint(); if(rvVoice) rvAuto(w);
   if(dict==='listen') setTimeout(()=>{ if(rvWord()===w) speak(sayWord(w.it)); }, 350);
-  G.modalClose=()=>{ RV=null; try{ speechSynthesis.cancel(); }catch(e){} if(S.view==='words') updateWords(); else if(S.view==='home') renderHome(); };
+  G.modalClose=()=>{ rvMicStop(); rvVoice=false; RV=null; try{ speechSynthesis.cancel(); }catch(e){} if(S.view==='words') updateWords(); else if(S.view==='home') renderHome(); };
 }
+const rvFocus=()=>{ const i=$('#rvIn'); if(i && !(rvVoice && rvTouch())) i.focus(); };   // by voice on a phone: no keyboard
 function rvMsg(kind,text){ const m=$('#rvMsg'); if(!m) return; m.className='msg'+(kind?' '+kind:''); m.textContent=text; }
 function rvHint(){
   const w=rvWord(); if(!w || RV.answered) return;
@@ -278,28 +347,30 @@ function rvHint(){
   const c=$('#rvClue'); c.innerHTML=''; c.hidden=false;
   if(mean(w.it)) c.append(el('div',{class:'th',text:'ความหมาย: '+mean(w.it)}));
   c.append(el('div',{class:'pat',text:pattern(w.it.word, RV.lvl-1)}));
-  rvMsg('',''); $('#rvIn').focus();
+  rvMsg('',''); rvFocus();
 }
 function rvShow(){
   const w=rvWord(); if(!w || RV.answered) return;
-  RV.used=true; rvMsg('info','เฉลย: '+w.it.word+' — ลองพิมพ์ตามเพื่อจำนะ'); speak(sayWord(w.it));
-  const i=$('#rvIn'); i.value=''; i.focus();
+  RV.used=true; rvMicStop(); rvMsg('info','เฉลย: '+w.it.word+' — ลองพิมพ์ตามเพื่อจำนะ'); speak(sayWord(w.it));
+  $('#rvIn').value=''; rvFocus();
+}
+// the word is right (typed or said): ✓, and ★ without help
+function rvPass(res){
+  const w=rvWord(); RV.answered=true;
+  if(!progress[w.sc.id]) progress[w.sc.id]={done:{},star:{}};
+  const p=progress[w.sc.id]; p.done=p.done||{}; p.star=p.star||{};
+  const clean=!RV.used && !RV.miss && res.art!=='missing', xp=answerXp(!p.done[w.pid], clean && !p.star[w.pid]);
+  srsAnswer(p, w.sc.id, w.pid, clean); if(clean) p.star[w.pid]=true; saveProg(); markActive(1,'review'); fxGood(document.getElementById('rvIn'), xp);
+  RV.ok++; if(clean) RV.star++;
+  rvMsg('ok',(clean?'ถูกต้อง! เก่งมาก ★ ':'ถูกต้อง! ✓ ')+w.it.word+artNote(res));
+  speak(sayWord(w.it));
+  const at=RV.i, run=RV; setTimeout(()=>{ if(RV===run && RV.i===at) rvNext(); }, 1300);
 }
 function rvCheck(v){
   const w=rvWord(); if(!w || RV.answered || !String(v).trim()) return;
+  rvMicStop();
   const res=check(v,w.it);
-  if(res.ok){
-    RV.answered=true;
-    if(!progress[w.sc.id]) progress[w.sc.id]={done:{},star:{}};
-    const p=progress[w.sc.id]; p.done=p.done||{}; p.star=p.star||{};
-    const clean=!RV.used && !RV.miss && res.art!=='missing', xp=answerXp(!p.done[w.pid], clean && !p.star[w.pid]);
-    srsAnswer(p, w.sc.id, w.pid, clean); if(clean) p.star[w.pid]=true; saveProg(); markActive(1,'review'); fxGood(document.getElementById('rvIn'), xp);
-    RV.ok++; if(clean) RV.star++;
-    rvMsg('ok',(clean?'ถูกต้อง! เก่งมาก ★ ':'ถูกต้อง! ✓ ')+w.it.word+artNote(res));
-    speak(sayWord(w.it));
-    const at=RV.i, run=RV; setTimeout(()=>{ if(RV===run && RV.i===at) rvNext(); }, 1300);
-    return;
-  }
+  if(res.ok){ rvPass(res); return; }
   RV.miss=true; fxBad(null);
   if(res.art==='wrong') rvMsg('bad',`คำถูกแล้ว แต่ไม่ใช่ “${res.said}” — ลองเปลี่ยน der/die/das หรือพิมพ์แค่คำนาม`);
   else {
@@ -310,6 +381,7 @@ function rvCheck(v){
 }
 function rvNext(){ if(!RV) return; RV.i++; rvQuestion(); }
 function rvDone(){
+  rvMicStop();
   const r=RV, n=r.list.length;
   if(r.due){
     const W=scopeWords(r.scope), left=dueWords(W).length, tmr=dueOn(dayNo()+1, W), part=r.scope!=='focus' || focusIds().length>0;
