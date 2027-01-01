@@ -83,6 +83,15 @@ async def main():
         out['merged']=sorted((g['id'][:4] if g['id'].startswith('dup') else 'kept', g['published']) for g in fake('/rest/v1/gallery_scenes') if g['title'] in ('Phrasal verbs: look','Phrasal verbs: look 2','Phrasal verbs: make'))
         out['go']=[g['published'] for g in fake('/rest/v1/gallery_scenes') if g['title'] in ('Phrasal verbs: go 1','Phrasal verbs: go 2')]
         out['was']=await A.evaluate("fetch('/api/gallery?x=1').then(r=>r.json()).then(j=>Object.fromEntries(j.scenes.filter(g=>g.was).map(g=>[g.title, g.was.filter(x=>x.startsWith('dup')).length])))")
+        # 🧹 the hidden repeats deleted for good (asks first): nothing else goes, and the app is still told what they became
+        n0=len(fake('/rest/v1/gallery_scenes')); live0=sum(g['published'] for g in fake('/rest/v1/gallery_scenes'))
+        out['server']=await A.evaluate("""(async()=>{ const k=Object.keys(localStorage).find(k=>/auth-token/.test(k)), t=k && JSON.parse(localStorage.getItem(k)).access_token;
+          const live=(await (await fetch('/api/gallery?x=2')).json()).scenes.map(g=>g.id), r=await fetch('/api/admin/gallery/twins/clear',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify({ids:live})});
+          return [r.status, await r.json(), (await fetch('/api/admin/gallery/twins/clear',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ids:live})})).status]; })()""")
+        await A.click('.galclear'); await A.wait_for_selector('#mbox .primary'); out['ask']=await A.inner_text('#mbox'); await A.click('#mbox button:has-text("ยกเลิก")'); await A.wait_for_timeout(300); kept=len(fake('/rest/v1/gallery_scenes'))
+        await A.click('.galclear'); await A.click('#mbox .primary'); await A.wait_for_timeout(2500); now=fake('/rest/v1/gallery_scenes')
+        out['cleared']=[n0-kept, n0-len(now), [g['id'] for g in now if g['id'].startswith('dup')], sum(g['published'] for g in now)==live0, await A.locator('.galst button:has-text("ซ้ำ ซ่อนไว้")').count()]
+        out['was2']=await A.evaluate("fetch('/api/gallery?x=3').then(r=>r.json()).then(j=>Object.fromEntries(j.scenes.filter(g=>g.was).map(g=>[g.title, g.was.filter(x=>x.startsWith('dup')).length])))")
         # 🔑 Core 500: 28 scenes at once, 14 cards and all 14 sentences each
         fake('/rest/v1/gallery_categories', {'id':'core-500','name_th':'ศัพท์สอบพื้นฐาน (Core 500)','name_en':'Core 500','emoji':'🔑','sort':158})   # supabase/2026-12-gallery-core-500.sql
         d9=tempfile.mkdtemp(); await asyncio.to_thread(subprocess.run, [sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/core-500.json'), d9], check=True, capture_output=True)
@@ -201,6 +210,9 @@ async def main():
     out['suf']=(len(fj), sum(len(m['items']) for m in fj), sum(len(m['sentences']) for m in fj), len({w['word'] for w in w8}), sorted({(m['category'], m['stage'], m['cefr']) for m in fj}))
     out['suf_bad']=[w['word'] for w in w8 if len(w.get('alts',[]))>4 or not w.get('pic','').startswith('<svg') or w['word'].lower() not in w['en'].lower() or (w.get('head') and w['sign']!='→')]
     check(out['suf']==(20, 158, 158, 158, [('suffixes','m13','B1')]) and not out['suf_bad'] and all(m.get('replace') for m in fj), 'Suffixes: 20 scenes, 158 cards, none twice', (out['suf'], out['suf_bad']))
+    check(out['cleared'][0]==0 and out['cleared'][1]==out['hid_view'][0] and out['cleared'][2:]==[[], True, 0] and 'กู้คืนไม่ได้' in out['ask'], '🧹 asks, then deletes the hidden repeats and nothing else', (out['cleared'], out['hid_view'], out['ask']))
+    check(out['server']==[200, {'ok':True,'deleted':0}, 404], 'the server never deletes a published scene this way, and only for the admin', out['server'])
+    check(out['was2']==out['was'], 'after deleting, the app is still told what they became', (out['was'], out['was2']))
     # 🔑 Core 500: 196 words, each with a synonym (=) and an opposite (↔) card
     w9=[w for g in json.load(open(os.path.join(ROOT,'tools/list-scenes/core-500.json')))['groups'] for w in g['words']]
     out['core_cards']=(len(w9), len({w['head'] for w in w9}), sum(w.get('sign')=='↔' for w in w9), len({(w['head'], w['word']) for w in w9}))

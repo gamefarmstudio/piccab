@@ -1330,6 +1330,13 @@ import { pickProvider, geminiModels, COMPARE_MODELS } from '../src/worker.js';
   assert.equal(r.status, 200); const j = await r.json(); assert.equal(j.scenes[0].title, 'Kitchen'); assert.equal(j.categories[0].id, 'home');
   assert.deepEqual(j.scenes.map(g => g.cards), [undefined, true]);                               // word cards: the app shows the whole picture
   assert.deepEqual(j.scenes.map(g => g.was), [['hid111aaa'], undefined]);                        // a hidden repeat: same category and name, no other words
+  // repeats already deleted are still told (R2), also through a scene that was replaced later; a broken file is not fatal
+  { const { galWas } = await import('../src/worker.js');
+    assert.deepEqual(galWas([{ id:'k1' }, { id:'k2' }, { id:'back' }], { k1:['h1'] }, { d1:'h1', d2:'k2', d3:'nowhere', back:'k1', x:'y', y:'x' }), { k1:['d1', 'h1'], k2:['d2'] });
+    const R2 = t => ({ ...DB, IMAGES:{ get: async k => k === 'gallery-was.json' ? { body: t } : null } });
+    const was = async env => (await (await call('/api/gallery', { method:'GET' }, env)).json()).scenes.map(g => g.was);
+    assert.deepEqual(await was(R2('{"gone1111":"hid111aaa","gone2222":"abc123xyz"}')), [['gone1111', 'hid111aaa'], ['gone2222']]);
+    assert.deepEqual(await was(R2('not json')), [['hid111aaa'], undefined]); }
   assert.equal((await call('/api/gallery/Bad-ID', { method:'GET' }, DB)).status, 404);
   assert.equal((await call('/g/abc123def.webp', { method:'GET' }, {})).status, 404);
   assert.equal((await call('/api/admin/gallery', { method:'GET' }, DB)).status, 404);           // not an admin

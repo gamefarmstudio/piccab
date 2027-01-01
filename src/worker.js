@@ -2086,6 +2086,42 @@ export function galReplaced(live, hidden) {
   }
   return out;
 }
+// Repeats that have been deleted: { deleted id: the scene that took its place }, kept in R2, so a learner who opens the
+// app long after still has their copy and progress moved.
+const GAL_WAS = 'gallery-was.json';
+async function galWasRead(env) {
+  const o = env.IMAGES ? await env.IMAGES.get(GAL_WAS) : null;
+  const j = o ? JSON.parse(await new Response(o.body).text()) : {};
+  return j && typeof j === 'object' && !Array.isArray(j) ? j : {};
+}
+// published id → every id it stands for: hidden repeats (now) and deleted ones (gone), also through a scene that was itself replaced later
+export function galWas(live, now, gone) {
+  const to = { ...gone }, shown = new Set((live || []).map(g => g.id)), out = {};
+  for (const [k, hs] of Object.entries(now || {})) for (const h of hs) to[h] = k;
+  for (const old of Object.keys(to)) {
+    if (shown.has(old)) continue;                                                 // published again
+    let k = old; for (let i = 0; i < 20 && k && !shown.has(k); i++) k = to[k];
+    if (k && shown.has(k)) (out[k] ||= []).push(old);
+  }
+  return out;
+}
+// Deletes hidden repeats for good: only those asked for that a published scene really replaces. What replaced what is written down first.
+async function galClearTwins(env, ids) {
+  const want = new Set((Array.isArray(ids) ? ids : []).filter(x => GAL_ID.test(x)).slice(0, 1000));
+  if (!want.size) return error('bad_id', 400);
+  if (!env.IMAGES) return error('not_configured', 503);
+  const cols = 'gallery_scenes?select=id,category,title,items&limit=1000';
+  const [live, hidden] = await Promise.all([q(env, cols + '&published=is.true&img_ver=gt.0'), q(env, cols + '&published=is.false')]);
+  const add = {};
+  for (const [k, hs] of Object.entries(galReplaced(live, hidden))) for (const h of hs) if (want.has(h)) add[h] = k;
+  const del = Object.keys(add);
+  if (del.length) {
+    await env.IMAGES.put(GAL_WAS, JSON.stringify({ ...await galWasRead(env), ...add }), { httpMetadata: { contentType: 'application/json' } });
+    for (let i = 0; i < del.length; i += 50) await q(env, `gallery_scenes?id=${inList(del.slice(i, i + 50))}&published=is.false`, { method: 'DELETE' });
+    await env.IMAGES.delete(del.flatMap(id => [`gallery/${id}`, `gallery/${id}-t`])).catch(() => {});
+  }
+  return json({ ok: true, deleted: del.length });
+}
 async function galleryPublic(request, env, url) {
   if (request.method !== 'GET') return error('method_not_allowed', 405);
   if (!env.SUPABASE_SECRET_KEY) return json({ categories: [], scenes: [] });
@@ -2102,7 +2138,10 @@ async function galleryPublic(request, env, url) {
       // how many sentences each has (for the 💬 badge), and its school years / CEFR level
       // and its words with their CEFR levels (wl: [[word, cefr]]), for counting words by level; not the boxes
       galSelect(env, c => `gallery_scenes?select=${GAL_LIST},items${c}&published=is.true&img_ver=gt.0&order=sort.asc,created_at.asc&limit=1000`, ['sentences', 'stage', 'cefr'])
-        .then(async ({ rows }) => [rows || [], galReplaced(rows, await q(env, 'gallery_scenes?select=id,category,title,items&published=is.false&limit=1000').catch(() => []))])
+        .then(async ({ rows }) => {
+          const [hidden, gone] = await Promise.all([q(env, 'gallery_scenes?select=id,category,title,items&published=is.false&limit=1000').catch(() => []), galWasRead(env).catch(() => ({}))]);
+          return [rows || [], galWas(rows, galReplaced(rows, hidden), gone)];
+        })
         .then(([rows, was]) => rows.map(({ sentences, items, ...g }) => ({ ...g, ...(was[g.id] ? { was: was[g.id] } : {}), ...(cardSheet(items) ? { cards: true } : {}), sentence_count: Array.isArray(sentences) ? sentences.length : 0,
           wl: Object.values(items || {}).filter(it => it && it.word).map(it => [it.word, cleanCefr(it.cefr)]) }))),
     ]);
@@ -2163,6 +2202,7 @@ async function galleryAdmin(request, env, m, id, act, body) {
     const r = await galSaveSentences(o, save);
     return json({ id: nid, ...r });
   }
+  if (id === 'twins' && act === 'clear' && m === 'POST') return await galClearTwins(env, body.ids);
   if (!GAL_ID.test(id || '')) return error('bad_id', 400);
   // CEFR levels for a scene's words from AI (the words only, no picture): the words without one, or all with ?all=1
   if (act === 'cefr' && m === 'POST') {
