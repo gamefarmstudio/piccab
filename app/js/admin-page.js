@@ -268,7 +268,14 @@ function renderGalleryAdmin(v){
     el('button',{class:GA.fst==='draft'?'on':'',text:`📝 ฉบับร่าง (${nd})`,onclick:()=>galShow(GA.fcat,'draft')}),
     el('button',{class:GA.fst==='pub'?'on':'',text:`✓ เผยแพร่แล้ว (${nl})`,onclick:()=>galShow(GA.fcat,'pub')}),
     nt ? el('button',{class:GA.fst==='dup'?'on':'',text:`ซ้ำ ซ่อนไว้ (${nt})`,onclick:()=>galShow(GA.fcat,'dup')}) : null));
-  if(GA.fst==='dup') v.append(el('p',{class:'note',text:'ฉากซ้ำที่ซ่อนไว้ เก็บไว้ก่อนอย่างน้อย 1–2 เดือน เพราะแอปใช้ย้ายความคืบหน้าของผู้เรียนที่ยังไม่ได้เปิดแอป'}));
+  if(GA.fst==='dup'){
+    const hid=base.filter(g=>tw.hidden.has(g.id)), go=el('button',{class:'danger galclear',text:`🧹 ลบฉากซ้ำที่ซ่อนไว้ (${hid.length})`});
+    go.addEventListener('click',async()=>{
+      if(!(await ask(`ลบฉากซ้ำที่ซ่อนไว้ ${hid.length} ฉากอย่างถาวร? กู้คืนไม่ได้ ฉากที่เผยแพร่อยู่และความคืบหน้าของผู้เรียนไม่หาย`, 'ลบถาวร'))) return;
+      go.disabled=true; go.textContent='กำลังลบ…'; await galClear(hid.map(g=>g.id)); });
+    v.append(el('div',{class:'admcard'}, el('p',{class:'note',text:'ฉากเหล่านี้มีฉากที่เผยแพร่อยู่แทนแล้ว ผู้เรียนไม่เห็น ลบได้เลย ระบบจำไว้ว่าฉากไหนแทนฉากไหน คนที่เปิดแอปทีหลังก็ยังได้ความคืบหน้าเดิม'}),
+      el('div',{class:'row'}, el('span',{class:'sp'}), go)));
+  }
   const shown=base.filter(ofSt);
   if(!shown.length){ v.append(el('p',{class:'libempty',text: GA.fst==='draft' ? '🎉 ไม่มีฉบับร่างในหมวดนี้' : 'ไม่มีฉากในตัวกรองนี้'})); return; }
   const drafts=shown.filter(g=>isDraft(g) && g.img_ver);
@@ -281,6 +288,11 @@ function renderGalleryAdmin(v){
     list.forEach(g=>v.append(galAdminRow(g, D, tw.hidden.get(g.id))));
   });
   shown.filter(g=>!known.has(g.category)).forEach(g=>v.append(galAdminRow(g, D, tw.hidden.get(g.id))));
+}
+// hidden repeats deleted for good; the server writes down which scene took their place
+async function galClear(ids){
+  const r=await adminApi('POST','/gallery/twins/clear',{ ids }).catch(()=>({ok:false})), n=r.ok ? r.j.deleted : 0;
+  toast(r.ok ? `ลบฉากซ้ำแล้ว ${n} ฉาก` : 'ลบไม่สำเร็จ', 4000); ADM.gal=null; GAL.data=null; if(S.view==='admin') renderAdmin();
 }
 // ☐ choose all / publish the chosen ones, above the drafts (each draft has its own tick)
 function galPickBar(drafts){
@@ -333,6 +345,7 @@ function galAdminRow(g, D, twin){
         el('button',{text:`💬 ประโยค (${sents.length})`,...(D.no_sentences?{disabled:'',title:'รัน supabase/2026-11-gallery-sentences.sql ก่อน'}:{}),onclick:()=>galSentEdit(g)}),
         el('button',{text:'📝 ชื่อ',onclick:()=>{ const t=prompt('ชื่อฉาก (อังกฤษ)', g.title); if(t==null || !t.trim()) return; const th=prompt('ชื่อฉาก (ไทย)', g.title_th||''); patch({ title:t, title_th:th==null?g.title_th:th }, 'เปลี่ยนชื่อแล้ว'); }}),
         el('button',{class:'danger',text:'🗑',title:'ลบ',onclick:async()=>{ if(!confirm(`ลบ “${g.title}” ออกจากคลังภาพ? คนที่เก็บไปแล้วยังมีฉากนี้อยู่`)) return;
+          if(twin){ await galClear([g.id]); return; }
           const r=await adminApi('DELETE','/gallery/'+g.id).catch(()=>({ok:false})); toast(r.ok?'ลบแล้ว':'ลบไม่สำเร็จ'); ADM.gal=null; GAL.data=null; renderAdmin(); }}))));
 }
 // Fix boxes with the normal editor: copy the library scene into my library, edit it, then send the boxes back.
