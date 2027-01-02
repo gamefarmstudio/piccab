@@ -11,6 +11,7 @@ A word with "head" is a synonym card: the card shows the head word ("happy = ?")
 gives "word" or one of "alts" (up to 4). Its meaning is saved as "happy = มีความสุข" (synOf in app/js/core.js reads that).
 With "sign": "↔" it is an antonym card: "generous ↔ ?", both meanings ("head_th" ↔ "th"), saved as "generous ↔ เห็นแก่ตัว".
 With "sign": "→" it is a suffix card: "happy → ?" over the meaning of the word asked for (happiness). A group can have its own "subtitle".
+With "clue" it is a fill-in card: "a ? of cows" over the meaning; the answer is the whole phrase ("a herd of cows", or just "herd" in alts).
 Needs Playwright with Chrome (as for the browser tests): CHROME=/path/to/chrome.
 """
 import asyncio, base64, json, os, re, sys
@@ -94,6 +95,17 @@ async function draw(g, sub, plus){
       let two=null, tf=28; for(; tf>=20 && !two; tf-=2){ x.font=`600 ${tf}px Sarabun, sans-serif`; two=lines(x, mean, room, 1, true) || atSign() || lines(x, mean, room, 2, !wd.head_th) || lines(x, mean, room, 2, true); if(two) break; }
       two=two || [mean]; const hy=by+ch/2-(two.length>1 ? 34 : 22);
       x.font=`600 ${hf}px Fredoka, sans-serif`; x.fillStyle='#2d2a5a'; x.fillText(wd.head, cx-all/2, hy); x.fillStyle='#8f84e8'; x.fillText(q, cx-all/2+hw, hy);
+      x.textAlign='center'; x.fillStyle='#6b6480'; x.font=`600 ${tf}px Sarabun, sans-serif`;
+      two.forEach((l,j)=>x.fillText(l, cx, hy+44+j*tf*1.25));
+      boxes.push([bx,by,bx+cw,by+ch].map((v,j)=>Math.round(v/(j%2?H:W)*1000)));
+      return;
+    }
+    if(wd.clue){   // group words: "a ? of cows" and, under it, the meaning on one or two lines
+      let hf=44; const [p,q]=wd.clue.split('?'), size=()=>{ x.font=`600 ${hf}px Fredoka, sans-serif`; return [p,'?',q].map(s=>x.measureText(s).width); };
+      while(size().reduce((a,b)=>a+b)>room && hf>24) hf-=2;
+      let two=null, tf=28; for(; tf>=20; tf-=2){ x.font=`600 ${tf}px Sarabun, sans-serif`; two=lines(x, wd.th, room, 1, true) || lines(x, wd.th, room, 2, false) || lines(x, wd.th, room, 2, true); if(two) break; }
+      two=two || [wd.th]; const hy=by+ch/2-(two.length>1 ? 34 : 22), ws=size(); let at=cx-ws.reduce((a,b)=>a+b)/2; x.textAlign='left';
+      [p,'?',q].forEach((s,j)=>{ x.fillStyle=j===1 ? '#8f84e8' : '#2d2a5a'; x.fillText(s, at, hy); at+=ws[j]; });
       x.textAlign='center'; x.fillStyle='#6b6480'; x.font=`600 ${tf}px Sarabun, sans-serif`;
       two.forEach((l,j)=>x.fillText(l, cx, hy+44+j*tf*1.25));
       boxes.push([bx,by,bx+cw,by+ch].map((v,j)=>Math.round(v/(j%2?H:W)*1000)));

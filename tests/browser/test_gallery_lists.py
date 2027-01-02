@@ -99,6 +99,19 @@ async def main():
         await A.set_input_files('.galfiles', sorted(glob.glob(d9+'/*'))); await A.wait_for_selector('#mbox h3:has-text("นำเข้าคลังภาพ")', timeout=240000)
         out['result9']=(await A.inner_text('#mbox'))[-300:]; await A.click('#mbox button.primary')
         core=[g for g in fake('/rest/v1/gallery_scenes') if g['category']=='core-500']
+        # 🐝 group words: "a ? of cows" on the card, the whole phrase asked for
+        fake('/rest/v1/gallery_categories', {'id':'collective-nouns','name_th':'คำเรียกกลุ่ม (Collective Nouns)','name_en':'Collective nouns','emoji':'🐝','sort':159})   # supabase/2027-01-gallery-collective-nouns.sql
+        d10=tempfile.mkdtemp(); await asyncio.to_thread(subprocess.run, [sys.executable, os.path.join(ROOT,'tools/list-scenes/make.py'), os.path.join(ROOT,'tools/list-scenes/collective-nouns.json'), d10], check=True, capture_output=True)
+        await A.wait_for_timeout(1500); await A.check('.galpub'); await A.set_input_files('.galfiles', sorted(glob.glob(d10+'/*'))); await A.wait_for_selector('#mbox h3:has-text("นำเข้าคลังภาพ")', timeout=120000)
+        out['result10']=(await A.inner_text('#mbox'))[-300:]; await A.click('#mbox button.primary'); await A.wait_for_timeout(1500)
+        grp=[g for g in fake('/rest/v1/gallery_scenes') if g['category']=='collective-nouns']; ride=[i for g in grp for i in g['items'].values() if i['word']=='a peloton of cyclists']
+        out['group']=[len(grp), sorted({(g['word_count'], len(g['sentences']), g['published']) for g in grp}), ride and [ride[0]['th'], ride[0]['alts']]]
+        rid=next((k for g in grp for k,i in g['items'].items() if i['word']=='a peloton of cyclists'), '')
+        # a learner types only the missing word: right
+        await A.evaluate("document.querySelector('#homeBtn').click()"); await A.wait_for_timeout(800); await A.click('.hubs .tile.mtile'); await A.wait_for_timeout(1500)
+        await A.click('#manualsView .mcard:has-text("คำเรียกกลุ่ม")'); await A.wait_for_timeout(500); await A.click('#manualsView .mrow:has-text("people") button'); await A.wait_for_timeout(2500)
+        await A.click('#modes button[data-mode=quiz]'); await A.wait_for_timeout(500); await A.locator(f'#scene .item[data-id="{rid}"]').first.dispatch_event('click'); await A.wait_for_timeout(500)
+        await A.screenshot(path=shot('group_words.png')); await A.fill('#qin','peloton'); await A.press('#qin','Enter'); await A.wait_for_timeout(400); out['group_ok']=await A.inner_text('#qmsg')
         out['core']=(len(core), sorted({(g['word_count'], len(g['sentences']), g['published'], g['stage'], g['cefr']) for g in core}))
         await b.close()
     src=v1
@@ -213,6 +226,10 @@ async def main():
     check(out['cleared'][0]==0 and out['cleared'][1]==out['hid_view'][0] and out['cleared'][2:]==[[], True, 0] and 'กู้คืนไม่ได้' in out['ask'], '🧹 asks, then deletes the hidden repeats and nothing else', (out['cleared'], out['hid_view'], out['ask']))
     check(out['server']==[200, {'ok':True,'deleted':0}, 404], 'the server never deletes a published scene this way, and only for the admin', out['server'])
     check(out['was2']==out['was'], 'after deleting, the app is still told what they became', (out['was'], out['was2']))
+    w10=[w for g in json.load(open(os.path.join(ROOT,'tools/list-scenes/collective-nouns.json')))['groups'] for w in g['words']]
+    bad10=[w['word'] for w in w10 if len(w['alts'])>4 or not w['pic'].startswith('<svg') or w['word'].lower() not in w['en'].lower() or w['clue'].replace('?', w['alts'][0])!=w['word']]
+    check(len(w10)==60 and len({w['word'] for w in w10})==60 and not bad10 and out['group']==[5, [(12, 12, True)], ['กลุ่มนักปั่นจักรยาน', ['peloton', 'a peloton', 'peloton of cyclists']]], 'group words: 60, imported with their sentences', (len(w10), bad10, out['group'], out['result10']))
+    check('★' in out['group_ok'] and 'a peloton of cyclists' in out['group_ok'], 'the missing word alone is right, and the whole phrase is shown', out['group_ok'])
     # 🔑 Core 500: 196 words, each with a synonym (=) and an opposite (↔) card
     w9=[w for g in json.load(open(os.path.join(ROOT,'tools/list-scenes/core-500.json')))['groups'] for w in g['words']]
     out['core_cards']=(len(w9), len({w['head'] for w in w9}), sum(w.get('sign')=='↔' for w in w9), len({(w['head'], w['word']) for w in w9}))
